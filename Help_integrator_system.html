@@ -1,0 +1,201 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>The Integrator System</title><meta name="generator" content="MATLAB 9.13"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2022-12-02"><meta name="DC.source" content="Help_integrator_system.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>The Integrator System</h1><!--introduction--><p>In this page we discuss the internals of the <i>Integrator System</i>:</p><p>
+<img src="images/Integrator.png"  style='width: 100%; max-height: 350px; object-fit: contain'>
+</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Continuous Time (CT) Dynamics</a></li><li><a href="#2">Jump Logic</a></li><li><a href="#3">Update Logic</a></li><li><a href="#4">Stop Logic</a></li></ul></div><h2 id="1">Continuous Time (CT) Dynamics</h2><p>The block containing the Continuous Time (CT) Dynamics is shown here:</p><p><img vspace="5" hspace="5" src="images/CTdynamics.png" alt=""> </p><p>It defines the CT dynamics by assembling the time derivative of the state <img src="Help_integrator_system_eq09561448819901802647.png" alt="$[t\ j\ x^\top]^\top$" style="width:54px;height:17px;">. States <img src="Help_integrator_system_eq10146963226942718528.png" alt="$t$" style="width:6px;height:10px;"> and <img src="Help_integrator_system_eq06791872479074567463.png" alt="$j$" style="width:6px;height:14px;"> are considered states of the system because they need to be updated throughout the simulation in order to keep track of the time and number of jumps. Without <img src="Help_integrator_system_eq10146963226942718528.png" alt="$t$" style="width:6px;height:10px;"> and <img src="Help_integrator_system_eq06791872479074567463.png" alt="$j$" style="width:6px;height:14px;">, solutions could not be plotted accurately. This is given by</p><p><img src="Help_integrator_system_eq08375331557313862410.png" alt="$$&#xA;\left[\begin{array}{c}&#xA;\dot{t} \\ \dot{j} \\ \dot{x}&#xA;\end{array}\right]&#xA;=&#xA;\left[\begin{array}{c}&#xA;1 \\&#xA;0 \\&#xA;f(x, u)&#xA;\end{array}\right].&#xA;$$" style="width:141px;height:54px;"></p><p>Note that input port <img src="Help_integrator_system_eq02136768035765927026.png" alt="$1$" style="width:6px;height:10px;"> takes the value of <img src="Help_integrator_system_eq09939162892421854497.png" alt="$f(x,u)$" style="width:42px;height:15px;"> through the output of the <i>Embedded MATLAB function block f</i>.</p><h2 id="2">Jump Logic</h2><p>The inputs to the jump logic block, shown below, are the output of the blocks <i>C</i> and <i>D</i> indicating whether the state is in those sets or not, and a random signal with uniform distribution in <img src="Help_integrator_system_eq11732357906191158172.png" alt="$[0,1]$" style="width:26px;height:15px;">.</p><p>
+<img src="images/JumpLogic.png" style='width: 100%; max-height: 250px; object-fit: contain'>
+</p><p>The variable <i>rule</i> defines whether the simulator gives priority to jumps, priority to flows, or no priority. It is initialized in <tt>initialize.m</tt>.</p><p>The output of the Jump Logic is equal to <tt>1</tt>, triggering a jump, when:</p><div><ul><li>the output of the <i>D block</i> is equal to one and <tt>rule=1</tt>,</li><li>the output of the <i>C block</i> is equal to zero,       the output of the <i>D block</i> is equal to one, and <tt>rule=2</tt>,</li><li>the output of the <i>C block</i> is equal to zero,       the output of the <i>D block</i> is equal to one, and <tt>rule=3</tt>,</li><li>or the output of the <i>C block</i> is equal to one,       the output of the <i>D block</i> is equal to one, <tt>rule = 3</tt>,       and the random signal <img src="Help_integrator_system_eq03659017738081218615.png" alt="$r$" style="width:6px;height:7px;"> is larger or equal than <img src="Help_integrator_system_eq08200310771530261272.png" alt="$0.5$" style="width:18px;height:10px;">.</li></ul></div><p>Under these events, the output of this block, which is connected to the integrator external reset input, triggers a reset of the integrator, that is, a jump of <img src="Help_integrator_system_eq11797507246274464710.png" alt="$\mathcal{H}$" style="width:12px;height:11px;">. The reset or jump is activated since the configuration of the reset input is set to "level hold", which executes resets when this external input is equal to one (if the next input remains set to one, multiple resets would be triggered). Otherwise, the output is equal to zero.</p><h2 id="3">Update Logic</h2><p>The <i>Update Logic</i> block is shown here:</p><p>
+<img src="images/UpdateLogic.png"  style='width: 100%; max-height: 200px; object-fit: contain'>
+</p><p>The update logic uses the <i>state port</i> information of the integrator. This port reports the value of the state of the integrator, <img src="Help_integrator_system_eq09561448819901802647.png" alt="$[t\ j\ x^\top]^\top$" style="width:54px;height:17px;">, at the exact instant that the reset condition becomes true. Notice that <img src="Help_integrator_system_eq12338889069952907847.png" alt="$x^-$" style="width:15px;height:9px;"> differs from <img src="Help_integrator_system_eq16247206711595679522.png" alt="$x$" style="width:8px;height:7px;"> since at a jump, <img src="Help_integrator_system_eq12338889069952907847.png" alt="$x^-$" style="width:15px;height:9px;"> indicates the value of the state that triggers the jump, but it is never assigned as the output of the integrator. In other words, <img src="Help_integrator_system_eq09421097660984235904.png" alt="$x \in D$" style="width:38px;height:11px;"> is checked using <img src="Help_integrator_system_eq12338889069952907847.png" alt="$x^-$" style="width:15px;height:9px;"> and if true, <img src="Help_integrator_system_eq16247206711595679522.png" alt="$x$" style="width:8px;height:7px;"> is reset to <img src="Help_integrator_system_eq09056570296593157737.png" alt="$g(x^-,u)$" style="width:50px;height:15px;">. Notice, however, that <img src="Help_integrator_system_eq15012583454694319273.png" alt="$u$" style="width:8px;height:7px;"> is the same because at a jump, <img src="Help_integrator_system_eq15012583454694319273.png" alt="$u$" style="width:8px;height:7px;"> indicates the next evaluated value of the input, and it is assigned as the output of the integrator. The flow time <img src="Help_integrator_system_eq10146963226942718528.png" alt="$t$" style="width:6px;height:10px;"> is kept constant at jumps and <img src="Help_integrator_system_eq06791872479074567463.png" alt="$j$" style="width:6px;height:14px;"> is incremented by one. More precisely,</p><p><img src="Help_integrator_system_eq17461772488131309911.png" alt="$$&#xA;\left[\begin{array}{c}&#xA;  t^+ \\ j^+ \\ x^+&#xA;\end{array}\right]&#xA;=&#xA;\left[\begin{array}{c}&#xA;  t^- \\&#xA;  j^{-}+1 \\&#xA;  g(x^-,u)&#xA;\end{array}\right]&#xA;$$" style="width:147px;height:54px;"></p><p>where <img src="Help_integrator_system_eq12703151432937788801.png" alt="$[t^-\ j^-\ {x^-}^\top]^\top$" style="width:80px;height:18px;"> is the state that triggers the jump.</p><h2 id="4">Stop Logic</h2><p>The <i>Stop Logic</i> block is shown here:</p><p>
+<img src="images/StopLogic.png"  style='width: 100%; max-height: 250px; object-fit: contain'>
+</p><p>It stops the simulation under any of the following events:</p><div><ul><li>The flow time is larger than or equal to the maximum flow time specified by <img src="Help_integrator_system_eq02773292069783016909.png" alt="$T$" style="width:11px;height:10px;">.</li><li>The jump time is larger than or equal to the maximum number of jumps specified by <img src="Help_integrator_system_eq07719450564690685999.png" alt="$J$" style="width:9px;height:11px;">.</li><li>The state of the hybrid system <img src="Help_integrator_system_eq16247206711595679522.png" alt="$x$" style="width:8px;height:7px;"> is neither in <img src="Help_integrator_system_eq08596374860807106346.png" alt="$C$" style="width:11px;height:11px;"> nor in <img src="Help_integrator_system_eq11414838477267473978.png" alt="$D$" style="width:12px;height:10px;">.</li></ul></div><p>Under any of these events, the output of the logic operator connected to the <i>Stop block</i> becomes one, stopping the simulation. Note that the inputs <img src="Help_integrator_system_eq08596374860807106346.png" alt="$C$" style="width:11px;height:11px;"> and <img src="Help_integrator_system_eq11414838477267473978.png" alt="$D$" style="width:12px;height:10px;"> are routed from the output of the blocks computing whether the state is in <img src="Help_integrator_system_eq08596374860807106346.png" alt="$C$" style="width:11px;height:11px;"> or <img src="Help_integrator_system_eq11414838477267473978.png" alt="$D$" style="width:12px;height:10px;"> and use the value of <img src="Help_integrator_system_eq12338889069952907847.png" alt="$x^-$" style="width:15px;height:9px;">.</p><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2022b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% The Integrator System
+% In this page we discuss the internals of the _Integrator System_: 
+% 
+% <html> 
+% <img src="images/Integrator.png"  style='width: 100%; max-height: 350px; object-fit: contain'> 
+% </html>
+
+%% Continuous Time (CT) Dynamics
+%
+% The block containing the Continuous Time (CT) Dynamics is shown here:
+% 
+% <<images/CTdynamics.png>>
+% 
+% It defines the CT dynamics by assembling the 
+% time derivative of the state $[t\ j\ x^\top]^\top$. 
+% States $t$ and $j$ are considered states of the system because 
+% they need to be updated throughout the simulation in order to 
+% keep track of the time and number of jumps. Without $t$ and $j$, 
+% solutions could not be plotted accurately.
+% This is given by
+% 
+% $$
+% \left[\begin{array}{c}
+% \dot{t} \\ \dot{j} \\ \dot{x} 
+% \end{array}\right]
+% = 
+% \left[\begin{array}{c}
+% 1 \\ 
+% 0 \\
+% f(x, u)
+% \end{array}\right].
+% $$
+% 
+% Note that input port $1$ takes the value of $f(x,u)$ through the output of the
+% _Embedded MATLAB function block f_.
+%% Jump Logic
+% The inputs to the jump logic block, shown below, are the output of the blocks _C_ and _D_
+% indicating whether the state is in those sets or not, 
+% and a random signal with uniform distribution in $[0,1]$. 
+% 
+% <html> 
+% <img src="images/JumpLogic.png" style='width: 100%; max-height: 250px; object-fit: contain'> 
+% </html>
+% 
+% The variable _rule_ defines whether the simulator gives priority to jumps, 
+% priority to flows, or no priority. It is initialized in |initialize.m|.
+% 
+% The output of the Jump Logic is equal to |1|, triggering a jump, when:
+%
+% * the output of the _D block_ is equal to one and |rule=1|,
+% * the output of the _C block_ is equal to zero, 
+%       the output of the _D block_ is equal to one, and |rule=2|,
+% * the output of the _C block_ is equal to zero, 
+%       the output of the _D block_ is equal to one, and |rule=3|,
+% * or the output of the _C block_ is equal to one, 
+%       the output of the _D block_ is equal to one, |rule = 3|, 
+%       and the random signal $r$ is larger or equal than $0.5$.
+% 
+% Under these events, the output of this block, which is connected to the integrator external 
+% reset input, triggers a reset of the integrator, that is, a jump of $\mathcal{H}$. 
+% The reset or jump is activated since the configuration of the reset input is set 
+% to "level hold", which executes resets when this external input is equal to one 
+% (if the next input remains set to one, multiple resets would be triggered). 
+% Otherwise, the output is equal to zero.
+% 
+%% Update Logic
+% 
+% The _Update Logic_ block is shown here:
+% 
+% <html> 
+% <img src="images/UpdateLogic.png"  style='width: 100%; max-height: 200px; object-fit: contain'> 
+% </html>
+% 
+% The update logic uses the _state port_ information of the integrator. 
+% This port reports the value of the state of the integrator, $[t\ j\ x^\top]^\top$, 
+% at the exact instant that the reset condition becomes true. 
+% Notice that $x^-$ differs from $x$ since at a jump, 
+% $x^-$ indicates the value of the state that triggers the jump, 
+% but it is never assigned as the output of the integrator. 
+% In other words, $x \in D$ is checked using $x^-$ and if true, 
+% $x$ is reset to $g(x^-,u)$. Notice, however, that $u$ is the same because at a jump, 
+% $u$ indicates the next evaluated value of the input, 
+% and it is assigned as the output of the integrator. 
+% The flow time $t$ is kept constant at jumps and $j$ is incremented by one. 
+% More precisely,
+% 
+% $$
+% \left[\begin{array}{c}
+%   t^+ \\ j^+ \\ x^+ 
+% \end{array}\right]
+% = 
+% \left[\begin{array}{c}
+%   t^- \\ 
+%   j^{-}+1 \\ 
+%   g(x^-,u)
+% \end{array}\right]
+% $$
+% 
+% where $[t^-\ j^-\ {x^-}^\top]^\top$ is the state that triggers the jump. 
+
+%% Stop Logic
+% 
+% The _Stop Logic_ block is shown here:
+% 
+% <html> 
+% <img src="images/StopLogic.png"  style='width: 100%; max-height: 250px; object-fit: contain'> 
+% </html>
+% 
+% It stops the simulation under any of the
+% following events:
+%
+% * The flow time is larger than or equal to the maximum flow time specified by $T$.
+% * The jump time is larger than or equal to the maximum number of jumps specified by $J$.
+% * The state of the hybrid system $x$ is neither in $C$ nor in $D$.
+% 
+% Under any of these events, the output of the logic operator
+% connected to the _Stop block_ becomes one, stopping the simulation.
+% Note that the inputs $C$ and $D$ are routed from the output of the blocks 
+% computing whether the state is in $C$ or $D$ and use the value of $x^-$.
+
+##### SOURCE END #####
+--></body></html>

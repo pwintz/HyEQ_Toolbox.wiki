@@ -1,0 +1,486 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Example 4: Estimation Over a Network</title><meta name="generator" content="MATLAB 9.13"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2022-12-02"><meta name="DC.source" content="Example_network_estimation.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Example 4: Estimation Over a Network</h1><!--introduction--><p>In this example, a physical plant, its output digitally transmitted through a network, and a state estimator are modeled in Simulink as a hybrid system.</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#2">Mathematical Model</a></li><li><a href="#3">Steps to Run Model</a></li><li><a href="#4">Simulink Model</a></li><li><a href="#6">Example Output</a></li><li><a href="#8">References</a></li></ul></div><p>The files for this example are found in the <a href="matlab:hybrid.internal.openHelp('MATLAB_packages')">package</a> <tt>hybrid.examples.network_estimation</tt>:</p><div><ul><li><a href="matlab:open('hybrid.examples.network_estimation.initialize')">initialize.m</a></li><li><a href="matlab:hybrid.examples.network_estimation.network_est">network_est.slx</a></li><li><a href="matlab:open('hybrid.examples.network_estimation.postprocess')">postprocess.m</a></li></ul></div><p>The contents of this package are located in <a href="matlab:cd(hybrid.getFolderLocation('Examples','+hybrid','+examples','+network_estimation'))"><tt>Examples\+hybrid\+examples\network_estimation</tt></a> (clicking this link changes your working directory).</p><h2 id="2">Mathematical Model</h2><p>Consider a physical process given in terms of the state-space model</p><p><img src="Example_network_estimation_eq01189805027596277778.png" alt="$$&#xA;\begin{array}{l}&#xA;\dot{x}=A x,\\&#xA;y= M x&#xA;\end{array}&#xA;$$" style="width:50px;height:32px;"></p><p>where <img src="Example_network_estimation_eq10790094028764599884.png" alt="$x \in \mathbf{R}^{n_P}$" style="width:50px;height:11px;"> is the state and <img src="Example_network_estimation_eq17601103462533679725.png" alt="$y \in \mathbf{R}^{r_P}$" style="width:49px;height:14px;"> is the measured output. The output is digitally transmitted through a network. At the other end of the network, a computer receives the information and runs an algorithm that takes the measurements of <img src="Example_network_estimation_eq14521328786523663806.png" alt="$y$" style="width:7px;height:10px;"> to estimate the state <img src="Example_network_estimation_eq16247206711595679522.png" alt="$x$" style="width:8px;height:7px;"> of the physical process.</p><p>We consider an estimation algorithm with a state variable <img src="Example_network_estimation_eq14620691644431174518.png" alt="$\hat{x} \in \mathbf{R}^{n_P}$" style="width:50px;height:11px;">, which denotes the estimate of <img src="Example_network_estimation_eq16247206711595679522.png" alt="$x$" style="width:8px;height:7px;">, that is appropriately reset to a new value involving the information received. More precisely, denoting the transmission times by <img src="Example_network_estimation_eq03068733977692115798.png" alt="$t_i$" style="width:9px;height:12px;"> and <img src="Example_network_estimation_eq11651993296838524737.png" alt="$L$" style="width:10px;height:10px;"> a constant matrix to be designed, the estimation algorithm updates its state as follows</p><p><img src="Example_network_estimation_eq03069945942094071498.png" alt="$$&#xA;\hat{x}^+=\hat{x}+L(y-M\hat{x})&#xA;$$" style="width:133px;height:17px;"></p><p>at every instant information is received. In between such events, the algorithm updates its state continuously so as to match the evolution of the state of the physical process, that is, via</p><p><img src="Example_network_estimation_eq12294769281860018989.png" alt="$$&#xA;\dot{\hat{x}} = A \hat{x}&#xA;$$" style="width:46px;height:14px;"></p><p>Modeling the network as a hybrid system, which, in particular, assumes zero transmission delay, the state variables of the entire system are <img src="Example_network_estimation_eq00373045545381521186.png" alt="$j_N$" style="width:16px;height:14px;">, <img src="Example_network_estimation_eq07719200325305174178.png" alt="$\tau_N \in \mathbf{R}$" style="width:47px;height:13px;">, <img src="Example_network_estimation_eq16477717695909667377.png" alt="$m_N \in \mathbf{R}^{r_P}$" style="width:64px;height:13px;">, and <img src="Example_network_estimation_eq17080814266703990315.png" alt="$x,\ \hat{x}\in \mathbf{R}^{n_P}$" style="width:70px;height:14px;">. Then, transmissions occur when <img src="Example_network_estimation_eq14546702017603762680.png" alt="$\tau_N \leq 0$" style="width:43px;height:13px;">, at which events the state of the network is updated via</p><p><img src="Example_network_estimation_eq18039343669185494715.png" alt="$$&#xA;\tau_N^+ \in [T^{*\min}_{N},T^{*\max}_{N}],\quad j_N^+ = j_N+1, \qquad m_N^+ = y&#xA;$$" style="width:306px;height:18px;"></p><p>and the state of the algorithm is updated via <img src="Example_network_estimation_eq06765741232609190107.png" alt="$\hat{x}^+=\hat{x}+L(y-M\hat{x})$" style="width:133px;height:16px;">. Note that since the state of the physical process does not change at such events, we can use the following trivial difference equation to update it at the network events:</p><p><img src="Example_network_estimation_eq11357611808412554880.png" alt="$$&#xA;x^+ = x&#xA;$$" style="width:44px;height:13px;"></p><p>In between events, the state of the network is updated as</p><p><img src="Example_network_estimation_eq00984683332065699108.png" alt="$$&#xA;\dot{\tau}_N = -1, \qquad \dot{j}_N,\dot{m}_N = 0&#xA;$$" style="width:163px;height:17px;"></p><p>the state of the algorithm changes continuously according to <img src="Example_network_estimation_eq08388047288729052616.png" alt="$\dot{\hat{x}} = A \hat{x}$" style="width:46px;height:14px;">, and the state of the physical process changes according to <img src="Example_network_estimation_eq11075781209766078035.png" alt="$\dot{x}=A x , y= M x$" style="width:105px;height:14px;">. Based on the equations above, we pick the following data for each of the subsystems in the Simulink Model:</p><p><b>Physical process:</b></p><p><img src="Example_network_estimation_eq11852906703054436761.png" alt="$$ \begin{array}{l@{}l}&#xA;f_P(x, u):= Ax + Bu, \quad&#xA;   &amp;C_P := \mathbf{R}^{n_p}\times\mathbf{R}, \\&#xA;G_P(x, u):= x, \quad&#xA;    &amp;D_P := \emptyset,\\&#xA;y = h(x) : =Mx&#xA;\end{array}$$" style="width:251px;height:50px;"></p><p>where</p><p><img src="Example_network_estimation_eq07197155437663834835.png" alt="$$\begin{array}{l@{}l}&#xA;A =&#xA;\left[\begin{tabular}{cccc}&#xA;0&amp;1&amp;0&amp;0\\&#xA;-1&amp;0&amp;0&amp;0\\&#xA;-2&amp;1&amp;-1&amp;0\\&#xA;2&amp;-2&amp;0&amp;-2&#xA;\end{tabular}\right],\quad&#xA;B = \left[\begin{tabular}{c} 0\\0\\1\\0 \end{tabular}\right],\quad&#xA;M = \left[\begin{tabular}{cccc}1&amp;0&amp;0&amp;0\end{tabular}\right],&#xA;\end{array}$$" style="width:446px;height:71px;"></p><p><img src="Example_network_estimation_eq02542731846997058829.png" alt="$n_p=4$" style="width:42px;height:14px;">, <img src="Example_network_estimation_eq02963583976149074394.png" alt="$r_p=1$" style="width:38px;height:14px;">, <img src="Example_network_estimation_eq15196553749667981341.png" alt="$x \in\mathbf{R}^{n_p}$" style="width:49px;height:11px;">, <img src="Example_network_estimation_eq02728536272302220408.png" alt="$y\in\mathbf{R}^{r_p}$" style="width:46px;height:14px;">, and <img src="Example_network_estimation_eq12807357889647964547.png" alt="$u\in\mathbf{R}$" style="width:39px;height:11px;">.</p><p><b>Network:</b></p><p><img src="Example_network_estimation_eq02174874160877729110.png" alt="$$\begin{array}{l@{}l}&#xA;f(x_N, u_N):= \left[\begin{tabular}{c}&#xA;0\\0\\-1&#xA;\end{tabular}\right],\quad&#xA;   &amp;C := \{(x_N,u_N)\mid \tau_N \geq 0 \},\\&#xA;g(x_N, u_N):= \left[\begin{tabular}{c}&#xA;$u_N$ \\ $j_N +1$ \\  $\tau_r$&#xA;\end{tabular}\right],\quad&#xA;    &amp;D :=\{(x_N,u_N)\mid \tau_N \leq 0 \},\\&#xA;y_N = h(x_N) : =x_N&#xA;\end{array}$$" style="width:350px;height:122px;"></p><p>where</p><p><img src="Example_network_estimation_eq07075814488105843170.png" alt="$\tau_r\in[T^{*\min}_{N},T^{*\max}_{N}]$" style="width:116px;height:17px;"> is a random variable that models the time in-between communication instances. Also, the sate and the input are given by <img src="Example_network_estimation_eq10951096571138301487.png" alt="$x_N=(m_N,j_N,\tau_N)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}$" style="width:210px;height:15px;">, and <img src="Example_network_estimation_eq13435821654346032484.png" alt="$u_N=y\in\mathbf{R}^{r_p}$" style="width:85px;height:14px;">, respectively.</p><p><b>Estimator:</b></p><p><img src="Example_network_estimation_eq16041980566415392121.png" alt="$$\begin{array}{ll}&#xA;f(x_E, u_E):=&#xA;\left[\begin{tabular}{cc}&#xA;$A$ &amp;0 \\ 0 &amp; 0&#xA;\end{tabular}\right]x_E + \left[\begin{tabular}{c}&#xA;$B$\\0&#xA;\end{tabular}\right]v,\quad&#xA;   &amp;C := \{(x_E,u_E) \mid j_E = j_N \},\\&#xA;g((\hat{x},j_E), u_E):= \left[\begin{tabular}{c}&#xA;$\hat{x} + L(m_N-M\hat{x})$\\&#xA;$j_N$&#xA;\end{tabular}\right],\quad&#xA;    &amp;D :=\{(x,u) \mid j_E\in\mathbf{N}\setminus j_N\},&#xA;\end{array}$$" style="width:466px;height:71px;"></p><p>where <img src="Example_network_estimation_eq11651993296838524737.png" alt="$L$" style="width:10px;height:10px;">, which is designed as in [1], is given by</p><p><img src="Example_network_estimation_eq10415313450339739429.png" alt="$$\begin{array}{l}&#xA;L := \left[\begin{tabular}{c}&#xA;1 \\ -0.9433\\ -0.6773\\1.6274&#xA;\end{tabular}\right],&#xA;\end{array}$$" style="width:122px;height:71px;"></p><p>the input and the state are given by <img src="Example_network_estimation_eq13481821569123883034.png" alt="$u_E = (x_N,v) = ((m_N,j_N,\tau_N),v)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}\times\mathbf{R}$" style="width:328px;height:15px;">, and <img src="Example_network_estimation_eq14261053008473841257.png" alt="$x_E=(\hat{x},j_E)\in\mathbf{R}^{4}\times\mathbf{R}$" style="width:145px;height:17px;">, respectively. Notice that the estimator block (Estimator) in the Simulink Model is implemented using a regular hybrid system block with embedded functions.</p><p>For each hybrid system in the Simulink Model (Continuous Process, network, and Estimator) we have the following Matlab embedded functions that describe the sets <img src="Example_network_estimation_eq08596374860807106346.png" alt="$C$" style="width:11px;height:11px;"> and <img src="Example_network_estimation_eq11414838477267473978.png" alt="$D$" style="width:12px;height:10px;"> and functions <img src="Example_network_estimation_eq02527148203711597490.png" alt="$f$" style="width:8px;height:14px;"> and <img src="Example_network_estimation_eq08202502916237421757.png" alt="$g$" style="width:7px;height:10px;">.</p><h2 id="3">Steps to Run Model</h2><p>The following procedure is used to simulate the example using the model in the file <tt>network_est.slx</tt>:</p><div><ul><li>Open <a href="matlab:hybrid.examples.network_estimation.network_est"><tt>network_est.slx</tt></a> in Simulink.</li><li>Double-click the block labeled <i>Double Click to Initialize</i>.</li><li>To start the simulation, click the <i>run</i> button or select <tt>Simulation&gt;Run</tt>.</li><li>Once the simulation finishes, click the block labeled <i>Double Click to Plot Solutions</i>. Several plots of the computed solution will open.</li></ul></div><h2 id="4">Simulink Model</h2><p>The following diagram shows the Simulink model of the estimator over a network example. The contents of the blocks <b>flow map</b> <tt>f</tt>, <b>flow set</b> <tt>C</tt>, etc., are shown below. When the Simulink model is open, the blocks can be viewed and modified by double clicking on them.</p><img vspace="5" hspace="5" src="Example_network_estimation_01.png" alt=""> <p>The Simulink blocks for the hybrid systems in this example are included below.</p><p><h3>Continuous Process:</h3></p><p><b>flow map</b> <tt>f</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> zdot = f(z, u, parameters)
+    <span class="comment">% Flow map for Estimation over a network</span>
+    
+    A = parameters.A;
+    B = parameters.B;
+
+    zdot = A*z + B*u;
+<span class="keyword">end</span>
+
+</pre><p><b>flow set</b> <tt>C</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> inC = C(x, u, parameters) <span class="comment">%#ok&lt;INUSD&gt;</span>
+    <span class="comment">% Flow set indicator function.</span>
+    inC = 1;
+<span class="keyword">end</span>
+
+</pre><p>For more info about <i>Continuous-time Plant</i> blocks, such as <b>Continuous Process</b>, see <a href="matlab:hybrid.internal.openHelp('CPS_continuous_plant')">here</a>.</p><p><h3>Network:</h3></p><p><b>flow map</b> <tt>f</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> xdot = f(x, u)
+    <span class="comment">% Network flow map</span>
+    n = length(u); <span class="comment">% measured input size</span>
+
+    msdot = zeros(n,1); <span class="comment">% measured continuous dynamics</span>
+    jdot = 0;
+    tau_sdot = -1; <span class="comment">% Timer tau_s</span>
+    xdot = [msdot; jdot; tau_sdot];
+<span class="keyword">end</span>
+
+</pre><p><b>flow set</b> <tt>C</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> inC = C(x, vs, T_max) 
+    <span class="comment">% Flow set indicator function</span>
+    tau_s = x(end); <span class="comment">% timer state</span>
+
+    <span class="keyword">if</span> tau_s &gt;= 0 &amp;&amp; tau_s &lt;= T_max
+        inC = 1; <span class="comment">% report flow</span>
+    <span class="keyword">elseif</span> tau_s&gt; T_max
+        inC = 0; <span class="comment">% do not report flow</span>
+    <span class="keyword">else</span>
+        inC = 0;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+</pre><p><b>jump map</b> <tt>g</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> xplus = g(x, vs, measurement_times)
+    <span class="comment">% Jump map for network.</span>
+
+    n = length(vs); <span class="comment">% input size</span>
+    j = x(n+1);
+    msplus = vs; <span class="comment">% output = measured input</span>
+    <span class="comment">% The value tau_s is updated as a function of vs.</span>
+    tau_splus = measurement_times(j+1); <span class="comment">% Timer tau_s</span>
+    j_plus = j+1;
+    xplus = [msplus; j_plus; tau_splus];
+<span class="keyword">end</span>
+
+</pre><p><b>jump set</b> <tt>D</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> inD  = D(x, vs) 
+    <span class="comment">% Jump set indicator function for network</span>
+    tau_s = x(end); <span class="comment">% timer state</span>
+
+    <span class="keyword">if</span> tau_s&gt;=0
+        inD = 0; <span class="comment">% do not report jump</span>
+    <span class="keyword">elseif</span> tau_s&lt;= 0
+        inD = 1; <span class="comment">% report jump</span>
+    <span class="keyword">else</span>
+        inD = 0;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+</pre><p><h3>Estimator:</h3></p><p><b>flow map</b> <tt>f</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> xdot = f(x, v, parameters)
+    <span class="comment">% Estimator flow map for Estimation over a network</span>
+    A = parameters.A;
+    B = parameters.B;
+    n = length(A);
+    u = v(end);
+    z = x(1:n);
+    jdot = 0;
+    zdot = A*z + B*u;
+    xdot = [zdot; jdot];
+<span class="keyword">end</span>
+
+</pre><p><b>flow set</b> <tt>C</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> inC  = C(x, v) 
+    <span class="comment">% Estimator flow set for Estimation over a network</span>
+    j = x(end); <span class="comment">% internal communication memory event</span>
+    jnet = v(end-2); <span class="comment">% communication event</span>
+
+    <span class="keyword">if</span> j == jnet
+        inC = 1; <span class="comment">% report flow</span>
+    <span class="keyword">else</span>
+        inC = 0;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+</pre><p><b>jump map</b> <tt>g</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> xplus = g(x, v, parameters)
+    <span class="comment">% Estimator jump map for Estimation over a network</span>
+    A = parameters.A;
+    M = parameters.M;
+    L = parameters.L;
+
+    n = length(A);
+    z = x(1:n);
+    jnet = v(end-2); <span class="comment">% communication event</span>
+    y = v(1:end-3);
+
+    jplus = jnet;
+    zplus = z + L*(y-M*z);
+    xplus = [zplus; jplus];
+<span class="keyword">end</span>
+
+</pre><p><b>jump set</b> <tt>D</tt> <b>block</b></p><pre class="language-matlab">
+<span class="keyword">function</span> inD  = D(x, v) 
+    <span class="comment">% Estimator jump set for Estimation over a network</span>
+    j = x(end); <span class="comment">% internal communication memory event</span>
+    jnet = v(end-2); <span class="comment">% communication event</span>
+
+    <span class="keyword">if</span> j ~= jnet
+        inD = 1; <span class="comment">% report jump</span>
+    <span class="keyword">else</span>
+        inD = 0;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+</pre><h2 id="6">Example Output</h2><p>The solution to the estimation over network system from <img src="Example_network_estimation_eq09490702603558303716.png" alt="$z(0,0)=[1, 0.1, 1, 0.6]^\top, \hat{z}(0,0)=[-10, 0.5, 0, 0, 0]^\top$" style="width:322px;height:17px;">, u(t)=50*sin(0.1*t),and with <tt>T=30</tt>, <tt>J=100</tt>, <tt>rule=1</tt> shows that the estimated state approaches the system's state before <img src="Example_network_estimation_eq06777127776330656107.png" alt="$t = T$" style="width:36px;height:11px;">, with a small error.</p><img vspace="5" hspace="5" src="Example_network_estimation_02.png" alt=""> <h2 id="8">References</h2><p>[1] F. Ferrante, F. Gouaisbaut, R. G. Sanfelice, and S. Tarbouriech. State estimation of linear systems in the presence of sporadic measurements. Automatica, 73:101&#8211;109, November 2016.</p><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2022b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Example 4: Estimation Over a Network
+% In this example, a physical plant, its output digitally transmitted 
+% through a network, and a state estimator are 
+% modeled in Simulink as a hybrid system.
+
+%% 
+% The files for this example are found in the <matlab:hybrid.internal.openHelp('MATLAB_packages') package>
+% |hybrid.examples.network_estimation|:
+% 
+% * <matlab:open('hybrid.examples.network_estimation.initialize') initialize.m> 
+% * <matlab:hybrid.examples.network_estimation.network_est network_est.slx>
+% * <matlab:open('hybrid.examples.network_estimation.postprocess') postprocess.m> 
+% 
+% The contents of this package are located in
+% <matlab:cd(hybrid.getFolderLocation('Examples','+hybrid','+examples','+network_estimation')) |Examples\+hybrid\+examples\network_estimation|>
+% (clicking this link changes your working directory). 
+
+%% Mathematical Model
+% 
+% Consider a physical process given in terms of the state-space model
+%
+% $$
+% \begin{array}{l}
+% \dot{x}=A x,\\
+% y= M x
+% \end{array}  
+% $$
+%
+% where $x \in \mathbf{R}^{n_P}$ is the state and $y \in \mathbf{R}^{r_P}$ is the measured output.
+% The output is digitally transmitted through a network.
+% At the other end of the network, a computer receives the information
+% and runs an algorithm that takes the measurements of 
+% $y$ to estimate the state $x$ of the physical process.
+% 
+% We consider an estimation algorithm with a state variable $\hat{x} \in \mathbf{R}^{n_P}$,
+% which denotes the estimate of $x$, that is appropriately reset
+% to a new value involving the information received.
+% More precisely, denoting the transmission times by $t_i$
+% and $L$ a constant matrix to be designed,
+% the estimation algorithm updates its state as follows
+%
+% $$
+% \hat{x}^+=\hat{x}+L(y-M\hat{x})
+% $$
+%
+% at every instant information is received.
+% In between such events, the algorithm
+% updates its state continuously so as to match the evolution
+% of the state of the physical process, that is, via
+%
+% $$
+% \dot{\hat{x}} = A \hat{x}
+% $$
+%
+% Modeling the network as a hybrid system,
+% which, in particular, assumes zero transmission delay,
+% the state variables of the entire system are 
+% $j_N$, $\tau_N \in \mathbf{R}$, $m_N \in \mathbf{R}^{r_P}$, and $x,\ \hat{x}\in \mathbf{R}^{n_P}$.  
+% Then, transmissions occur when $\tau_N \leq 0$, 
+% at which events the state of the network is updated via
+%
+% $$
+% \tau_N^+ \in [T^{*\min}_{N},T^{*\max}_{N}],\quad j_N^+ = j_N+1, \qquad m_N^+ = y
+% $$
+%
+% and the state of the algorithm is updated via $\hat{x}^+=\hat{x}+L(y-M\hat{x})$.
+% Note that since the state of the physical process does not change at such
+% events, we can use the following trivial difference equation to update it at the
+% network events:
+%
+% $$
+% x^+ = x
+% $$
+%
+% In between events, the state of the network is updated as
+%
+% $$
+% \dot{\tau}_N = -1, \qquad \dot{j}_N,\dot{m}_N = 0
+% $$
+%
+% the state of the algorithm changes continuously according to $\dot{\hat{x}} = A \hat{x}$, and the 
+% state of the physical process changes according to $\dot{x}=A x , y= M x$.
+% Based on the equations above, we pick the following data for each of the subsystems in the Simulink Model:
+% 
+% 
+% *Physical process:*
+%
+% $$ \begin{array}{l@{}l}
+% f_P(x, u):= Ax + Bu, \quad
+%    &C_P := \mathbf{R}^{n_p}\times\mathbf{R}, \\
+% G_P(x, u):= x, \quad
+%     &D_P := \emptyset,\\ 
+% y = h(x) : =Mx
+% \end{array}$$
+%
+% where 
+%
+% $$\begin{array}{l@{}l}
+% A = 
+% \left[\begin{tabular}{cccc} 
+% 0&1&0&0\\
+% -1&0&0&0\\
+% -2&1&-1&0\\
+% 2&-2&0&-2
+% \end{tabular}\right],\quad
+% B = \left[\begin{tabular}{c} 0\\0\\1\\0 \end{tabular}\right],\quad
+% M = \left[\begin{tabular}{cccc}1&0&0&0\end{tabular}\right],
+% \end{array}$$
+%
+% $n_p=4$, $r_p=1$, $x \in\mathbf{R}^{n_p}$, $y\in\mathbf{R}^{r_p}$, and $u\in\mathbf{R}$.
+% 
+% *Network:* 
+% 
+% $$\begin{array}{l@{}l}
+% f(x_N, u_N):= \left[\begin{tabular}{c}
+% 0\\0\\-1
+% \end{tabular}\right],\quad 
+%    &C := \{(x_N,u_N)\mid \tau_N \geq 0 \},\\
+% g(x_N, u_N):= \left[\begin{tabular}{c}
+% $u_N$ \\ $j_N +1$ \\  $\tau_r$ 
+% \end{tabular}\right],\quad 
+%     &D :=\{(x_N,u_N)\mid \tau_N \leq 0 \},\\
+% y_N = h(x_N) : =x_N
+% \end{array}$$
+%
+% where 
+%
+% $\tau_r\in[T^{*\min}_{N},T^{*\max}_{N}]$ is a random variable that models the time in-between communication instances. Also, the sate and the input are given by $x_N=(m_N,j_N,\tau_N)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}$, and $u_N=y\in\mathbf{R}^{r_p}$, respectively.
+%
+% *Estimator:*
+%
+% $$\begin{array}{ll}
+% f(x_E, u_E):= 
+% \left[\begin{tabular}{cc}
+% $A$ &0 \\ 0 & 0
+% \end{tabular}\right]x_E + \left[\begin{tabular}{c}
+% $B$\\0
+% \end{tabular}\right]v,\quad
+%    &C := \{(x_E,u_E) \mid j_E = j_N \},\\ 
+% g((\hat{x},j_E), u_E):= \left[\begin{tabular}{c}
+% $\hat{x} + L(m_N-M\hat{x})$\\
+% $j_N$
+% \end{tabular}\right],\quad
+%     &D :=\{(x,u) \mid j_E\in\mathbf{N}\setminus j_N\},
+% \end{array}$$
+%
+% where $L$, which is designed as in [1], is given by
+%
+% $$\begin{array}{l}
+% L := \left[\begin{tabular}{c} 
+% 1 \\ -0.9433\\ -0.6773\\1.6274
+% \end{tabular}\right],
+% \end{array}$$
+%
+% the input and the state are given by $u_E = (x_N,v) = ((m_N,j_N,\tau_N),v)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}\times\mathbf{R}$, 
+% and $x_E=(\hat{x},j_E)\in\mathbf{R}^{4}\times\mathbf{R}$, respectively. 
+% Notice that the estimator block (Estimator) in the Simulink Model 
+% is implemented using a regular hybrid system block with embedded functions.
+% 
+% 
+% 
+% For each hybrid system in the Simulink Model (Continuous Process, network, and Estimator) we have the following Matlab embedded functions that describe the sets $C$ and $D$ and functions $f$ and $g$.
+
+%% Steps to Run Model
+% 
+% The following procedure is used to simulate the example using the model in the file |network_est.slx|:
+% 
+% * Open
+% <matlab:hybrid.examples.network_estimation.network_est |network_est.slx|> 
+% in Simulink.   
+% * Double-click the block labeled _Double Click to Initialize_.
+% * To start the simulation, click the _run_ button or select |Simulation>Run|.
+% * Once the simulation finishes, click the block labeled _Double Click to Plot
+% Solutions_. Several plots of the computed solution will open.
+
+% Run the initialization script.
+hybrid.examples.network_estimation.initialize
+
+% Set seed for random number generator so we have reproducable outputs.
+rng(2)
+
+% Run the Simulink model.
+warning('off','Simulink:Commands:LoadingOlderModel')
+simulink_model_path = which('hybrid.examples.network_estimation.network_est');
+sim(simulink_model_path)
+close_system
+close all
+
+% Convert the values t, j, and x output by the simulation into a HybridArc object.
+solz = HybridArc(tz, jz, z);
+solhatz = HybridArc(thatz, jhatz, hatz);
+
+%% Simulink Model
+% The following diagram shows the Simulink model of the estimator over a network example. The
+% contents of the blocks *flow map* |f|, *flow set* |C|, etc., are shown below. 
+% When the Simulink model is open, the blocks can be viewed and modified by
+% double clicking on them.
+
+% Open .slx model. A screenshot of the subsystem will be
+% automatically included in the published document.
+model_path = 'hybrid.examples.network_estimation.network_est';
+open_system(which(model_path))
+ 
+%%
+% The Simulink blocks for the hybrid systems in this example are included below.
+%
+% <html><h3>Continuous Process:</h3></html>
+%
+% *flow map* |f| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/f.m</include>
+%
+% *flow set* |C| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/C.m</include>
+% 
+% For more info about _Continuous-time Plant_ blocks, such as *Continuous
+% Process*, see 
+% <matlab:hybrid.internal.openHelp('CPS_continuous_plant') here>.
+%
+% <html><h3>Network:</h3></html>
+%
+% *flow map* |f| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/f_network.m</include>
+%
+% *flow set* |C| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/C_network.m</include>
+%
+% *jump map* |g| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/g_network.m</include>
+%
+% *jump set* |D| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/D_network.m</include>
+%
+% <html><h3>Estimator:</h3></html>
+%
+% *flow map* |f| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/f_Estimator.m</include>
+%
+% *flow set* |C| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/C_Estimator.m</include>
+%
+% *jump map* |g| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/g_Estimator.m</include>
+%
+% *jump set* |D| *block*
+% 
+% <include>src/Matlab2tex_CPS_Network/D_Estimator.m</include>
+%
+
+%% Example Output
+% The solution to the estimation over network system from 
+% $z(0,0)=[1, 0.1, 1, 0.6]^\top, \hat{z}(0,0)=[-10, 0.5, 0, 0, 0]^\top$, 
+% u(t)=50*sin(0.1*t),and with |T=30|, |J=100|, |rule=1| shows that the estimated
+% state approaches the system's state before $t = T$, with a small error.
+f = figure(1);
+clf
+f.Position = [100 100 740 500]; % Increase width
+hpb = HybridPlotBuilder().subplots('on').color('matlab');
+hpb.legend({'System state $x_1$','System state $x_2$',...
+    'System state $x_3$','System state $x_4$'},'Location', 'best')...
+    .plotFlows(solz) 
+hold on
+hpb.legend({'Estimation $\hat{x}_1$',...
+    'Estimation $\hat{x}_2$','Estimation $\hat{x}_3$',...
+    'Estimation $\hat{x}_4$'},'Location', 'eastoutside')...
+    .plotFlows(solhatz.select(1:4)) 
+
+%% 
+
+% Close the Simulink file.
+close_system 
+warning('on','Simulink:Commands:LoadingOlderModel') % Renable warning.
+
+% Navigate to the doc/ directory so that code is correctly included with
+% "<include>src/...</include>" commands.
+cd(hybrid.getFolderLocation('doc')) 
+
+%% References
+% [1] F. Ferrante, F. Gouaisbaut, R. G. Sanfelice, and S. Tarbouriech. State estimation of linear systems in
+% the presence of sporadic measurements. Automatica, 73:101–109, November 2016.
+
+##### SOURCE END #####
+--></body></html>
