@@ -35,7 +35,7 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
         # to relative MediaWiki links.
         for link_tag in soup.findAll('a'):
             href = link_tag.get('href')
-            regex_pattern = r"matlab:hybrid\.internal\.openHelp\('(.+)'\)"
+            regex_pattern = r"matlab:hybrid\.internal\.openHelp\('(.*?)(\.html)?'\)"
             result = re.match(regex_pattern, href)
             if result:
                 relative_url = result.group(1)
