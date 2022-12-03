@@ -71,15 +71,15 @@
    </p>
    <p>
     Consider a biological example of the synchronization of two fireflies flashing. The fireflies can be modeled mathematically as periodic oscillators which tend to synchronize their flashing until they are flashing in phase with each other. A state value of
-    <img alt="$\tau_i=1$" src="Example_fireflies_eq04792831964923307522.png" style="width:37px;height:13px;"/>
+    $\tau_i=1$
     corresponds to a flash, and after each flash, the firefly automatically resets its internal timer (periodic cycle) to
-    <img alt="$\tau_i=0$" src="Example_fireflies_eq14468922798914499719.png" style="width:38px;height:13px;"/>
+    $\tau_i=0$
     . The synchronization of the fireflies can be modeled as an interconnection of two hybrid systems because every time one firefly flashes, the other firefly notices and jumps ahead in its internal timer
-    <img alt="$\tau$" src="Example_fireflies_eq00761495372935892241.png" style="width:8px;height:7px;"/>
+    $\tau$
     by
-    <img alt="$(1+\varepsilon)\tau$" src="Example_fireflies_eq05339341433142323602.png" style="width:50px;height:15px;"/>
+    $(1+\varepsilon)\tau$
     , where
-    <img alt="$\varepsilon$" src="Example_fireflies_eq13794615980392037191.png" style="width:6px;height:7px;"/>
+    $\varepsilon$
     is a biologically determined coefficient. This happens until eventually both fireflies synchronize their internal timers and are flashing simultaneously.
    </p>
    <h2 id="3">
@@ -89,7 +89,7 @@
     Each firefly can be modeled as a hybrid system given by
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f_i(\tau_i,u_i) := 1,
 &amp; C_i := \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid 0 \leq \tau_i \leq 1\}\cap
 \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid 0 \leq u_i \leq 1\} \\
@@ -103,7 +103,7 @@ g_i(\tau_i,u_i) :=
 \end{array}
 \right. &amp;
     D_i := \{(\tau_i,u_i)\in \mathbf{R}^{2} \mid \tau_i = 1\} \cup \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid u_i = 1\}.
-\end{array}$$" src="Example_fireflies_eq11792872177516633426.png" style="width:662px;height:54px;"/>
+\end{array}$$
    </p>
    <h2 id="4">
     Simulink Model
@@ -213,23 +213,23 @@ g_i(\tau_i,u_i) :=
    </h2>
    <p>
     A solution to the interconnection of hybrid systems
-    <img alt="$\mathcal{H}_1$" src="Example_fireflies_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     and
-    <img alt="$\mathcal{H}_2$" src="Example_fireflies_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     with
     <tt>
      T=15, J=15, rule = 1
     </tt>
     ,
-    <img alt="$\varepsilon=0.3$" src="Example_fireflies_eq09667535162035882809.png" style="width:44px;height:10px;"/>
+    $\varepsilon=0.3$
     is depicted in Figure~\ref{fig:fireflyH1H2}. Both the projection onto
-    <img alt="$t$" src="Example_fireflies_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     and
-    <img alt="$j$" src="Example_fireflies_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     are shown. A solution to the hybrid system
-    <img alt="$\mathcal{H}_1$" src="Example_fireflies_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     is depicted in Figure~\ref{fig:fireflyH1}. A solution to the hybrid system
-    <img alt="$\mathcal{H}_2$" src="Example_fireflies_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     is depicted in Figure~\ref{fig:fireflyH2}.
    </p>
    <p>

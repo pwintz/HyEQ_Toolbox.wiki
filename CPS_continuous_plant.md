@@ -9,13 +9,13 @@
    <!--introduction-->
    <p>
     In this example a unicycle type mobile robot is simulated using the hybrid system toolbox. It is assumed that the forward velocity can be either 1 or 0, and the control command is
-    <img alt="$u\in\mathbf{R}$" src="CPS_continuous_plant_eq12807357889647964547.png" style="width:39px;height:11px;"/>
+    $u\in\mathbf{R}$
     . The control input is assumed be remain between
-    <img alt="$\pm 1$" src="CPS_continuous_plant_eq17672484632548418367.png" style="width:17px;height:10px;"/>
+    $\pm 1$
     , i.e.,
-    <img alt="$u \in [U_{\min},\ U_{\max}] := [-1,+1]$" src="CPS_continuous_plant_eq14834380214571663819.png" style="width:178px;height:15px;"/>
+    $u \in [U_{\min},\ U_{\max}] := [-1,+1]$
     . Moreover, the unicycle is initialized at the origin and required to reach the boundry of a circle of radius
-    <img alt="$X_{\max}$" src="CPS_continuous_plant_eq14083415132084910566.png" style="width:31px;height:13px;"/>
+    $X_{\max}$
    </p>
    <!--/introduction-->
    <h2>
@@ -80,33 +80,33 @@
    </h2>
    <p>
     A unicycle mobile robot is a continuous-time nonlinear system. Let
-    <img alt="$x_1$" src="CPS_continuous_plant_eq15101748249292083964.png" style="width:13px;height:9px;"/>
+    $x_1$
     and
-    <img alt="$x_2$" src="CPS_continuous_plant_eq06755002702476203006.png" style="width:13px;height:9px;"/>
+    $x_2$
     be the position of the unicycle on 2D plane and
-    <img alt="$x_3$" src="CPS_continuous_plant_eq17611953247826456126.png" style="width:13px;height:10px;"/>
+    $x_3$
     be the orientation. The kinematics model is given by
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 \dot x_1 = v \sin x_3\\
 \dot x_2 = v \cos x_3\\
 \dot x_3 = u,
-\end{array}$$" src="CPS_continuous_plant_eq12816612727749993333.png" style="width:79px;height:49px;"/>
+\end{array}$$
    </p>
    <p>
     where the forward velocity
-    <img alt="$v$" src="CPS_continuous_plant_eq10084146807967347884.png" style="width:7px;height:7px;"/>
+    $v$
     is assumed to be constant, and without loss of generality
-    <img alt="$v = 1$" src="CPS_continuous_plant_eq04890405764737709860.png" style="width:34px;height:10px;"/>
+    $v = 1$
     . The states and input of the system are
-    <img alt="$(x_1,x_2,x_3)\in\mathbf{R}^{3}$" src="CPS_continuous_plant_eq12789099989374473118.png" style="width:102px;height:17px;"/>
+    $(x_1,x_2,x_3)\in\mathbf{R}^{3}$
     and
-    <img alt="$u \in \mathbf{R}$" src="CPS_continuous_plant_eq08290291888297254368.png" style="width:39px;height:11px;"/>
+    $u \in \mathbf{R}$
     , respectively. We express this system as a hybrid control system with the following data:
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(x,u):=\left[\begin{array}{c}
    \sin x_{3} \\
    \cos x_{3} \\
@@ -120,7 +120,7 @@ g(x,u):=\left[ \begin{array}{c}
                    0
                \end{array}\right],
    &amp; D: = \emptyset
-\end{array}$$" src="CPS_continuous_plant_eq11237353764497400843.png" style="width:530px;height:124px;"/>
+\end{array}$$
    </p>
    <h2 id="3">
     Simulink Model
@@ -138,12 +138,12 @@ g(x,u):=\left[ \begin{array}{c}
     <b>
      flow map
     </b>
-    <img alt="$f$" src="CPS_continuous_plant_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     block and
     <b>
      flow set
     </b>
-    <img alt="$C$" src="CPS_continuous_plant_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     block.
    </p>
    <img alt="" hspace="5" src="CPS_continuous_plant_02.png" vspace="5"/>

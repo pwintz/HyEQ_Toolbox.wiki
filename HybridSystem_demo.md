@@ -64,15 +64,15 @@
    </h2>
    <p>
     In this page, we will consider, as an example, a bouncing ball with state
-    <img alt="$x = (x_1, x_2),$" src="HybridSystem_demo_eq00080135423586257326.png" style="width:78px;height:15px;"/>
+    $x = (x_1, x_2),$
     where
-    <img alt="$h := x_1$" src="HybridSystem_demo_eq12458412910996151950.png" style="width:44px;height:13px;"/>
+    $h := x_1$
     is the height of the ball and
-    <img alt="$v := x_2$" src="HybridSystem_demo_eq12608205199995062225.png" style="width:44px;height:9px;"/>
+    $v := x_2$
     is the vertical velocity. The ball can be modeled as the following hybrid system:
    </p>
    <p>
-    <img alt="$$
+    $$
 \left\{\begin{array}{ll}
     \left[\begin{array}{c} \dot x_1 \\ \dot x_2 \end{array}\right]
                    = \left[\begin{array}{c} x_2 \\ -\gamma \end{array}\right]
@@ -82,13 +82,13 @@
                    = \left[\begin{array}{c} x_1 \\ -\lambda x_2 \end{array}\right]
            &amp;x \in D := \{ (x_1, x_2) \in R^2 \mid x_1 \leq 0,\: x_2 \leq 0 \}
 \end{array} \right.
-$$" src="HybridSystem_demo_eq01955370174982338042.png" style="width:438px;height:89px;"/>
+$$
    </p>
    <p>
     where
-    <img alt="$\gamma &gt; 0$" src="HybridSystem_demo_eq07815018058333372610.png" style="width:35px;height:14px;"/>
+    $\gamma &gt; 0$
     is the acceleration due to gravity and
-    <img alt="$\lambda \geq 0$" src="HybridSystem_demo_eq03312570559620257639.png" style="width:34px;height:13px;"/>
+    $\lambda \geq 0$
     is the coefficient of restitution when the ball hits the ground.
    </p>
    <p>
@@ -166,9 +166,9 @@ $$" src="HybridSystem_demo_eq01955370174982338042.png" style="width:438px;height
      properties
     </tt>
     blocks. The first defines variable variables for the system parameters
-    <img alt="$\gamma$" src="HybridSystem_demo_eq17508378523367818359.png" style="width:8px;height:10px;"/>
+    $\gamma$
     and
-    <img alt="$\lambda$" src="HybridSystem_demo_eq14606202617661871665.png" style="width:8px;height:11px;"/>
+    $\lambda$
     .
    </p>
    <pre class="language-matlab"><span class="keyword">classdef</span> BouncingBall &lt; HybridSystem
@@ -203,11 +203,11 @@ $$" src="HybridSystem_demo_eq01955370174982338042.png" style="width:438px;height
 </pre>
    <p>
     For more complicated systems, it is sometimes useful to define constants for a range of indices. For example, if
-    <img alt="$u, v \in \mathbf{R}^{4}$" src="HybridSystem_demo_eq16208374961680633379.png" style="width:58px;height:16px;"/>
+    $u, v \in \mathbf{R}^{4}$
     and
    </p>
    <p>
-    <img alt="$$x = \left[\begin{array}{c} u, v \end{array}\right],$$" src="HybridSystem_demo_eq09729852365959953811.png" style="width:83px;height:18px;"/>
+    $$x = \left[\begin{array}{c} u, v \end{array}\right],$$
    </p>
    <p>
     then we could define the following immutable properties:
@@ -491,13 +491,13 @@ bb_system.lambda = 0.8;
      jumpSetIndicator
     </tt>
     will produce unpredictable behavior because the hybrid solver does not move monotonically forward in time; Sometimes, the solver backtracks while computing a solution to
-    <img alt="$\dot{x} = f(x),$" src="HybridSystem_demo_eq06396827663402769090.png" style="width:60px;height:15px;"/>
+    $\dot{x} = f(x),$
     such as when searching for the time when
-    <img alt="$x$" src="HybridSystem_demo_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     enters
-    <img alt="$D$" src="HybridSystem_demo_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     or leaves
-    <img alt="$C$" src="HybridSystem_demo_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     . The
     <tt>
      jumpMap
@@ -552,9 +552,9 @@ assert(sys.my_property == 3.14)
    </h2>
    <p>
     When implementing a hybrid system, it is helpful to verify that certain points are or are not in
-    <img alt="$C$" src="HybridSystem_demo_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     or in
-    <img alt="$D.$" src="HybridSystem_demo_eq13236519913524829366.png" style="width:16px;height:10px;"/>
+    $D.$
     This is accomplished in
     <tt>
      HybridSystem
@@ -932,7 +932,7 @@ hpb.color(<span class="string">'red'</span>).legend(<span class="string">'Modifi
     Suppose we want to compute the total energy of the bouncing ball:
    </p>
    <p>
-    <img alt="$$E(x) = \gamma x_1 + \frac{1}{2} x_2^2.$$" src="HybridSystem_demo_eq14543380187058855037.png" style="width:120px;height:30px;"/>
+    $$E(x) = \gamma x_1 + \frac{1}{2} x_2^2.$$
    </p>
    <p>
     We can map the
@@ -952,9 +952,9 @@ hpb.color(<span class="string">'red'</span>).legend(<span class="string">'Modifi
      transform
     </tt>
     function. (Note that the state dimension before (
-    <img alt="$n=2$" src="HybridSystem_demo_eq03252347033403533598.png" style="width:35px;height:10px;"/>
+    $n=2$
     ) and after (
-    <img alt="$n=1$" src="HybridSystem_demo_eq17081986097113355080.png" style="width:34px;height:10px;"/>
+    $n=1$
     ) are not the same.)
    </p>
    <pre class="codeinput">clf
@@ -1033,7 +1033,7 @@ bb_system.solve(x0, tspan, jspan, config);
      <ol>
       <li>
        Jump/Flow Priority for determining the behavior of solutions in
-       <img alt="$C \cap D$" src="HybridSystem_demo_eq11999994980825877005.png" style="width:39px;height:11px;"/>
+       $C \cap D$
        .
       </li>
       <li>

@@ -94,157 +94,157 @@
    </h2>
    <p>
     Consider the controlled hybrid systems
-    <img alt="$\mathcal H_1$" src="CompositeHybridSystem_demo_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2$" src="CompositeHybridSystem_demo_eq17345953345412758164.png" style="width:18px;height:13px;"/>
+    $\mathcal H_2$
     with data
-    <img alt="$(f_1, g_1, C_1, D_1)$" src="CompositeHybridSystem_demo_eq11422272616407182306.png" style="width:89px;height:15px;"/>
+    $(f_1, g_1, C_1, D_1)$
     and
-    <img alt="$(f_2, g_2, C_2, D_2)$" src="CompositeHybridSystem_demo_eq15984287157275084275.png" style="width:89px;height:15px;"/>
+    $(f_2, g_2, C_2, D_2)$
     and state spaces
-    <img alt="$\mathcal X_1$" src="CompositeHybridSystem_demo_eq01164184668950584742.png" style="width:14px;height:13px;"/>
+    $\mathcal X_1$
     and
-    <img alt="$\mathcal X_2.$" src="CompositeHybridSystem_demo_eq11285931500852445904.png" style="width:19px;height:13px;"/>
+    $\mathcal X_2.$
     Let
-    <img alt="$x_1 \in \mathcal X_1$" src="CompositeHybridSystem_demo_eq00366550372947973915.png" style="width:47px;height:13px;"/>
+    $x_1 \in \mathcal X_1$
     and
-    <img alt="$x_2 \in \mathcal X_2.$" src="CompositeHybridSystem_demo_eq03229265331935422905.png" style="width:52px;height:13px;"/>
+    $x_2 \in \mathcal X_2.$
     The dynamics of
-    <img alt="$\mathcal H_1$" src="CompositeHybridSystem_demo_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2$" src="CompositeHybridSystem_demo_eq17345953345412758164.png" style="width:18px;height:13px;"/>
+    $\mathcal H_2$
     are
    </p>
    <p>
-    <img alt="$$ \left\{\begin{array}{ll}
+    $$ \left\{\begin{array}{ll}
    \dot{x}_1 = f_1(x_1, u_{C1}, t, j_1) &amp;(x_1, u_{C1}, t, j_1) \in C_1 \\
    x_1^+ = g_1(x_1, u_{D1}, t, j_1) &amp;(x_1, u_{D1}, t, j_1) \in D_1
 \end{array} \right. \quad $$ and
 $$ \quad \left\{\begin{array}{ll}
    \dot{x}_2 = f_2(x_2, u_{C2}, t, j_2) &amp;(x_2, u_{C2}, t, j_2) \in C_2 \\
    x_2^+ = g_2(x_2, u_{D2}, t, j_2) &amp;(x_2, u_{D2}, t, j_2) \in D_2.
-\end{array}. \right. $$" src="CompositeHybridSystem_demo_eq15091468744987222659.png" style="width:664px;height:36px;"/>
+\end{array}. \right. $$
    </p>
    <p>
     Each subsystem also has output values
    </p>
    <p>
-    <img alt="$$ \left\{\begin{array}{l}
+    $$ \left\{\begin{array}{l}
    y_{C1} = h_{C1}(x_1, u_{C1}, t, j_1) \\
    y_{D1} = h_{D1}(x_1, u_{D1}, t, j_1)
 \end{array} \right. \quad $$ and $$ \quad
  \left\{\begin{array}{l}
    y_{C2} = h_{C1}(x_2, u_{C2}, t, j_2)  \\
    y_{D2} = h_{D2}(x_2, u_{D2}, t, j_2) .
-\end{array} \right. $$" src="CompositeHybridSystem_demo_eq12236534586753419326.png" style="width:410px;height:36px;"/>
+\end{array} \right. $$
    </p>
    <p>
     Note that
-    <img alt="$\mathcal H_1$" src="CompositeHybridSystem_demo_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2$" src="CompositeHybridSystem_demo_eq17345953345412758164.png" style="width:18px;height:13px;"/>
+    $\mathcal H_2$
     use the same continuous time
-    <img alt="$t$" src="CompositeHybridSystem_demo_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     but different discrete times
-    <img alt="$j_1$" src="CompositeHybridSystem_demo_eq11027772336683391126.png" style="width:10px;height:14px;"/>
+    $j_1$
     and
-    <img alt="$j_2$" src="CompositeHybridSystem_demo_eq10188813646118110527.png" style="width:11px;height:14px;"/>
+    $j_2$
     because they jump independently of each other.
    </p>
    <p>
     To create feedback connections between
-    <img alt="$\mathcal H_1$" src="CompositeHybridSystem_demo_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2,$" src="CompositeHybridSystem_demo_eq09714297751090636819.png" style="width:22px;height:14px;"/>
+    $\mathcal H_2,$
     we choose the inputs
    </p>
    <p>
-    <img alt="$$ \left\{\begin{array}{l}
+    $$ \left\{\begin{array}{l}
   u_{C1} = \kappa_{1C}(y_{C1}, y_{C2}, t, j_1) \\
   u_{D1} = \kappa_{1D}(y_{D1}, y_{D2}, t, j_1)\end{array}\right.\quad $$ and
 $$ \quad \left\{\begin{array}{l}
   u_{C2} = \kappa_{2C}(y_{C1}, y_{C2}, t, j_2) \\
-  u_{D2} = \kappa_{2D}(y_{D1}, y_{D2}, t, j_2)\end{array}.\right.$$" src="CompositeHybridSystem_demo_eq18350766778839569292.png" style="width:433px;height:36px;"/>
+  u_{D2} = \kappa_{2D}(y_{D1}, y_{D2}, t, j_2)\end{array}.\right.$$
    </p>
    <p>
     We define the system
-    <img alt="$\tilde H$" src="CompositeHybridSystem_demo_eq01879709563122643720.png" style="width:13px;height:14px;"/>
+    $\tilde H$
     as the composition of subsystems
-    <img alt="$\mathcal H_1$" src="CompositeHybridSystem_demo_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2.$" src="CompositeHybridSystem_demo_eq09902766696422051011.png" style="width:22px;height:13px;"/>
+    $\mathcal H_2.$
     The state
-    <img alt="$\tilde x$" src="CompositeHybridSystem_demo_eq15630970586153144333.png" style="width:8px;height:10px;"/>
+    $\tilde x$
     of
-    <img alt="$\tilde H$" src="CompositeHybridSystem_demo_eq01879709563122643720.png" style="width:13px;height:14px;"/>
+    $\tilde H$
     is the concatenation of
-    <img alt="$x_1$" src="CompositeHybridSystem_demo_eq15101748249292083964.png" style="width:13px;height:9px;"/>
+    $x_1$
     and
-    <img alt="$x_2$" src="CompositeHybridSystem_demo_eq06755002702476203006.png" style="width:13px;height:9px;"/>
+    $x_2$
     along with
-    <img alt="$j_1, j_2\in N$" src="CompositeHybridSystem_demo_eq00025579193765356515.png" style="width:62px;height:14px;"/>
+    $j_1, j_2\in N$
     that track the discrete times of the subsystems (since they can jump at different times). That is,
-    <img alt="$\tilde x = (x_1, x_2, j_1, j_2).$" src="CompositeHybridSystem_demo_eq08143250618024972596.png" style="width:114px;height:15px;"/>
+    $\tilde x = (x_1, x_2, j_1, j_2).$
     The system will flow when both subsystems are in their respective flow sets and to jump whenever either is in their jump set. Thus, we use the flow set
-    <img alt="$\tilde C := C_1 \times C_2,$" src="CompositeHybridSystem_demo_eq11578791531056926493.png" style="width:89px;height:17px;"/>
+    $\tilde C := C_1 \times C_2,$
     and the jump set
-    <img alt="$\tilde D = (D_1 \times \mathcal X_2) \bigcup (\mathcal X_1 \times D_2).$" src="CompositeHybridSystem_demo_eq16648396346647310880.png" style="width:178px;height:18px;"/>
+    $\tilde D = (D_1 \times \mathcal X_2) \bigcup (\mathcal X_1 \times D_2).$
     In simulations, priority is given to jumps when
-    <img alt="$x$" src="CompositeHybridSystem_demo_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     in the intesection of
-    <img alt="$C$" src="CompositeHybridSystem_demo_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="CompositeHybridSystem_demo_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     . The flow map is
    </p>
    <p>
-    <img alt="$$ \dot{\tilde{x}} = \tilde{f}(\tilde x):= \left[\begin{array}{c}
+    $$ \dot{\tilde{x}} = \tilde{f}(\tilde x):= \left[\begin{array}{c}
       f_1(x_1, u_{1C}, t, j_1) \\
       f_2(x_2, _{2C}, t, j_2) \\
       0 \\
-      0 \end{array}\right].$$" src="CompositeHybridSystem_demo_eq05518698054412584854.png" style="width:218px;height:71px;"/>
+      0 \end{array}\right].$$
    </p>
    <p>
     The jump map depends on whether
-    <img alt="$\tilde x$" src="CompositeHybridSystem_demo_eq15630970586153144333.png" style="width:8px;height:10px;"/>
+    $\tilde x$
     is in
-    <img alt="$D_1\times \mathcal X_2$" src="CompositeHybridSystem_demo_eq16782903949625800905.png" style="width:51px;height:13px;"/>
+    $D_1\times \mathcal X_2$
     or
-    <img alt="$\mathcal X_1 \times D_2$" src="CompositeHybridSystem_demo_eq01627909796381605410.png" style="width:51px;height:13px;"/>
+    $\mathcal X_1 \times D_2$
     . If
-    <img alt="$\tilde x \in D_1\times \mathcal X_2,$" src="CompositeHybridSystem_demo_eq17062807375440727606.png" style="width:82px;height:14px;"/>
+    $\tilde x \in D_1\times \mathcal X_2,$
     then
    </p>
    <p>
-    <img alt="$$\tilde x^+ = \tilde{g}_1(\tilde x):= \left[\begin{array}{c}
+    $$\tilde x^+ = \tilde{g}_1(\tilde x):= \left[\begin{array}{c}
       g_1(x_1, u_{1D}, t, j_1) \\
       x_2 \\
       j_1 + 1 \\
-      j_2 \end{array}\right],$$" src="CompositeHybridSystem_demo_eq02423307098297218951.png" style="width:231px;height:71px;"/>
+      j_2 \end{array}\right],$$
    </p>
    <p>
     if
-    <img alt="$\tilde x \in \mathcal X_1 \times D_2,$" src="CompositeHybridSystem_demo_eq04954548889891951850.png" style="width:82px;height:14px;"/>
+    $\tilde x \in \mathcal X_1 \times D_2,$
     then
    </p>
    <p>
-    <img alt="$$\tilde x^+ = \tilde{g}_2(\tilde x):= \left[\begin{array}{c}
+    $$\tilde x^+ = \tilde{g}_2(\tilde x):= \left[\begin{array}{c}
       x_1 \\
       g_2(x_2, u_{2D}, t, j_2) \\
       j_1 \\
-      j_2 + 1 \end{array}\right],$$" src="CompositeHybridSystem_demo_eq02166612184183800394.png" style="width:231px;height:71px;"/>
+      j_2 + 1 \end{array}\right],$$
    </p>
    <p>
     and if
-    <img alt="$\tilde x \in D_1 \times D_2,$" src="CompositeHybridSystem_demo_eq12367938646746054728.png" style="width:83px;height:14px;"/>
+    $\tilde x \in D_1 \times D_2,$
     then
    </p>
    <p>
-    <img alt="$$\tilde x^+ = \tilde{g}_2(\tilde x):= \left[\begin{array}{c}
+    $$\tilde x^+ = \tilde{g}_2(\tilde x):= \left[\begin{array}{c}
       g_1(x_1, u_{1D}, t, j_1) \\
       g_2(x_2, u_{2D}, t, j_2) \\
       j_1 + 1\\
-      j_2 + 1 \end{array}\right].$$" src="CompositeHybridSystem_demo_eq00513400047599751574.png" style="width:231px;height:71px;"/>
+      j_2 + 1 \end{array}\right].$$
    </p>
    <h2 id="2">
     Outline of How To Create a Composite System
@@ -327,9 +327,9 @@ $$ \quad \left\{\begin{array}{l}
    </h2>
    <p>
     In the Hybrid Equations Toolbox, hybrid subsystems, such as
-    <img alt="$\mathcal{H}_1$" src="CompositeHybridSystem_demo_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     and
-    <img alt="$\mathcal{H}_2$" src="CompositeHybridSystem_demo_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     above, are represented by the
     <tt>
      HybridSubsystem
@@ -410,13 +410,13 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
     ). Mathematically, we write the hybrid subsystem as
    </p>
    <p>
-    <img alt="$$ \mathcal{H}_{\mathrm{BB}}:\left\{\begin{array}{ll}
+    $$ \mathcal{H}_{\mathrm{BB}}:\left\{\begin{array}{ll}
    \dot{x} = f_{\mathrm{BB}}(x) := \left[\matrix{x_2 \\ -\gamma}\right]
       &amp; x \in C_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \geq 0 \textrm{ or } x_2 \geq 0\} \\
    x^+ = g_{\mathrm{BB}}(x, u_{D}) := \left[\matrix{x_1 \\ -\lambda x_2}\right]
                                       + \left[\matrix{0 \\ 1}\right]u_D
       &amp; x \in D_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \leq 0, x_2 \leq 0\}
-\end{array} \right.$$" src="CompositeHybridSystem_demo_eq06425935163702822408.png" style="width:611px;height:71px;"/>
+\end{array} \right.$$
    </p>
    <p>
     The bouncing ball subsystem is translated into MATLAB code as follows.
@@ -527,7 +527,7 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
     <ol>
      <li>
       The subsystem input
-      <img alt="$u$" src="CompositeHybridSystem_demo_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+      $u$
       is included as the second input argument for each functions.
      </li>
      <li>
@@ -548,15 +548,15 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
    </h2>
    <p>
     For each subsystem, the flow output function
-    <img alt="$h_C$" src="CompositeHybridSystem_demo_eq07756079644949404582.png" style="width:16px;height:13px;"/>
+    $h_C$
     and a jump output function
-    <img alt="$h_D$" src="CompositeHybridSystem_demo_eq03695818578162677535.png" style="width:16px;height:13px;"/>
+    $h_D$
     can be set by passing zero, one, or two function handles to the
     <tt>
      HybridSubsystem
     </tt>
     superclass constructor. If no output functions handles are given, explictly, then the output functions return the full subsystem state
-    <img alt="$h_C(x) = h_D(x) = x$" src="CompositeHybridSystem_demo_eq05878354340157456445.png" style="width:122px;height:15px;"/>
+    $h_C(x) = h_D(x) = x$
     . If one function handle is given, then it defines output for both flows and jumps. If two functions are given, then the first defines flow output and the second defines jump output. Both functions must have the same size outputs, which match the output_dimension. The output function handle must have input arguments in one of the following forms:
     <tt>
      (x), (x, u), (x, u, t)
@@ -626,19 +626,19 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
 </pre>
    <p>
     The second subsystem is a controller that decides the strength of each impluse with the goal of achieving periodic bouncing. The control strategy is very simple. At each bounce, the controller resets a timer. If the timer at the next bounce is less than the target period, then the strength of the impulse is increased, and if it is less, then the impulse is decreased. The state of the controller is
-    <img alt="$(p, \tau)$" src="CompositeHybridSystem_demo_eq07012248438401982077.png" style="width:31px;height:15px;"/>
+    $(p, \tau)$
     where
-    <img alt="$p$" src="CompositeHybridSystem_demo_eq03729901751903020778.png" style="width:8px;height:10px;"/>
+    $p$
     is the strength of the impulse that will be applied at the next jump and
-    <img alt="$\tau$" src="CompositeHybridSystem_demo_eq00761495372935892241.png" style="width:8px;height:7px;"/>
+    $\tau$
     is the timer. Let
-    <img alt="$T$" src="CompositeHybridSystem_demo_eq02773292069783016909.png" style="width:11px;height:10px;"/>
+    $T$
     be the desired period. Then, the dynamics of the controller are chosen to be
    </p>
    <p>
-    <img alt="$$\left\{ \begin{array}{ll} \left[\matrix{ \dot p \\ \dot \tau } \right] =
+    $$\left\{ \begin{array}{ll} \left[\matrix{ \dot p \\ \dot \tau } \right] =
 \left[\matrix{0 \\ 1}\right] &amp; u \in C := \{0\} \\ \left[\matrix{p^+ \\ \tau^+ } \right] =
-\left[\matrix{\max\{0, p + (T-\tau)\} \\ 0}\right] &amp; u \in D := \{1\} \end{array} \right. .$$" src="CompositeHybridSystem_demo_eq06880824197062799771.png" style="width:338px;height:71px;"/>
+\left[\matrix{\max\{0, p + (T-\tau)\} \\ 0}\right] &amp; u \in D := \{1\} \end{array} \right. .$$
    </p>
    <pre class="codeinput">target_period = 2.0;
 
@@ -666,9 +666,9 @@ controller_subsys = HybridSubsystemBuilder()<span class="keyword">...</span>
 </pre>
    <p>
     We can test that the data for the subsystems return values of the correct sizes and assert whether particular points are inside
-    <img alt="$C$" src="CompositeHybridSystem_demo_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     or
-    <img alt="$D$" src="CompositeHybridSystem_demo_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     .
    </p>
    <pre class="codeinput"> <span class="comment">% Evaluates functions at origin and checks output sizes.</span>
@@ -836,7 +836,7 @@ CompositeHybridSystem:
       </tt>
      </li>
      <li>
-      <img alt="$\vdots$" src="CompositeHybridSystem_demo_eq06665707213272113710.png" style="width:2px;height:14px;"/>
+      $\vdots$
      </li>
      <li>
       <tt>
@@ -862,19 +862,19 @@ sys.setFlowInput(<span class="string">'Plant'</span>, @(y1, y2) y1(1)-y2(1));
 </pre>
    <p>
     The input functions must have between zero and
-    <img alt="$N+2$" src="CompositeHybridSystem_demo_eq01286328325159573206.png" style="width:38px;height:12px;"/>
+    $N+2$
     input arguments, where
-    <img alt="$N$" src="CompositeHybridSystem_demo_eq05705075896852816573.png" style="width:13px;height:10px;"/>
+    $N$
     is the number of subsystems. The first
-    <img alt="$N$" src="CompositeHybridSystem_demo_eq05705075896852816573.png" style="width:13px;height:10px;"/>
+    $N$
     arguments are passed the output values of each corresponding subsystem, and, if present, the
-    <img alt="$N+1$" src="CompositeHybridSystem_demo_eq10771207345375056811.png" style="width:38px;height:12px;"/>
+    $N+1$
     argument is passed the continuous time
     <tt>
      t
     </tt>
     for the composite system (which equals the continuous time of the subsystems), and the
-    <img alt="$N+2$" src="CompositeHybridSystem_demo_eq01286328325159573206.png" style="width:38px;height:12px;"/>
+    $N+2$
     argument is passed the discrete time
     <tt>
      j

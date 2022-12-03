@@ -175,9 +175,9 @@ sol = sys.solve(x0, [0, 100], [0, 100])
 </pre>
    <p>
     Plot the solution, using different colors when
-    <img alt="$q=0$" src="MATLAB_switched_system_example_demo_eq09610674233303638666.png" style="width:33px;height:14px;"/>
+    $q=0$
     and
-    <img alt="$q=1$" src="MATLAB_switched_system_example_demo_eq12657942344642214691.png" style="width:33px;height:14px;"/>
+    $q=1$
     .
    </p>
    <pre class="codeinput">clf

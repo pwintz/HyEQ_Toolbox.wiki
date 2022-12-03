@@ -91,7 +91,7 @@
     The bouncing ball system on a moving platform is modeled as a hybrid system with the following data:
    </p>
    <p>
-    <img alt="$$\left\{\begin{array}{ll}
+    $$\left\{\begin{array}{ll}
 f(x,u):=\left[\begin{array}{c}
    x_{2} \\
  -\gamma
@@ -103,15 +103,15 @@ g(x,u):=\left[ \begin{array}{c}
                \end{array}\right],
    &amp; D: = \{ (x,u) \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \leq u, \
   x_{2} \leq 0\}
-\end{array}\right.$$" src="Help_bouncing_ball_with_input_eq14086797660091059268.png" style="width:428px;height:89px;"/>
+\end{array}\right.$$
    </p>
    <p>
     where
-    <img alt="$\gamma &gt;0$" src="Help_bouncing_ball_with_input_eq17987152713756798170.png" style="width:35px;height:14px;"/>
+    $\gamma &gt;0$
     is the acceleration due to gravity,
-    <img alt="$u$" src="Help_bouncing_ball_with_input_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     is the height of the platform given as an input, and
-    <img alt="$\lambda \in [0,1)$" src="Help_bouncing_ball_with_input_eq02611525270196218250.png" style="width:56px;height:15px;"/>
+    $\lambda \in [0,1)$
     is the coefficient of restitution.
    </p>
    <h2 id="3">
@@ -166,9 +166,9 @@ g(x,u):=\left[ \begin{array}{c}
    <img alt="" hspace="5" src="Help_bouncing_ball_with_input_01.png" vspace="5"/>
    <p>
     Looking inside the hybrid system block 'HS' shows that the functions
-    <img alt="$f, g, C,$" src="Help_bouncing_ball_with_input_eq01129529851149616991.png" style="width:42px;height:14px;"/>
+    $f, g, C,$
     and
-    <img alt="$D$" src="Help_bouncing_ball_with_input_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     are defined using MATLAB function blocks The contents of the blocks
     <b>
      flow map
@@ -288,9 +288,9 @@ g(x,u):=\left[ \begin{array}{c}
    </h2>
    <p>
     Above, the functions
-    <img alt="$f, g, C,$" src="Help_bouncing_ball_with_input_eq01129529851149616991.png" style="width:42px;height:14px;"/>
+    $f, g, C,$
     and
-    <img alt="$D$" src="Help_bouncing_ball_with_input_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     are defined using MATLAB function blocks, but in some cases, one may want to use other Simulink blocks instead of writing custom functions. The Simulink model, below, shows the jump set
     <tt>
      D
@@ -303,19 +303,19 @@ g(x,u):=\left[ \begin{array}{c}
    </h2>
    <p>
     Let the input function be
-    <img alt="$u(t,j) = 0.6$" src="Help_bouncing_ball_with_input_eq05297569468293708471.png" style="width:76px;height:15px;"/>
+    $u(t,j) = 0.6$
     for
-    <img alt="$t \in [0, 2.5)$" src="Help_bouncing_ball_with_input_eq07571856407852459795.png" style="width:65px;height:15px;"/>
+    $t \in [0, 2.5)$
     and
-    <img alt="$u(t, j) = 0$" src="Help_bouncing_ball_with_input_eq09867326761875749528.png" style="width:65px;height:15px;"/>
+    $u(t, j) = 0$
     for
-    <img alt="$t \geq 2$" src="Help_bouncing_ball_with_input_eq12795703727632067907.png" style="width:32px;height:13px;"/>
+    $t \geq 2$
     , and let
-    <img alt="$\gamma = 9.81$" src="Help_bouncing_ball_with_input_eq00624305711098809046.png" style="width:54px;height:14px;"/>
+    $\gamma = 9.81$
     and
-    <img alt="$\lambda=0.8$" src="Help_bouncing_ball_with_input_eq11105101249368346367.png" style="width:46px;height:11px;"/>
+    $\lambda=0.8$
     . The solution to the bouncing ball system from
-    <img alt="$x(0,0)=[1,0]^\top$" src="Help_bouncing_ball_with_input_eq00625332579508357416.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[1,0]^\top$
     and with
     <tt>
      T=10
@@ -329,9 +329,9 @@ g(x,u):=\left[ \begin{array}{c}
      0.6
     </tt>
     until
-    <img alt="$t = 2$" src="Help_bouncing_ball_with_input_eq03599317120891285387.png" style="width:32px;height:10px;"/>
+    $t = 2$
     , when the platform drops to
-    <img alt="$0$" src="Help_bouncing_ball_with_input_eq11318174275339748612.png" style="width:6px;height:10px;"/>
+    $0$
     .
    </p>
    <img alt="" hspace="5" src="Help_bouncing_ball_with_input_04.png" vspace="5"/>

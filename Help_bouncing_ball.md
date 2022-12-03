@@ -117,7 +117,7 @@
     The bouncing ball is modeled as a hybrid system with the following data:
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(x) := \left[\begin{array}{c}
       x_{2} \\
     -\gamma
@@ -128,13 +128,13 @@ g(x) := \left[ \begin{array}{c}
              0 \\ -\lambda x_{2}
         \end{array}\right],
    &amp; D := \{x \in \mathbf{R}^2 \times \mathbf{R} \mid x_1 \leq 0,\ x_2 \leq 0\}
-\end{array}$$" src="Help_bouncing_ball_eq13912293053735766551.png" style="width:368px;height:89px;"/>
+\end{array}$$
    </p>
    <p>
     where
-    <img alt="$\gamma &gt; 0$" src="Help_bouncing_ball_eq07815018058333372610.png" style="width:35px;height:14px;"/>
+    $\gamma &gt; 0$
     is the acceleration due to gravity and
-    <img alt="$\lambda \in [0,1)$" src="Help_bouncing_ball_eq02611525270196218250.png" style="width:56px;height:15px;"/>
+    $\lambda \in [0,1)$
     is the coefficient of restitution. For this example, we consider a ball bouncing on a floor at zero height.
    </p>
    <h2 id="3">
@@ -146,15 +146,15 @@ g(x) := \left[ \begin{array}{c}
    <img alt="" hspace="5" src="Help_bouncing_ball_01.png" vspace="5"/>
    <p>
     Double-click black hybrid system
-    <img alt="$\mathcal{H}$" src="Help_bouncing_ball_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+    $\mathcal{H}$
     block open a dialog box where you can specify function handles for
-    <img alt="$f$" src="Help_bouncing_ball_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     ,
-    <img alt="$g$" src="Help_bouncing_ball_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     ,
-    <img alt="$C$" src="Help_bouncing_ball_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , and
-    <img alt="$D$" src="Help_bouncing_ball_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     , and other system configuration options.
    </p>
    <p>
@@ -324,7 +324,7 @@ g(x) := \left[ \begin{array}{c}
    </h2>
    <p>
     A solution to the bouncing ball system from
-    <img alt="$x(0,0)=[1,0]^\top$" src="Help_bouncing_ball_eq00625332579508357416.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[1,0]^\top$
     and with
     <tt>
      TSPAN = [0 10]
@@ -338,17 +338,17 @@ g(x) := \left[ \begin{array}{c}
      rule = 1
     </tt>
     ,
-    <img alt="$g = -9.8$" src="Help_bouncing_ball_eq13646144333099981226.png" style="width:57px;height:14px;"/>
+    $g = -9.8$
     , and
-    <img alt="$\lambda = 0.9$" src="Help_bouncing_ball_eq07148858646722997024.png" style="width:46px;height:11px;"/>
+    $\lambda = 0.9$
     is shown plotted against continuous time
-    <img alt="$t$" src="Help_bouncing_ball_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     :
    </p>
    <img alt="" hspace="5" src="Help_bouncing_ball_03.png" vspace="5"/>
    <p>
     and against discrete time
-    <img alt="$j$" src="Help_bouncing_ball_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     :
    </p>
    <img alt="" hspace="5" src="Help_bouncing_ball_04.png" vspace="5"/>

@@ -86,27 +86,27 @@
      deterministic finite automaton
     </i>
     (DFA) is a system with inputs, states, and outputs taking values from finite sets that are updated at discrete transitions (or jumps) triggered by its inputs. For a FSM with state
-    <img alt="$q \in Q$" src="CPS_finite_state_machine_eq04041374037222419255.png" style="width:36px;height:14px;"/>
+    $q \in Q$
     and input
-    <img alt="$u \in \Sigma,$" src="CPS_finite_state_machine_eq12683930039196951748.png" style="width:40px;height:14px;"/>
+    $u \in \Sigma,$
     the update mechanism at jumps is determined by the difference equation
    </p>
    <p>
-    <img alt="$$
+    $$
 q^+ = \delta(q,u) \qquad (q,u) \in Q \times \Sigma
-$$" src="CPS_finite_state_machine_eq13391842832525565440.png" style="width:196px;height:17px;"/>
+$$
    </p>
    <p>
     and the output of the system is
    </p>
    <p>
-    <img alt="$$y = h(q) \qquad q \in Q.$$" src="CPS_finite_state_machine_eq10376677514656755465.png" style="width:123px;height:15px;"/>
+    $$y = h(q) \qquad q \in Q.$$
    </p>
    <p>
     The FSM system is modeled as a hybrid system with the following data:
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(q,u):=\left[\begin{array}{c}
    0 \\
    0
@@ -119,13 +119,13 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
    &amp; D: = \{ (q,u) \in Q \times \Sigma \mid \delta(q, u) \neq q\}
 \\
   y:= h(q) = q
-\end{array}$$" src="CPS_finite_state_machine_eq05223636958638552333.png" style="width:443px;height:87px;"/>
+\end{array}$$
    </p>
    <p>
     where the state is given by
-    <img alt="$q = (q_{1}, q_{2})\in Q := \{0, 1, 2\}\times \{-1, 0, 1\}$" src="CPS_finite_state_machine_eq03654914364454243773.png" style="width:250px;height:15px;"/>
+    $q = (q_{1}, q_{2})\in Q := \{0, 1, 2\}\times \{-1, 0, 1\}$
     and the input is given by
-    <img alt="$u = (u_{1}, u_{2})\in \Sigma := \{0, 1\}\times \{0, 1\}$" src="CPS_finite_state_machine_eq10929990110537008256.png" style="width:215px;height:15px;"/>
+    $u = (u_{1}, u_{2})\in \Sigma := \{0, 1\}\times \{0, 1\}$
     .
    </p>
    <h2 id="3">
@@ -193,9 +193,9 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
    <img alt="" hspace="5" src="CPS_finite_state_machine_02.png" vspace="5"/>
    <p>
     The functions used to define
-    <img alt="$g, C,$" src="CPS_finite_state_machine_eq16029338072191857546.png" style="width:28px;height:14px;"/>
+    $g, C,$
     and
-    <img alt="$D$" src="CPS_finite_state_machine_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     in the
     <tt>
      FSM
@@ -280,7 +280,7 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
     Let the input function be
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 u_{1}(t,u):=\left\{\begin{array}{ll}
    1 &amp; \textrm{if } t\in[2k,\ 2k + 0.4) = [0, 0.4) \cup [2, 2.4) \cup \cdots \\
    0 &amp; \textrm{otherwise} \\
@@ -290,17 +290,17 @@ u_{2}(t,u):=\left\{\begin{array}{ll}
    0 &amp; \textrm{otherwise} \\
  \end{array}\right.
 \end{array}
-$$" src="CPS_finite_state_machine_eq18081040844457663275.png" style="width:414px;height:89px;"/>
+$$
    </p>
    <p>
     for all
-    <img alt="$k\in \mathbf{N}$" src="CPS_finite_state_machine_eq13415473050769206977.png" style="width:38px;height:11px;"/>
+    $k\in \mathbf{N}$
     .
    </p>
    <img alt="" hspace="5" src="CPS_finite_state_machine_03.png" vspace="5"/>
    <p>
     The solution to the FSM system from
-    <img alt="$x(0,0)=[0,0]^\top$" src="CPS_finite_state_machine_eq08646199085733415159.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[0,0]^\top$
     and with
     <tt>
      T=10
@@ -314,9 +314,9 @@ $$" src="CPS_finite_state_machine_eq18081040844457663275.png" style="width:414px
      rule=1
     </tt>
     shows the mode transition of the FSM system. By comparing with the prior figure, we see that
-    <img alt="$q_1 = u_1 + u_2$" src="CPS_finite_state_machine_eq02580764731245609765.png" style="width:77px;height:12px;"/>
+    $q_1 = u_1 + u_2$
     and
-    <img alt="$q_2 = u_1 - u_1,$" src="CPS_finite_state_machine_eq11134534023308736778.png" style="width:82px;height:10px;"/>
+    $q_2 = u_1 - u_1,$
     as expected.
    </p>
    <img alt="" hspace="5" src="CPS_finite_state_machine_04.png" vspace="5"/>

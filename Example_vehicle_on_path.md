@@ -71,33 +71,33 @@
    </p>
    <p>
     Consider a vehicle modeled by a Dubins vehicle model with state vector
-    <img alt="$x=[\xi_1, \xi_2, \xi_3]^\top$" src="Example_vehicle_on_path_eq06207302130113598930.png" style="width:94px;height:17px;"/>
+    $x=[\xi_1, \xi_2, \xi_3]^\top$
     and with dynamics given by
-    <img alt="$\dot{\xi_1}=u\cos{\xi_3}$" src="Example_vehicle_on_path_eq07544140748492719450.png" style="width:76px;height:17px;"/>
+    $\dot{\xi_1}=u\cos{\xi_3}$
     ,
-    <img alt="$\dot{\xi_2}=u\sin{\xi_3}$" src="Example_vehicle_on_path_eq10599401375844567209.png" style="width:74px;height:17px;"/>
+    $\dot{\xi_2}=u\sin{\xi_3}$
     , and
-    <img alt="$\dot{\xi_3}=-\xi_3+r(q)$" src="Example_vehicle_on_path_eq04210100830532900493.png" style="width:98px;height:18px;"/>
+    $\dot{\xi_3}=-\xi_3+r(q)$
     . The input
-    <img alt="$u$" src="Example_vehicle_on_path_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     is the tangential velocity of the vehicle,
-    <img alt="$\xi_1$" src="Example_vehicle_on_path_eq06194978143718946110.png" style="width:11px;height:14px;"/>
+    $\xi_1$
     and
-    <img alt="$\xi_2$" src="Example_vehicle_on_path_eq06103566263685583416.png" style="width:11px;height:14px;"/>
+    $\xi_2$
     describe the vehicle's position on the plane, and
-    <img alt="$\xi_3$" src="Example_vehicle_on_path_eq10644682288308611040.png" style="width:11px;height:14px;"/>
+    $\xi_3$
     is the vehicle's orientation angle. Also consider a switching controller attempting to keep the vehicle inside the boundaries of a track given by
-    <img alt="$\{(\xi_1,\xi_2):-1\leq\xi_1\leq1\}$" src="Example_vehicle_on_path_eq14981024111633383902.png" style="width:146px;height:15px;"/>
+    $\{(\xi_1,\xi_2):-1\leq\xi_1\leq1\}$
     . A state
-    <img alt="$q \in \{1,2\}$" src="Example_vehicle_on_path_eq17899250213745791504.png" style="width:60px;height:15px;"/>
+    $q \in \{1,2\}$
     is used to define the modes of operation of the controller. When
-    <img alt="$q=1$" src="Example_vehicle_on_path_eq12657942344642214691.png" style="width:33px;height:14px;"/>
+    $q=1$
     , the vehicle is traveling to the left, and when
-    <img alt="$q=2$" src="Example_vehicle_on_path_eq16271342304716183105.png" style="width:33px;height:14px;"/>
+    $q=2$
     , the vehicle is traveling to the right. A logic variable
-    <img alt="$r$" src="Example_vehicle_on_path_eq03659017738081218615.png" style="width:6px;height:7px;"/>
+    $r$
     is defined in order to steer the vehicle back inside the boundary. The state of the closed-loop system is given by
-    <img alt="$x := [\xi^\top\ q]^\top$" src="Example_vehicle_on_path_eq12459504664319504242.png" style="width:75px;height:17px;"/>
+    $x := [\xi^\top\ q]^\top$
     .
    </p>
    <h2 id="3">
@@ -107,7 +107,7 @@
     A model of such a closed-loop system is given by
    </p>
    <p>
-    <img alt="$$ \begin{array}{l}
+    $$ \begin{array}{l}
 f(x,u) := \left[\begin{array}{c}
    u\cos(\xi_3) \\
    u\sin(\xi_3)\\
@@ -137,7 +137,7 @@ g(x,u) :=
 \\ \\
 D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
                  \mid(\xi_1 \geq 1,\  q = 2) \textrm{ or } (\xi_1 \leq -1,\  q=1)\}
-\end{array}$$" src="Example_vehicle_on_path_eq05194059885568694630.png" style="width:459px;height:246px;"/>
+\end{array}$$
    </p>
    <h2 id="4">
     Simulink Model
@@ -279,9 +279,9 @@ D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
    </h2>
    <p>
     A solution to the system above is plotted below with initial position
-    <img alt="$(\xi_1,\xi_2)=(0,0)$" src="Example_vehicle_on_path_eq11432444098948978472.png" style="width:92px;height:15px;"/>
+    $(\xi_1,\xi_2)=(0,0)$
     , initial orientation angle
-    <img alt="$\xi_3=\frac{\pi}{4}$" src="Example_vehicle_on_path_eq09804307883386936329.png" style="width:40px;height:16px;"/>
+    $\xi_3=\frac{\pi}{4}$
     radians,
     <tt>
      T=15

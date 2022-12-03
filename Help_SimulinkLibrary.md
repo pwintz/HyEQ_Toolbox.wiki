@@ -40,13 +40,13 @@
      <li>
       <a href="#4">
        Writing Functions for
-       <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+       $f$
        ,
-       <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+       $g$
        ,
-       <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+       $C$
        , and
-       <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+       $D$
       </a>
      </li>
      <li>
@@ -80,12 +80,12 @@
    <div>
     <ul>
      <li>
-      <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+      $\mathcal{H}$
       <b>
        defined with external functions
       </b>
       . For this block, the data of the system
-      <img alt="$(C, f, D, g)$" src="Help_SimulinkLibrary_eq14932705583095981208.png" style="width:67px;height:15px;"/>
+      $(C, f, D, g)$
       are defined as MATLAB functions in plain-text
       <tt>
        .m
@@ -93,23 +93,23 @@
       files. This block does not support systems with inputs.
      </li>
      <li>
-      <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+      $\mathcal{H}$
       <b>
        defined with external functions and inputs
       </b>
       . This block is the same as the prior one, except that it has inputs.
      </li>
      <li>
-      <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+      $\mathcal{H}$
       <b>
        defined with embedded functions
       </b>
       . For this block, the data of the system
-      <img alt="$(C, f, D, g)$" src="Help_SimulinkLibrary_eq14932705583095981208.png" style="width:67px;height:15px;"/>
+      $(C, f, D, g)$
       are defined as embedded functions that can only be edited within Simulink. This block does not support systems with inputs.
      </li>
      <li>
-      <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+      $\mathcal{H}$
       <b>
        defined with embedded functions and inputs
       </b>
@@ -128,7 +128,7 @@
    </p>
    <p>
     Next, we see inside the Simulink blocks for simulating a hybrid system
-    <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+    $\mathcal{H}$
     with inputs implemented with using
     <i>
      embedded MATLAB function blocks
@@ -144,7 +144,7 @@
      data
     </i>
     of the hybrid system
-    <img alt="$\mathcal{H}$" src="Help_SimulinkLibrary_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+    $\mathcal{H}$
     :
    </p>
    <div>
@@ -155,11 +155,11 @@
        flow map f
       </tt>
       . Its input is a vector with components defining the state of the system
-      <img alt="$x$" src="Help_SimulinkLibrary_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       , and the input
-      <img alt="$u$" src="Help_SimulinkLibrary_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+      $u$
       . Its output is the value of the flow map
-      <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+      $f$
       which is connected to the  input of an integrator.
      </li>
      <li>
@@ -168,21 +168,21 @@
        flow set C
       </tt>
       . Its input is a vector with components
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       and input
-      <img alt="$u$" src="Help_SimulinkLibrary_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+      $u$
       of the
       <i>
        Integrator system
       </i>
       . Its output is equal to
-      <img alt="$1$" src="Help_SimulinkLibrary_eq02136768035765927026.png" style="width:6px;height:10px;"/>
+      $1$
       if the state belongs to the set
-      <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+      $C$
       or equal to
-      <img alt="$0$" src="Help_SimulinkLibrary_eq11318174275339748612.png" style="width:6px;height:10px;"/>
+      $0$
       otherwise. The minus notation denotes the previous value of the variables (before integration). The value
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       is obtained from the state port of the integrator.
      </li>
      <li>
@@ -191,15 +191,15 @@
        jump map g
       </tt>
       . Its input is a vector with components
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       and input
-      <img alt="$u$" src="Help_SimulinkLibrary_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+      $u$
       of the
       <i>
        Integrator system
       </i>
       . Its output is the value of the jump map
-      <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+      $g$
       .
      </li>
      <li>
@@ -208,19 +208,19 @@
        jump set D
       </tt>
       . Its input is a vector with components
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       and input
-      <img alt="$u$" src="Help_SimulinkLibrary_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+      $u$
       of the
       <i>
        Integrator system
       </i>
       . Its output is equal to
-      <img alt="$1$" src="Help_SimulinkLibrary_eq02136768035765927026.png" style="width:6px;height:10px;"/>
+      $1$
       if the state belongs to
-      <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+      $D$
       or equal to
-      <img alt="$0$" src="Help_SimulinkLibrary_eq11318174275339748612.png" style="width:6px;height:10px;"/>
+      $0$
       otherwise.
      </li>
     </ul>
@@ -261,30 +261,30 @@
      </li>
      <li>
       Define the functions for
-      <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+      $f$
       ,
-      <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+      $g$
       ,
-      <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+      $C$
       , and
-      <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+      $D$
       for the hybrid system. The process for specifying the functions are different for embedded vs. external functions, so we describe each approach below.
      </li>
      <li>
       Connect the intputs and outputs as desired. For Hybrid System blocks with inputs, there are two state outputs
-      <img alt="$x$" src="Help_SimulinkLibrary_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       and
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       . Most of the time, you should use the
-      <img alt="$x$" src="Help_SimulinkLibrary_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       output, as it is the current state of the Hybrid Subsystem block. Sometimes, however, when you have a closed loop system, Simulink warns of an "&lt;https://www.mathworks.com/help/simulink/ug/algebraic-loops.html Alegbraic Loop&gt;" error. This means that there is a dependency loop that must be resolved. To fix it, switch from using the
-      <img alt="$x$" src="Help_SimulinkLibrary_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       output to the
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       output somewhere in the loop (changing a single connection is sufficient). The
-      <img alt="$x^-$" src="Help_SimulinkLibrary_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+      $x^-$
       output is delayed by one integration step behind
-      <img alt="$x$" src="Help_SimulinkLibrary_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       , thereby breaking the dependency loop.
      </li>
      <li>
@@ -319,23 +319,23 @@
    <p>
     <b>
      How to define
-     <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+     $f$
      ,
-     <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+     $g$
      ,
-     <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+     $C$
      , and
-     <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+     $D$
      in hybrid systems with external functions
     </b>
     . To specify
-    <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     ,
-    <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     ,
-    <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , and
-    <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     for a hybrid system with external functions block, create four MATLAB function files (.m extensions) that are either on the MATLAB path or in the working directory from which you will run the Simulink model. (Using
     <a href="https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html">
      packages
@@ -368,44 +368,44 @@
    <p>
     <b>
      How to define
-     <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+     $f$
      ,
-     <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+     $g$
      ,
-     <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+     $C$
      , and
-     <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+     $D$
      in hybrid systems with embedded functions
     </b>
     . To specify
-    <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     ,
-    <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     ,
-    <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , and
-    <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     for a Hybrid System with Embedded Functions block, "Look inside" the block mask by either clicking the down arrow in the lower-left corner or selecting "Mask" &gt; "Look Under Mask" from the context menu. Double-click on each MATLAB Function block to edit the respective functions. (There's nothing "magic" about the MATLAB function blocks. If desired, these blocks can be replaced with any other Simulink blocks that have the correct input and output dimensions.)
    </p>
    <h2 id="4">
     Writing Functions for
-    <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     ,
-    <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     ,
-    <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , and
-    <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
    </h2>
    <p>
     Regardless of whether you are using a Hybrid System block with embedded or external functions, the definitions of
-    <img alt="$f$" src="Help_SimulinkLibrary_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     ,
-    <img alt="$g$" src="Help_SimulinkLibrary_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     ,
-    <img alt="$C$" src="Help_SimulinkLibrary_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , and
-    <img alt="$D$" src="Help_SimulinkLibrary_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     follow the same form. When creating a system without inputs, each function must take two input arguments: the state "x" and parameters object "parameters". (The "parameters" argument is described later.) When creating a system with inputs, each function must, instead, have three input arguments: the state "x", the input "u", and a parameter object "parameters".
    </p>
    <p>
@@ -426,7 +426,7 @@
      D
     </tt>
     , the output is scalar that takes values in
-    <img alt="$\{\texttt{0}, \texttt{1}\}$" src="Help_SimulinkLibrary_eq13760177173225962098.png" style="width:35px;height:15px;"/>
+    $\{\texttt{0}, \texttt{1}\}$
     .
    </p>
    <p>

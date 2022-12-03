@@ -74,51 +74,51 @@
    </h2>
    <p>
     Consider a bouncing ball
-    <img alt="$\mathcal{H}_1$" src="Help_coupled_subsystems_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     bouncing on a moving platform
-    <img alt="$\mathcal{H}_2$" src="Help_coupled_subsystems_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     . The ball accelerates due to gravity and both the ball and platform have discrete changes in velocity due to collisions between them. This problem lends itself to being modeled by a pair of interconnected hybrid systems because the states of each system affect the behavior of the other system. In this interconnection, the bouncing ball will contact the platform, bounce back up, and pushing the platform toward the ground. In order to model this system, the output of the bouncing ball becomes the input of the moving platform, and vice versa. The model includes disturbances to the velocities of the ball and platform.
    </p>
    <p>
     The bouncing ball is modeled as a hybrid subsystem
-    <img alt="$\mathcal{H}_1$" src="Help_coupled_subsystems_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     with
    </p>
    <div>
     <ul>
      <li>
       state
-      <img alt="$\xi = [\xi_1 ,\xi_2]^\top$" src="Help_coupled_subsystems_eq15674827403710861702.png" style="width:74px;height:17px;"/>
+      $\xi = [\xi_1 ,\xi_2]^\top$
       where
-      <img alt="$\xi_1$" src="Help_coupled_subsystems_eq06194978143718946110.png" style="width:11px;height:14px;"/>
+      $\xi_1$
       is the height of the ball and
-      <img alt="$\xi_2$" src="Help_coupled_subsystems_eq06103566263685583416.png" style="width:11px;height:14px;"/>
+      $\xi_2$
       is its velocity,
      </li>
      <li>
       output
-      <img alt="$y_1 \in \mathbf{R}$" src="Help_coupled_subsystems_eq16922054176533260831.png" style="width:44px;height:14px;"/>
+      $y_1 \in \mathbf{R}$
       , which is set to the height of the ball,
      </li>
      <li>
       inputs
-      <img alt="$u_1 \in \mathbf{R}$" src="Help_coupled_subsystems_eq04913683612177783891.png" style="width:45px;height:13px;"/>
+      $u_1 \in \mathbf{R}$
       , which is set to the height of the platform, and
      </li>
      <li>
       disturbances
-      <img alt="$v_1 = [v_{11} , v_{12}]^\top \in \mathbf{R}^{2}$" src="Help_coupled_subsystems_eq08573780552839521427.png" style="width:127px;height:17px;"/>
+      $v_1 = [v_{11} , v_{12}]^\top \in \mathbf{R}^{2}$
       to the velocity of the ball during flows and jumps, respectively.
      </li>
     </ul>
    </div>
    <p>
     The model of
-    <img alt="$\mathcal{H}_1$" src="Help_coupled_subsystems_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     is then given as
    </p>
    <p>
-    <img alt="$$
+    $$
 \left\{\begin{array}{ll}
 f_1(\xi, u_1,v_1):=\left[\begin{array}{c}
    \xi_2 \\
@@ -134,55 +134,55 @@ g_1(\xi, u_1, v_1):=\left[\begin{array}{c}
 \\ \\
 y_1 = h_1(\xi) := \xi_1
 \end{array}\right.
-$$" src="Help_coupled_subsystems_eq03861825465670706480.png" style="width:434px;height:124px;"/>
+$$
    </p>
    <p>
     where
-    <img alt="$\gamma&gt;0$" src="Help_coupled_subsystems_eq10981905258369712007.png" style="width:35px;height:14px;"/>
+    $\gamma&gt;0$
     is the acceleration due to gravity, and
-    <img alt="$\lambda \in [0,1)$" src="Help_coupled_subsystems_eq02611525270196218250.png" style="width:56px;height:15px;"/>
+    $\lambda \in [0,1)$
     is the cofficient of restitution for collisions between the ball and the platform.
    </p>
    <p>
     The platform is modeled as a hybrid subsystem
-    <img alt="$\mathcal{H}_2$" src="Help_coupled_subsystems_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     with
    </p>
    <div>
     <ul>
      <li>
       state
-      <img alt="$\eta = [\eta_1 , \eta_2]^\top \in \mathbf{R}^{2}$" src="Help_coupled_subsystems_eq00879724918035443220.png" style="width:112px;height:17px;"/>
+      $\eta = [\eta_1 , \eta_2]^\top \in \mathbf{R}^{2}$
       where
-      <img alt="$\eta_1$" src="Help_coupled_subsystems_eq07076351335681401907.png" style="width:11px;height:10px;"/>
+      $\eta_1$
       is the height of the platform and
-      <img alt="$\eta_2$" src="Help_coupled_subsystems_eq12080316287864647635.png" style="width:12px;height:10px;"/>
+      $\eta_2$
       is its velocity,
      </li>
      <li>
       output
-      <img alt="$y_2 \in \mathbf{R}$" src="Help_coupled_subsystems_eq18252613345201113818.png" style="width:44px;height:14px;"/>
+      $y_2 \in \mathbf{R}$
       is set to the height of the platform,
      </li>
      <li>
       intput
-      <img alt="$u_2 \in \mathbf{R}$" src="Help_coupled_subsystems_eq05918056300419643738.png" style="width:45px;height:13px;"/>
+      $u_2 \in \mathbf{R}$
       is set to the height of the ball, and
      </li>
      <li>
       disturbances
-      <img alt="$v_2 = [v_{21} , v_{22}]^\top \in \mathbf{R}^{2}$" src="Help_coupled_subsystems_eq11514682315689127451.png" style="width:127px;height:17px;"/>
+      $v_2 = [v_{21} , v_{22}]^\top \in \mathbf{R}^{2}$
       to velocity of the platform during flows and jumps, respecitvely.
      </li>
     </ul>
    </div>
    <p>
     The model of the platform system
-    <img alt="$\mathcal{H}_2$" src="Help_coupled_subsystems_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     is given by
    </p>
    <p>
-    <img alt="$$\left\{\begin{array}{ll}
+    $$\left\{\begin{array}{ll}
 f_2(\eta,u_2,v_2):=\left[\begin{array}{c}
    \eta_2 \\
    -\eta_1-\beta\eta_2 +v_{12}
@@ -196,28 +196,28 @@ g_2(\eta,u_2,v_2):=\left[\begin{array}{c}
    &amp; D_2: =\{(\eta,u_2) \mid \eta_1 = u_2, \eta_1 \geq 0 \},
  \\ \\
 y_2 = h_2(\eta) := \eta_1,
-\end{array}\right.$$" src="Help_coupled_subsystems_eq10966466144066441288.png" style="width:472px;height:124px;"/>
+\end{array}\right.$$
    </p>
    <p>
     where
-    <img alt="$\beta \geq 0$" src="Help_coupled_subsystems_eq13241335952293186252.png" style="width:36px;height:14px;"/>
+    $\beta \geq 0$
     is a velocity damping coefficient.
    </p>
    <p>
     The interconnection between
-    <img alt="$\mathcal H_1$" src="Help_coupled_subsystems_eq08850866369030943493.png" style="width:17px;height:13px;"/>
+    $\mathcal H_1$
     and
-    <img alt="$\mathcal H_2$" src="Help_coupled_subsystems_eq17345953345412758164.png" style="width:18px;height:13px;"/>
+    $\mathcal H_2$
     is defined by the input assignment
    </p>
    <p>
-    <img alt="$$u_1 = y_2, \quad u_2 = y_1.$$" src="Help_coupled_subsystems_eq04663545683179336162.png" style="width:118px;height:10px;"/>
+    $$u_1 = y_2, \quad u_2 = y_1.$$
    </p>
    <p>
     The signals
-    <img alt="$v_1$" src="Help_coupled_subsystems_eq06849534765725693228.png" style="width:11px;height:9px;"/>
+    $v_1$
     and
-    <img alt="$v_2$" src="Help_coupled_subsystems_eq08029675337681719944.png" style="width:12px;height:9px;"/>
+    $v_2$
     are included as external inputs to the model to simulate the effects of environmental perturbations, such as a wind gust, on the system.
    </p>
    <h2 id="3">
@@ -244,7 +244,7 @@ y_2 = h_2(\eta) := \eta_1,
    <p>
     <b>
      The Simulink blocks for the bouncing ball
-     <img alt="$\mathcal{H}_{1}$" src="Help_coupled_subsystems_eq00723100021200455380.png" style="width:17px;height:13px;"/>
+     $\mathcal{H}_{1}$
      :
     </b>
    </p>
@@ -359,7 +359,7 @@ y_2 = h_2(\eta) := \eta_1,
    <p>
     <b>
      The Simulink blocks for the moving platform
-     <img alt="$\mathcal{H}_{2}$" src="Help_coupled_subsystems_eq16489960259270824489.png" style="width:18px;height:13px;"/>
+     $\mathcal{H}_{2}$
      :
     </b>
    </p>
@@ -477,13 +477,13 @@ y_2 = h_2(\eta) := \eta_1,
    </h2>
    <p>
     A solution to the composition of
-    <img alt="$\mathcal{H}_1$" src="Help_coupled_subsystems_eq10915717774803591671.png" style="width:17px;height:13px;"/>
+    $\mathcal{H}_1$
     and
-    <img alt="$\mathcal{H}_2$" src="Help_coupled_subsystems_eq00739713502411442416.png" style="width:18px;height:13px;"/>
+    $\mathcal{H}_2$
     is shown below with
-    <img alt="$\gamma = 0.8$" src="Help_coupled_subsystems_eq01466217690672704958.png" style="width:46px;height:14px;"/>
+    $\gamma = 0.8$
     ,
-    <img alt="$\beta=2$" src="Help_coupled_subsystems_eq07772699026305868494.png" style="width:36px;height:14px;"/>
+    $\beta=2$
     ,
     <tt>
      T=18
@@ -497,13 +497,13 @@ y_2 = h_2(\eta) := \eta_1,
      rule=1
     </tt>
     . The inputs
-    <img alt="$v_{11}$" src="Help_coupled_subsystems_eq04007437249637799581.png" style="width:17px;height:9px;"/>
+    $v_{11}$
     ,
-    <img alt="$v_{12}$" src="Help_coupled_subsystems_eq16620356291832284444.png" style="width:17px;height:9px;"/>
+    $v_{12}$
     ,
-    <img alt="$v_{22}$" src="Help_coupled_subsystems_eq00988361737870523890.png" style="width:17px;height:9px;"/>
+    $v_{22}$
     are zero and
-    <img alt="$v_{21}$" src="Help_coupled_subsystems_eq13586911169403022662.png" style="width:17px;height:9px;"/>
+    $v_{21}$
     is a sinusoidal signal.
    </p>
    <img alt="" hspace="5" src="Help_coupled_subsystems_02.png" vspace="5"/>

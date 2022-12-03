@@ -66,19 +66,19 @@
    </h2>
    <p>
     The physical components of a cyber-physical system include the analog elements, physical systems, and the environment. Consider a model of a physical system given by a differential equation
-    <img alt="$\dot{x} = f(x,u)$" src="CPS_Components_eq12671247656172066445.png" style="width:70px;height:15px;"/>
+    $\dot{x} = f(x,u)$
     and a output map
-    <img alt="$y = h(x,u)$" src="CPS_Components_eq06697796395326696229.png" style="width:69px;height:15px;"/>
+    $y = h(x,u)$
     . Among the many possible models available, we capture the dynamics of the physical components by using the hybrid systems framework by
    </p>
    <p>
-    <img alt="$$
+    $$
 \begin{array}{ll}
 \dot{x} = f(x,u), &amp; C := \mathbf{R}^n,\\
 x^+ = g(x) =\emptyset, &amp;  D := \emptyset,\\
 y = h(x,u)
 \end{array}
-$$" src="CPS_Components_eq08791831599613890444.png" style="width:167px;height:50px;"/>
+$$
    </p>
    <p>
     This model can be implemented with the Hybrid System with Inputs simulink block found
@@ -93,41 +93,41 @@ $$" src="CPS_Components_eq08791831599613890444.png" style="width:167px;height:50
    </p>
    <p>
     We denote the state variable of the cyber components by
-    <img alt="$x_c \in \Upsilon$" src="CPS_Components_eq02043025457278444629.png" style="width:42px;height:14px;"/>
+    $x_c \in \Upsilon$
     , where
-    <img alt="$\Upsilon \subset \mathbf{R}^{n_C}$" src="CPS_Components_eq10170494087134861850.png" style="width:54px;height:12px;"/>
+    $\Upsilon \subset \mathbf{R}^{n_C}$
     is the state space. The dynamics of
-    <img alt="$\eta$" src="CPS_Components_eq00747499779863439571.png" style="width:7px;height:10px;"/>
+    $\eta$
     are defined by a difference equation with right-hand side defined by the map
-    <img alt="$G_c$" src="CPS_Components_eq10106276704460470538.png" style="width:16px;height:14px;"/>
+    $G_c$
     . We let
-    <img alt="$v \in {\cal V} \subset \mathbf{R}^{m_C}$" src="CPS_Components_eq12775969043068183327.png" style="width:82px;height:11px;"/>
+    $v \in {\cal V} \subset \mathbf{R}^{m_C}$
     denote the input signals affecting the cyber components and
-    <img alt="$\zeta\in\mathbf{R}^{r_C}$" src="CPS_Components_eq01159402472587128389.png" style="width:48px;height:14px;"/>
+    $\zeta\in\mathbf{R}^{r_C}$
     to be the output defined by the output function
-    <img alt="$\kappa$" src="CPS_Components_eq15898738225830852514.png" style="width:8px;height:7px;"/>
+    $\kappa$
     , which is a function of the state
-    <img alt="$x_c$" src="CPS_Components_eq01510524702635479221.png" style="width:13px;height:10px;"/>
+    $x_c$
     and of the input
-    <img alt="$v$" src="CPS_Components_eq10084146807967347884.png" style="width:7px;height:7px;"/>
+    $v$
     . With these definitions, the general mathematical description of the cyber component is
    </p>
    <p>
-    <img alt="$$
+    $$
 x_c^+ = G_c(x_c,v), \quad \zeta = \kappa(x_c,v)
-$$" src="CPS_Components_eq17277649181308310463.png" style="width:186px;height:17px;"/>
+$$
    </p>
    <p>
     In certain cases, it would be needed to impose restrictions on the state and inputs to the cyber component. Such conditions can be modeled imposing that
-    <img alt="$x_c$" src="CPS_Components_eq01510524702635479221.png" style="width:13px;height:10px;"/>
+    $x_c$
     and
-    <img alt="$v$" src="CPS_Components_eq10084146807967347884.png" style="width:7px;height:7px;"/>
+    $v$
     belong to a subset of their state space, namely,
    </p>
    <p>
-    <img alt="$$
+    $$
 (x_c,v) \in D_c \subset \Upsilon \times {\cal V}
-$$" src="CPS_Components_eq14331370040663423664.png" style="width:132px;height:15px;"/>
+$$
    </p>
    <p>
     Next, we provide specific constructions of models of cyber components.
@@ -137,32 +137,32 @@ $$" src="CPS_Components_eq14331370040663423664.png" style="width:132px;height:15
      1. Pure Finite State Machines.
     </b>
     A finite state machine (FSM) or deterministic finite automaton (DFA) is a system with inputs, states, and outputs taking values from discrete sets that are updated at discrete transitions (or jumps) triggered by its inputs. Then, given a FSM and an initial state
-    <img alt="$q_0 \in Q$" src="CPS_Components_eq15878248174464971570.png" style="width:41px;height:14px;"/>
+    $q_0 \in Q$
     , a transition to a state
-    <img alt="$q_1 = \delta(q_0,v)$" src="CPS_Components_eq10454231125390416526.png" style="width:75px;height:15px;"/>
+    $q_1 = \delta(q_0,v)$
     is performed when an input
-    <img alt="$v \in \Sigma$" src="CPS_Components_eq16387380377610998227.png" style="width:35px;height:11px;"/>
+    $v \in \Sigma$
     is applied to it. After the transition, the output of the FSM is updated to
-    <img alt="$\kappa(q_1)$" src="CPS_Components_eq10171930711496976845.png" style="width:30px;height:15px;"/>
+    $\kappa(q_1)$
     . This mechanism can be captured by the difference equation
    </p>
    <p>
-    <img alt="$$
+    $$
   q^+ = \delta(q,v)  \qquad \zeta  = \kappa(q) \qquad (q,v) \in Q \times \Sigma
-$$" src="CPS_Components_eq12525450632547038674.png" style="width:278px;height:17px;"/>
+$$
    </p>
    <p>
     This model captures the dynamics the model of the cyber components given above with
    </p>
    <p>
-    <img alt="$$
+    $$
   x_c = q, \qquad \Upsilon = Q, \qquad
   {\cal V} = \Sigma, \qquad G_c = \delta, \qquad D_c = \Upsilon\times{\cal V}
-$$" src="CPS_Components_eq14142544227403795678.png" style="width:385px;height:14px;"/>
+$$
    </p>
    <p>
     Note that there is no notion of ordinary time
-    <img alt="$t$" src="CPS_Components_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     associated with the FSM model above. An example of this model is presented in
     [[Finite State Machine|Example_4_1]]
     . In addition, the
@@ -183,28 +183,28 @@ $$" src="CPS_Components_eq14142544227403795678.png" style="width:385px;height:14
      sampling devices
     </i>
     , are commonly used to provide measurements of the physical systems to the cyber components. Their main function is to sample their input, which is usually the output of the sensors measuring the output
-    <img alt="$y$" src="CPS_Components_eq14521328786523663806.png" style="width:7px;height:10px;"/>
+    $y$
     , at a given periodic rate
-    <img alt="$T^*_s$" src="CPS_Components_eq03571276280948063075.png" style="width:16px;height:15px;"/>
+    $T^*_s$
     and to make these samples available to the embedded computer. A basic model for a sampling device consists of a timer state and a sample state.  When the timer reaches the value of the sampling time
-    <img alt="$T^*_s$" src="CPS_Components_eq03571276280948063075.png" style="width:16px;height:15px;"/>
+    $T^*_s$
     , the timer is reset to zero and the sample state is updated with the inputs to the sampling device.
    </p>
    <p>
     The model for the sampling device we propose has both continuous and discrete dynamics. If the timer state has not reached
-    <img alt="$T^*_s$" src="CPS_Components_eq03571276280948063075.png" style="width:16px;height:15px;"/>
+    $T^*_s$
     , then the dynamics are such that the timer state increases continuously with a constant, unitary rate. When
-    <img alt="$T^*_s$" src="CPS_Components_eq03571276280948063075.png" style="width:16px;height:15px;"/>
+    $T^*_s$
     is reached, the timer state is reset to zero and the sample state is mapped to the inputs of the sampling device. To implement this mechanism, we employ a timer state
-    <img alt="$\tau_s \in \mathbf{R}_{\geq}$" src="CPS_Components_eq02154975258264029647.png" style="width:50px;height:14px;"/>
+    $\tau_s \in \mathbf{R}_{\geq}$
     and a sample state
-    <img alt="$m_s \in \mathbf{R}^{r_P}$" src="CPS_Components_eq12093413267726852349.png" style="width:59px;height:13px;"/>
+    $m_s \in \mathbf{R}^{r_P}$
     . The input to the sampling device is denoted by
-    <img alt="$v_s \in \mathbf{R}^{r_p}$" src="CPS_Components_eq13128464792875046715.png" style="width:51px;height:13px;"/>
+    $v_s \in \mathbf{R}^{r_p}$
     . The model of the sampling devices is
    </p>
    <p>
-    <img alt="$$
+    $$
 \begin{array}{ll}
   \left[\begin{array}{cc}
     \dot{\tau}_s, \\
@@ -225,7 +225,7 @@ $$" src="CPS_Components_eq14142544227403795678.png" style="width:385px;height:14
   \end{array}\right]
   &amp; \textrm{ when } \tau_s \geq T^*_s
 \end{array}
-$$" src="CPS_Components_eq17569116120845131759.png" style="width:235px;height:71px;"/>
+$$
    </p>
    <p>
     In practice, there exists a time, usually called
@@ -233,13 +233,13 @@ $$" src="CPS_Components_eq17569116120845131759.png" style="width:235px;height:71
      the ADC acquisition time
     </i>
     , between the triggering of the ADC with the sampling device and the update of its output. Such a delay limits the number of samples per second that the ADC can provide. Additionally, an ADC can store and process finite-length digital words, which causes quantization. The model above omits effects such as acquisition delays and quantization effects, but those can be incorporated if needed. In particular, quantization effects can be added to the ADC model by replacing the update law for
-    <img alt="$m_s$" src="CPS_Components_eq02856486674315621197.png" style="width:17px;height:10px;"/>
+    $m_s$
     to
-    <img alt="$m_s^+ = \textrm{round}(v_s)$" src="CPS_Components_eq13414774381931653325.png" style="width:101px;height:16px;"/>
+    $m_s^+ = \textrm{round}(v_s)$
     , where
-    <img alt="$\textrm{round}(v_s)$" src="CPS_Components_eq14202038075194331118.png" style="width:60px;height:15px;"/>
+    $\textrm{round}(v_s)$
     is the closest number to
-    <img alt="$v_s$" src="CPS_Components_eq03239686768900268463.png" style="width:11px;height:10px;"/>
+    $v_s$
     that the machine precision can represent.
    </p>
    <p>
@@ -255,27 +255,27 @@ $$" src="CPS_Components_eq17569116120845131759.png" style="width:235px;height:71
      zero-order hold
     </i>
     (ZOH) model. The output of a ZOH is updated at discrete time instants, typically periodically, and held constant in between updates, until new information is available at the next sampling time. We will model DACs as ZOH devices with dynamics similar to the ADC model. Let
-    <img alt="$\tau_h\in\mathbf{R}_{\geq}$" src="CPS_Components_eq09041926590724040075.png" style="width:51px;height:14px;"/>
+    $\tau_h\in\mathbf{R}_{\geq}$
     be the timer state,
-    <img alt="$m_h \in \mathbf{R}^{r_C}$" src="CPS_Components_eq09907549371371618324.png" style="width:60px;height:13px;"/>
+    $m_h \in \mathbf{R}^{r_C}$
     be the sample state (note that the value of
-    <img alt="$h$" src="CPS_Components_eq16410644637423230129.png" style="width:8px;height:11px;"/>
+    $h$
     indicates the number of DACs in the interface), and
-    <img alt="$v_h \in \mathbf{R}^{r_C}$" src="CPS_Components_eq06325945877337444532.png" style="width:54px;height:13px;"/>
+    $v_h \in \mathbf{R}^{r_C}$
     be the inputs of the DAC. Its operation is as follows. When
-    <img alt="$\tau_h \leq 0$" src="CPS_Components_eq03605479010323334855.png" style="width:40px;height:13px;"/>
+    $\tau_h \leq 0$
     , the timer state is reset to
-    <img alt="$\tau_r$" src="CPS_Components_eq01503951237943575636.png" style="width:11px;height:9px;"/>
+    $\tau_r$
     and the sample state is updated with
-    <img alt="$v_h$" src="CPS_Components_eq04076258683792126344.png" style="width:13px;height:10px;"/>
+    $v_h$
     (usually the output of the embedded computer), where
-    <img alt="$\tau_r\in[T^{\textrm{min}},T^{\textrm{max}}]$" src="CPS_Components_eq05069300910685760789.png" style="width:118px;height:19px;"/>
+    $\tau_r\in[T^{\textrm{min}},T^{\textrm{max}}]$
     is a random variable that models the time in-between communication instants and
-    <img alt="$T^{\textrm{min}}\leq T^{\textrm{max}}$" src="CPS_Components_eq13582944041060791607.png" style="width:94px;height:18px;"/>
+    $T^{\textrm{min}}\leq T^{\textrm{max}}$
     . A model that captures this mechanism is given by
    </p>
    <p>
-    <img alt="$$
+    $$
 \begin{array}{ll}
   \left[\begin{array}{cc}
       \dot{\tau}_h \\
@@ -297,61 +297,61 @@ $$" src="CPS_Components_eq17569116120845131759.png" style="width:235px;height:71
   \end{array}\right]
 &amp; \textrm{ when } \tau_h \leq T^{\textrm{min}}.
 \end{array}
-$$" src="CPS_Components_eq17718625835034094995.png" style="width:288px;height:71px;"/>
+$$
    </p>
    <p>
     <b>
      4. Digital Networks.
     </b>
     The information transfer between the physical and cyber components, or between subsystems within the cyber components, might occur over a digital communication network. The communication links bridging each of these components are not capable of continuously transmitting information, but rather, they can only transmit sampled (and quantized) information at discrete time instants. Combining the ideas in the models of the converters in the previous items, we propose a model of a  digital network link that has a variable that triggers the transfer of information provided at its input, and that stores that information until new information arrives. We assume that the transmission of information occurs at instants
-    <img alt="$\{t_i\}_{i=1}^{i^*}$" src="CPS_Components_eq12647234885934681218.png" style="width:39px;height:17px;"/>
+    $\{t_i\}_{i=1}^{i^*}$
     ,
-    <img alt="$i^* \in \mathbf{N}\cup \{\infty\}$" src="CPS_Components_eq05477847881037239141.png" style="width:86px;height:15px;"/>
+    $i^* \in \mathbf{N}\cup \{\infty\}$
     , satisfying
-    <img alt="$T^{*\min}_{N} \leq t_{i+1}-t_i\,\leq T^{*\max}_{N}$" src="CPS_Components_eq09175999237052026156.png" style="width:164px;height:17px;"/>
+    $T^{*\min}_{N} \leq t_{i+1}-t_i\,\leq T^{*\max}_{N}$
     for all
-    <img alt="$i\in \{1,2,\ldots, i^*-1\}$" src="CPS_Components_eq10902451926704122391.png" style="width:126px;height:15px;"/>
+    $i\in \{1,2,\ldots, i^*-1\}$
     where
-    <img alt="$T^{*\min}_{N}$" src="CPS_Components_eq14717379143361137772.png" style="width:34px;height:17px;"/>
+    $T^{*\min}_{N}$
     and
-    <img alt="$T^{*\max}_{N}$" src="CPS_Components_eq04126111144800731683.png" style="width:37px;height:15px;"/>
+    $T^{*\max}_{N}$
     are constants satisfying
-    <img alt="$T^{*\min}_{N}, T^{*\max}_{N} \in [0,\infty]$" src="CPS_Components_eq03661447703281621415.png" style="width:132px;height:17px;"/>
+    $T^{*\min}_{N}, T^{*\max}_{N} \in [0,\infty]$
     ,
-    <img alt="$T^{*\min}_{N} \leq T^{*\max}_{N}$" src="CPS_Components_eq17187668463663276164.png" style="width:92px;height:17px;"/>
+    $T^{*\min}_{N} \leq T^{*\max}_{N}$
     , and
-    <img alt="$i^*$" src="CPS_Components_eq07487182159580172219.png" style="width:10px;height:11px;"/>
+    $i^*$
     is the number of transmission events, which might be finite or infinite. The constant
-    <img alt="$T^{*\min}_{N}$" src="CPS_Components_eq14717379143361137772.png" style="width:34px;height:17px;"/>
+    $T^{*\min}_{N}$
     determines the minimum possible time in between transmissions while the constant
-    <img alt="$T^{*\max}_{N}$" src="CPS_Components_eq04126111144800731683.png" style="width:37px;height:15px;"/>
+    $T^{*\max}_{N}$
     defines the maximum amount of time elapsed between transmissions. In this way, a communication channel that allows transmission events at a high rate would have
-    <img alt="$T^{*\min}_{N}$" src="CPS_Components_eq14717379143361137772.png" style="width:34px;height:17px;"/>
+    $T^{*\min}_{N}$
     small (zero for infinitely fast transmissions), while one with slow data rate would have
-    <img alt="$T^{*\min}_{N}$" src="CPS_Components_eq14717379143361137772.png" style="width:34px;height:17px;"/>
+    $T^{*\min}_{N}$
     large. The constant
-    <img alt="$T^{*\max}_{N}$" src="CPS_Components_eq04126111144800731683.png" style="width:37px;height:15px;"/>
+    $T^{*\max}_{N}$
     determines how often transmissions may take place. Note that the constants
-    <img alt="$T^{*\min}_{N}$" src="CPS_Components_eq14717379143361137772.png" style="width:34px;height:17px;"/>
+    $T^{*\min}_{N}$
     and
-    <img alt="$T^{*\max}_{N}$" src="CPS_Components_eq04126111144800731683.png" style="width:37px;height:15px;"/>
+    $T^{*\max}_{N}$
     can be generalized to functions so as to change according to other states or inputs.
    </p>
    <p>
     At every
-    <img alt="$t_i$" src="CPS_Components_eq03068733977692115798.png" style="width:9px;height:12px;"/>
+    $t_i$
     , the information at the input
-    <img alt="$v_N$" src="CPS_Components_eq02030359911590931465.png" style="width:16px;height:9px;"/>
+    $v_N$
     of the communication link is used to update the internal variable
-    <img alt="$m_N$" src="CPS_Components_eq00437847752626400163.png" style="width:22px;height:9px;"/>
+    $m_N$
     , which is accessible at the output end of the network and remains constant between communication events. This internal variable acts as an information buffer, which can contain not only the latest piece of information transmitted but also previously transmitted information. A record of the number of communication events is logged in the internal variable
-    <img alt="$j_N$" src="CPS_Components_eq00373045545381521186.png" style="width:16px;height:14px;"/>
+    $j_N$
     . At communication events, the value of
-    <img alt="$j_N$" src="CPS_Components_eq00373045545381521186.png" style="width:16px;height:14px;"/>
+    $j_N$
     gets updated and remains constant in-between events. A mathematical model capturing the said mechanism is given by
    </p>
    <p>
-    <img alt="$$
+    $$
 \begin{array}{ll}
   \left[\begin{array}{c}
     \dot{\tau}_N \\
@@ -376,15 +376,15 @@ $$" src="CPS_Components_eq17718625835034094995.png" style="width:288px;height:71
     \end{array}\right]
   \end{array}\right. &amp;  \textrm{ when } \tau_N \leq 0
 \end{array}
-$$" src="CPS_Components_eq01081632803487820083.png" style="width:322px;height:125px;"/>
+$$
    </p>
    <p>
     Note that the update law for
-    <img alt="$\tau_N$" src="CPS_Components_eq13315264584755726282.png" style="width:16px;height:9px;"/>
+    $\tau_N$
     at jumps is given in terms of a difference inclusion, which implies that the new value of
-    <img alt="$\tau_N$" src="CPS_Components_eq13315264584755726282.png" style="width:16px;height:9px;"/>
+    $\tau_N$
     is taken from the set
-    <img alt="$[T^{*\min}_{N},T^{*\max}_{N}]$" src="CPS_Components_eq03258222906249277482.png" style="width:84px;height:17px;"/>
+    $[T^{*\min}_{N},T^{*\max}_{N}]$
     . The dimension of the states and the input would depend on the type of components that connect to and from it, and also the size of data transmitted and buffered. Similar to the models proposed for conversion, the model of the digital link does not include delays nor quantization, but such effects can be incorporated if needed.
    </p>
    <h2 id="3">

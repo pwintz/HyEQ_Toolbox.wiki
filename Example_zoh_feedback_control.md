@@ -76,39 +76,39 @@
    </p>
    <p>
     Consider a physical process modeled as a linear system of the form
-    <img alt="$\dot x = Ax + Bu$" src="Example_zoh_feedback_control_eq03011980217370588208.png" style="width:86px;height:13px;"/>
+    $\dot x = Ax + Bu$
     , defined below. The algorithm (static gain) uses measurements of its output and controls the input of the physical process with the goal of steering its state to zero.
    </p>
    <p>
     Suppose the sampling device is ideal and that the signals are connected to the plant via a Digital-to-analog converter (DAC) modeled as follows. The digital signals in the cyber components need to be converted to analog signals for their use in the physical world. A DAC performs such a task by converting digital signals into analog equivalents. One of the most common models for a DAC is the zero-order hold model (ZOH). In simple terms, a ZOH converts a digital signal at its input into an analog signal at its output. Its output is updated at discrete time instants, typically periodically, and held constant in between updates, until new information is available at the next sampling time. We will model DACs as ZOH devices with similar dynamics. Let
-    <img alt="$\tau_{h}\in\mathbf{R}_{\geq 0}$" src="Example_zoh_feedback_control_eq17083430339725059670.png" style="width:57px;height:14px;"/>
+    $\tau_{h}\in\mathbf{R}_{\geq 0}$
     be the timer state,
-    <img alt="$m_h \in R^{rC}$" src="Example_zoh_feedback_control_eq13502358304731315713.png" style="width:62px;height:15px;"/>
+    $m_h \in R^{rC}$
     be the sample state (note that the value of
-    <img alt="$h$" src="Example_zoh_feedback_control_eq16410644637423230129.png" style="width:8px;height:11px;"/>
+    $h$
     indicates the number of DACs in the interface), and
-    <img alt="$v_h \in R^{rC}$" src="Example_zoh_feedback_control_eq12073685860189526839.png" style="width:56px;height:15px;"/>
+    $v_h \in R^{rC}$
     be the inputs of the DAC. Its operation is as follows. When
-    <img alt="$\tau_h \leq 0$" src="Example_zoh_feedback_control_eq03605479010323334855.png" style="width:40px;height:13px;"/>
+    $\tau_h \leq 0$
     , the timer state is reset to
-    <img alt="$\tau_r$" src="Example_zoh_feedback_control_eq01503951237943575636.png" style="width:11px;height:9px;"/>
+    $\tau_r$
     and the sample state is updated with
-    <img alt="$v_h$" src="Example_zoh_feedback_control_eq04076258683792126344.png" style="width:13px;height:10px;"/>
+    $v_h$
     (usually the output of an embedded computer), where
-    <img alt="$\tau_r \in [T_{min} , T_{max}]$" src="Example_zoh_feedback_control_eq04805292596564935106.png" style="width:101px;height:15px;"/>
+    $\tau_r \in [T_{min} , T_{max}]$
     is a random variable that models the time in-between communication instants and
-    <img alt="$T_{min} \leq T_{max}$" src="Example_zoh_feedback_control_eq15146536484226808851.png" style="width:76px;height:13px;"/>
+    $T_{min} \leq T_{max}$
     .
    </p>
    <p>
     A model that captures this mechanism is given by
-    <img alt="$\dot\tau_h = -1, \dot m _h = 0$" src="Example_zoh_feedback_control_eq05089528731367012572.png" style="width:104px;height:14px;"/>
+    $\dot\tau_h = -1, \dot m _h = 0$
     when
-    <img alt="$\tau_h \in [T_{min},T_{max}]$" src="Example_zoh_feedback_control_eq01735295448081071259.png" style="width:102px;height:15px;"/>
+    $\tau_h \in [T_{min},T_{max}]$
     and
-    <img alt="$\tau_h^+ = \tau_h, m _h^+ = v_h$" src="Example_zoh_feedback_control_eq17896731422462377606.png" style="width:110px;height:18px;"/>
+    $\tau_h^+ = \tau_h, m _h^+ = v_h$
     when
-    <img alt="$\tau_h \leq T_{min}.$" src="Example_zoh_feedback_control_eq06332872417265631421.png" style="width:64px;height:13px;"/>
+    $\tau_h \leq T_{min}.$
    </p>
    <h2 id="3">
     Mathematical Model
@@ -119,21 +119,21 @@
     </h3>
    </p>
    <p>
-    <img alt="$$\left\{\begin{array}{ll}
+    $$\left\{\begin{array}{ll}
 f_P(x,u):= Ax + Bu, &amp; C_P := \mathbf{R}^{2} \times \mathbf{R}^{2} \\ \\
 g_P(x,u):=x, &amp; D_P: = \emptyset, \\ \\
 y = h(x) := x,
-\end{array}\right.$$" src="Example_zoh_feedback_control_eq07235662108604496272.png" style="width:266px;height:89px;"/>
+\end{array}\right.$$
    </p>
    <p>
     where
-    <img alt="$x = (x_1,x_2)\in\mathbf{R}^{2}$" src="Example_zoh_feedback_control_eq06133246216895285221.png" style="width:110px;height:17px;"/>
+    $x = (x_1,x_2)\in\mathbf{R}^{2}$
     ,
-    <img alt="$u \in\mathbf{R}$" src="Example_zoh_feedback_control_eq05089054694770857944.png" style="width:39px;height:11px;"/>
+    $u \in\mathbf{R}$
     , and
    </p>
    <p>
-    <img alt="$$\begin{array}{lll}
+    $$\begin{array}{lll}
 A := \left[\begin{array}{cc}
    0 &amp; 1 \\
    0 &amp; -b/m
@@ -141,7 +141,7 @@ A := \left[\begin{array}{cc}
 B := \left[\begin{array}{c}
   1  \\ 1/m
  \end{array}\right] \in \mathbf{R}^{1 \times 2}.
-\end{array}$$" src="Example_zoh_feedback_control_eq02660040172848141326.png" style="width:339px;height:36px;"/>
+\end{array}$$
    </p>
    <p>
     <h3>
@@ -149,7 +149,7 @@ B := \left[\begin{array}{c}
     </h3>
    </p>
    <p>
-    <img alt="$$\left\{\begin{array}{ll}
+    $$\left\{\begin{array}{ll}
 f(x,u):=\left[\begin{array}{c}
    0 \\
    0 \\
@@ -162,13 +162,13 @@ g(x,u):=\left[ \begin{array}{c}
                \end{array}\right],
    &amp; D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
 y = h(x) := x,
-\end{array}\right.$$" src="Example_zoh_feedback_control_eq01589986624542404179.png" style="width:319px;height:142px;"/>
+\end{array}\right.$$
    </p>
    <p>
     where
-    <img alt="$x = (m_s,\tau_s) \in \mathbf{R}^2 \times \mathbf{R}$" src="Example_zoh_feedback_control_eq03436435194073626170.png" style="width:143px;height:17px;"/>
+    $x = (m_s,\tau_s) \in \mathbf{R}^2 \times \mathbf{R}$
     , and
-    <img alt="$u\in \mathbf{R}$" src="Example_zoh_feedback_control_eq05690941333370015068.png" style="width:39px;height:11px;"/>
+    $u\in \mathbf{R}$
     .
    </p>
    <p>
@@ -177,7 +177,7 @@ y = h(x) := x,
     </h3>
    </p>
    <p>
-    <img alt="$$\left\{\begin{array}{ll}
+    $$\left\{\begin{array}{ll}
 f(x,u):=\left[\begin{array}{c}
    0 \\
    1
@@ -189,13 +189,13 @@ g(x,u):=\left[ \begin{array}{c}
                \end{array}\right],
    &amp; D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
 y = h(x) := x,
-\end{array}\right.$$" src="Example_zoh_feedback_control_eq13202200264644056341.png" style="width:315px;height:124px;"/>
+\end{array}\right.$$
    </p>
    <p>
     where
-    <img alt="$x = (m_s,\tau_s) \in \mathbf{R} \times \mathbf{R}$" src="Example_zoh_feedback_control_eq08328942518016320793.png" style="width:138px;height:15px;"/>
+    $x = (m_s,\tau_s) \in \mathbf{R} \times \mathbf{R}$
     , and
-    <img alt="$u\in \mathbf{R}$" src="Example_zoh_feedback_control_eq05690941333370015068.png" style="width:39px;height:11px;"/>
+    $u\in \mathbf{R}$
     .
    </p>
    <h2 id="4">

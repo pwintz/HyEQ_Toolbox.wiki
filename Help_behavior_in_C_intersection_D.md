@@ -103,38 +103,38 @@
     Consider the hybrid system with data
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(x) := x &amp; C:= [1, 3] \cup [5, 9] \\ \\
 g(x) := \left\{\begin{array}{ll}
                       \mathrm{round}(x+1) &amp; \textrm{if } x \leq 6 \\
                       0 &amp; \textrm{if } x = 7
 \end{array}\right. &amp; D:= \{0\}\cup [2, 6] \cup \{7\}.
-\end{array}$$" src="Help_behavior_in_C_intersection_D_eq06002662915138639013.png" style="width:384px;height:70px;"/>
+\end{array}$$
    </p>
    <p>
     The sets
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     are visualized here:
    </p>
    <p>
-    <img alt="$$\begin{array}{cccccccccccc}
+    $$\begin{array}{cccccccccccc}
 C: &amp;   &amp; [ &amp;   &amp; ] &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] \\
 D: &amp; * &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] &amp; * &amp;   &amp; \\
 \hline
 x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
-\end{array}$$" src="Help_behavior_in_C_intersection_D_eq15410722609193729168.png" style="width:256px;height:48px;"/>
+\end{array}$$
    </p>
    <p>
     Solutions to this model are not unique because solutions are allowed to both flow or jump everywhere in
-    <img alt="$[2, 3) \cup [5, 6] \cup \{7\}.$" src="Help_behavior_in_C_intersection_D_eq08781927684926344531.png" style="width:117px;height:15px;"/>
+    $[2, 3) \cup [5, 6] \cup \{7\}.$
     (Note that despite
-    <img alt="$3$" src="Help_behavior_in_C_intersection_D_eq14814361333581038663.png" style="width:6px;height:10px;"/>
+    $3$
     being in
-    <img alt="$C\cap D$" src="Help_behavior_in_C_intersection_D_eq16538887852791676559.png" style="width:39px;height:11px;"/>
+    $C\cap D$
     , it is not possible to flow because the trajectory would immediately leave
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     .)
    </p>
    <h2 id="3">
@@ -150,7 +150,7 @@ x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &
      rule
     </tt>
     specifies whether flows or jumps have priority in
-    <img alt="$C \cap D$" src="Help_behavior_in_C_intersection_D_eq11999994980825877005.png" style="width:39px;height:11px;"/>
+    $C \cap D$
     .
    </p>
    <div>
@@ -184,7 +184,7 @@ x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &
      rule
     </tt>
     priority of flowing vs jumping when computing solutions inside
-    <img alt="$C\cap D$" src="Help_behavior_in_C_intersection_D_eq16538887852791676559.png" style="width:39px;height:11px;"/>
+    $C\cap D$
     .
    </p>
    <h2 id="4">
@@ -200,34 +200,34 @@ x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &
      rule=1
     </tt>
     , jumps have priorty, so anytime a (numerical) solution
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is in
-    <img alt="$C\cap D$" src="Help_behavior_in_C_intersection_D_eq16538887852791676559.png" style="width:39px;height:11px;"/>
+    $C\cap D$
     , then
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     will jump. For the model presented above, this effectively restricts
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     as shown here:
    </p>
    <p>
-    <img alt="$$\begin{array}{rccccccccccc}
+    $$\begin{array}{rccccccccccc}
 C \textrm{ (effective)}: &amp;   &amp; [ &amp; ) &amp;   &amp;   &amp;   &amp; ( &amp;\circ&amp;   &amp; ] \\
 D:                       &amp; * &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] &amp;  *  &amp;   &amp;   \\
 \hline
 x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp;  7  &amp; 8 &amp; 9
-\end{array}$$" src="Help_behavior_in_C_intersection_D_eq17032146213066235081.png" style="width:322px;height:48px;"/>
+\end{array}$$
    </p>
    <p>
     The following plot shows a solution from
-    <img alt="$x0=0$" src="Help_behavior_in_C_intersection_D_eq07769616692644308667.png" style="width:42px;height:10px;"/>
+    $x0=0$
     with jump priority (
     <tt>
      rule=1
     </tt>
     ). The solution always jumps except when
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is in
-    <img alt="$[1, 2) \subset C \setminus D$" src="Help_behavior_in_C_intersection_D_eq11746391226201668427.png" style="width:86px;height:15px;"/>
+    $[1, 2) \subset C \setminus D$
     .
    </p>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_01.png" vspace="5"/>
@@ -245,55 +245,55 @@ x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6
      rule=2
     </tt>
     , flows have priorty, so anytime a solution
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is in
-    <img alt="$C\cap D$" src="Help_behavior_in_C_intersection_D_eq16538887852791676559.png" style="width:39px;height:11px;"/>
+    $C\cap D$
     , then
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     will flow unless
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is on the boundary of
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$f(x)$" src="Help_behavior_in_C_intersection_D_eq01058714691934937683.png" style="width:26px;height:15px;"/>
+    $f(x)$
     points out of
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     . For the model presented above, this effectively restricts
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     as shown here:
    </p>
    <p>
-    <img alt="$$\begin{array}{rccccccccccc}
+    $$\begin{array}{rccccccccccc}
 C:                       &amp;   &amp; [ &amp;   &amp; ] &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] \\
 D \textrm{ (effective)}: &amp; * &amp;   &amp;   &amp; ( &amp;   &amp; ) &amp;   &amp;   &amp;   &amp;   \\
 \hline
 x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
-\end{array}$$" src="Help_behavior_in_C_intersection_D_eq13199756020826216328.png" style="width:324px;height:48px;"/>
+\end{array}$$
    </p>
    <p>
     The following plot shows a solution from
-    <img alt="$x0=0$" src="Help_behavior_in_C_intersection_D_eq07769616692644308667.png" style="width:42px;height:10px;"/>
+    $x0=0$
     with flow priority (
     <tt>
      rule=2
     </tt>
     ). The solution only jumps when
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is in
-    <img alt="$\{0\} \cup (3, 4) = D \setminus C$" src="Help_behavior_in_C_intersection_D_eq07519036005105479914.png" style="width:128px;height:15px;"/>
+    $\{0\} \cup (3, 4) = D \setminus C$
     . At the end of the solution,
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     leaves
-    <img alt="$C \cup D$" src="Help_behavior_in_C_intersection_D_eq15006533060250892825.png" style="width:39px;height:11px;"/>
+    $C \cup D$
     and terminates.
    </p>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_03.png" vspace="5"/>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_04.png" vspace="5"/>
    <p>
     Note that the stopping logic is implemented such that when the state of the hybrid system is not in
-    <img alt="$(C \cup D)$" src="Help_behavior_in_C_intersection_D_eq01697855442030239937.png" style="width:50px;height:15px;"/>
+    $(C \cup D)$
     , then the simulation is stopped. In particular, if this condition becomes true while flowing, then the last value of the computed solution will not belong to
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     .
    </p>
    <h2 id="7">
@@ -309,24 +309,24 @@ x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6
      rule=3
     </tt>
     , then at each time step that a solution
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is in
-    <img alt="$C \cap D,$" src="Help_behavior_in_C_intersection_D_eq07784401982879093027.png" style="width:43px;height:14px;"/>
+    $C \cap D,$
     there is 50% chance of jumping and 50% chance of flowing.
    </p>
    <p>
     For the model presented above, the intersection of
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     is illustrated here. Within the intersection, either flowing or jumping can occur in numerical solutions.
    </p>
    <p>
-    <img alt="$$\begin{array}{cccccccccccc}
+    $$\begin{array}{cccccccccccc}
 C \cap D: &amp;   &amp;   &amp; [ &amp; ] &amp;   &amp; [ &amp; ] &amp; * &amp;   &amp; \\
 \hline
 x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
-\end{array}$$" src="Help_behavior_in_C_intersection_D_eq07426543734686077277.png" style="width:283px;height:30px;"/>
+\end{array}$$
    </p>
    <p>
     A solution computed with
@@ -334,23 +334,23 @@ x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 
      rule=3
     </tt>
     is shown below. The first interval of flow ends around
-    <img alt="$t=0.7$" src="Help_behavior_in_C_intersection_D_eq15806882266572697529.png" style="width:43px;height:10px;"/>
+    $t=0.7$
     , shortly after the solution enters
-    <img alt="$[2,3]$" src="Help_behavior_in_C_intersection_D_eq02883538184916099091.png" style="width:26px;height:15px;"/>
+    $[2,3]$
     . Because there is a 50-50 chance of jumping at each time step, jumps tend to happen very quickly when a solution enters an interval in
-    <img alt="$C \cap D$" src="Help_behavior_in_C_intersection_D_eq11999994980825877005.png" style="width:39px;height:11px;"/>
+    $C \cap D$
     . The solution then jumps several times in
-    <img alt="$D \setminus C$" src="Help_behavior_in_C_intersection_D_eq02759591869127749973.png" style="width:38px;height:15px;"/>
+    $D \setminus C$
     until
-    <img alt="$x = 7 \in C\cap D$" src="Help_behavior_in_C_intersection_D_eq10254499558858560882.png" style="width:93px;height:12px;"/>
+    $x = 7 \in C\cap D$
     . The first time this happens, the solution happens to jump, reseting
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     to
-    <img alt="$0$" src="Help_behavior_in_C_intersection_D_eq11318174275339748612.png" style="width:6px;height:10px;"/>
+    $0$
     , but the second time it happens to flow, causing it to leave
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     and eventually leave
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     as well.
    </p>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_05.png" vspace="5"/>
@@ -360,17 +360,17 @@ x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 
    </h2>
    <p>
     Isolated points in
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     that are also in
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     , such as
-    <img alt="$x=7$" src="Help_behavior_in_C_intersection_D_eq01626710642674360934.png" style="width:35px;height:10px;"/>
+    $x=7$
     , require extra care. If a solution starts at
     <tt>
      x0=6.1
     </tt>
     , then it will almost certainly flow pass
-    <img alt="$7 \in D$" src="Help_behavior_in_C_intersection_D_eq10481708660305233460.png" style="width:37px;height:11px;"/>
+    $7 \in D$
     without jumping (even if
     <tt>
      rule=1
@@ -380,32 +380,32 @@ x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 
      x
     </tt>
     ever being exactly
-    <img alt="$7$" src="Help_behavior_in_C_intersection_D_eq08035956132101697237.png" style="width:6px;height:10px;"/>
+    $7$
     is minuscule. Thus, from a numerical standpoint,
     <tt>
      x
     </tt>
     never enters
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     . Isolated points in
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     on the boundary of
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     require similar care, as the solution is likely to terminate rather than enter the jump set.
    </p>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_07.png" vspace="5"/>
    <img alt="" hspace="5" src="Help_behavior_in_C_intersection_D_08.png" vspace="5"/>
    <p>
     Furthermore, suppose the jump map given above is modified by removing the
-    <img alt="$\mathrm{round}$" src="Help_behavior_in_C_intersection_D_eq03644233851645307160.png" style="width:38px;height:11px;"/>
+    $\mathrm{round}$
     function, as shown here
    </p>
    <p>
-    <img alt="$$
+    $$
 g(x) := \left\{\begin{array}{ll}
                       x+1 &amp; \textrm{if } x \leq 6 \\
                       0 &amp; \textrm{if } x = 7.
-\end{array}\right. $$" src="Help_behavior_in_C_intersection_D_eq10294230373315954706.png" style="width:170px;height:36px;"/>
+\end{array}\right. $$
    </p>
    <p>
     For a solution from
@@ -417,31 +417,31 @@ g(x) := \left\{\begin{array}{ll}
      rule=1
     </tt>
     , one might expect that a solution will flow until
-    <img alt="$x = 2\in D,$" src="Help_behavior_in_C_intersection_D_eq01185706004167448790.png" style="width:69px;height:14px;"/>
+    $x = 2\in D,$
     jump several times until
-    <img alt="$x=7\in D$" src="Help_behavior_in_C_intersection_D_eq14268566496977198922.png" style="width:65px;height:11px;"/>
+    $x=7\in D$
     and reset to
-    <img alt="$x=0$" src="Help_behavior_in_C_intersection_D_eq04399950071080211931.png" style="width:34px;height:10px;"/>
+    $x=0$
     . This will not happen, however, because the numerical solver cannot determine the exact position of
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     when it enters
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     at
-    <img alt="$x=2$" src="Help_behavior_in_C_intersection_D_eq04851200360885152548.png" style="width:34px;height:10px;"/>
+    $x=2$
     , so the solution flows slightly past
-    <img alt="$2$" src="Help_behavior_in_C_intersection_D_eq10041624201793903543.png" style="width:6px;height:10px;"/>
+    $2$
     , say, to
-    <img alt="$2.0001$" src="Help_behavior_in_C_intersection_D_eq11489283807112846725.png" style="width:40px;height:10px;"/>
+    $2.0001$
     . Then, after several jumps,
-    <img alt="$x$" src="Help_behavior_in_C_intersection_D_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is at
-    <img alt="$7.0001 \not\in D$" src="Help_behavior_in_C_intersection_D_eq13898796546279885493.png" style="width:70px;height:14px;"/>
+    $7.0001 \not\in D$
     , at which point it flows until it leaves
-    <img alt="$C.$" src="Help_behavior_in_C_intersection_D_eq14828248205916744341.png" style="width:14px;height:11px;"/>
+    $C.$
     Therefore, one must be careful in the design of
-    <img alt="$C$" src="Help_behavior_in_C_intersection_D_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="Help_behavior_in_C_intersection_D_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     to ensure that numerical calculations do not create undesired behavior.
    </p>
   </div>

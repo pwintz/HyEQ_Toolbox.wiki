@@ -86,89 +86,89 @@
     Consider a physical process given in terms of the state-space model
    </p>
    <p>
-    <img alt="$$
+    $$
 \begin{array}{l}
 \dot{x}=A x,\\
 y= M x
 \end{array}
-$$" src="Example_network_estimation_eq01189805027596277778.png" style="width:50px;height:32px;"/>
+$$
    </p>
    <p>
     where
-    <img alt="$x \in \mathbf{R}^{n_P}$" src="Example_network_estimation_eq10790094028764599884.png" style="width:50px;height:11px;"/>
+    $x \in \mathbf{R}^{n_P}$
     is the state and
-    <img alt="$y \in \mathbf{R}^{r_P}$" src="Example_network_estimation_eq17601103462533679725.png" style="width:49px;height:14px;"/>
+    $y \in \mathbf{R}^{r_P}$
     is the measured output. The output is digitally transmitted through a network. At the other end of the network, a computer receives the information and runs an algorithm that takes the measurements of
-    <img alt="$y$" src="Example_network_estimation_eq14521328786523663806.png" style="width:7px;height:10px;"/>
+    $y$
     to estimate the state
-    <img alt="$x$" src="Example_network_estimation_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     of the physical process.
    </p>
    <p>
     We consider an estimation algorithm with a state variable
-    <img alt="$\hat{x} \in \mathbf{R}^{n_P}$" src="Example_network_estimation_eq14620691644431174518.png" style="width:50px;height:11px;"/>
+    $\hat{x} \in \mathbf{R}^{n_P}$
     , which denotes the estimate of
-    <img alt="$x$" src="Example_network_estimation_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     , that is appropriately reset to a new value involving the information received. More precisely, denoting the transmission times by
-    <img alt="$t_i$" src="Example_network_estimation_eq03068733977692115798.png" style="width:9px;height:12px;"/>
+    $t_i$
     and
-    <img alt="$L$" src="Example_network_estimation_eq11651993296838524737.png" style="width:10px;height:10px;"/>
+    $L$
     a constant matrix to be designed, the estimation algorithm updates its state as follows
    </p>
    <p>
-    <img alt="$$
+    $$
 \hat{x}^+=\hat{x}+L(y-M\hat{x})
-$$" src="Example_network_estimation_eq03069945942094071498.png" style="width:133px;height:17px;"/>
+$$
    </p>
    <p>
     at every instant information is received. In between such events, the algorithm updates its state continuously so as to match the evolution of the state of the physical process, that is, via
    </p>
    <p>
-    <img alt="$$
+    $$
 \dot{\hat{x}} = A \hat{x}
-$$" src="Example_network_estimation_eq12294769281860018989.png" style="width:46px;height:14px;"/>
+$$
    </p>
    <p>
     Modeling the network as a hybrid system, which, in particular, assumes zero transmission delay, the state variables of the entire system are
-    <img alt="$j_N$" src="Example_network_estimation_eq00373045545381521186.png" style="width:16px;height:14px;"/>
+    $j_N$
     ,
-    <img alt="$\tau_N \in \mathbf{R}$" src="Example_network_estimation_eq07719200325305174178.png" style="width:47px;height:13px;"/>
+    $\tau_N \in \mathbf{R}$
     ,
-    <img alt="$m_N \in \mathbf{R}^{r_P}$" src="Example_network_estimation_eq16477717695909667377.png" style="width:64px;height:13px;"/>
+    $m_N \in \mathbf{R}^{r_P}$
     , and
-    <img alt="$x,\ \hat{x}\in \mathbf{R}^{n_P}$" src="Example_network_estimation_eq17080814266703990315.png" style="width:70px;height:14px;"/>
+    $x,\ \hat{x}\in \mathbf{R}^{n_P}$
     . Then, transmissions occur when
-    <img alt="$\tau_N \leq 0$" src="Example_network_estimation_eq14546702017603762680.png" style="width:43px;height:13px;"/>
+    $\tau_N \leq 0$
     , at which events the state of the network is updated via
    </p>
    <p>
-    <img alt="$$
+    $$
 \tau_N^+ \in [T^{*\min}_{N},T^{*\max}_{N}],\quad j_N^+ = j_N+1, \qquad m_N^+ = y
-$$" src="Example_network_estimation_eq18039343669185494715.png" style="width:306px;height:18px;"/>
+$$
    </p>
    <p>
     and the state of the algorithm is updated via
-    <img alt="$\hat{x}^+=\hat{x}+L(y-M\hat{x})$" src="Example_network_estimation_eq06765741232609190107.png" style="width:133px;height:16px;"/>
+    $\hat{x}^+=\hat{x}+L(y-M\hat{x})$
     . Note that since the state of the physical process does not change at such events, we can use the following trivial difference equation to update it at the network events:
    </p>
    <p>
-    <img alt="$$
+    $$
 x^+ = x
-$$" src="Example_network_estimation_eq11357611808412554880.png" style="width:44px;height:13px;"/>
+$$
    </p>
    <p>
     In between events, the state of the network is updated as
    </p>
    <p>
-    <img alt="$$
+    $$
 \dot{\tau}_N = -1, \qquad \dot{j}_N,\dot{m}_N = 0
-$$" src="Example_network_estimation_eq00984683332065699108.png" style="width:163px;height:17px;"/>
+$$
    </p>
    <p>
     the state of the algorithm changes continuously according to
-    <img alt="$\dot{\hat{x}} = A \hat{x}$" src="Example_network_estimation_eq08388047288729052616.png" style="width:46px;height:14px;"/>
+    $\dot{\hat{x}} = A \hat{x}$
     , and the state of the physical process changes according to
-    <img alt="$\dot{x}=A x , y= M x$" src="Example_network_estimation_eq11075781209766078035.png" style="width:105px;height:14px;"/>
+    $\dot{x}=A x , y= M x$
     . Based on the equations above, we pick the following data for each of the subsystems in the Simulink Model:
    </p>
    <p>
@@ -177,19 +177,19 @@ $$" src="Example_network_estimation_eq00984683332065699108.png" style="width:163
     </b>
    </p>
    <p>
-    <img alt="$$ \begin{array}{l@{}l}
+    $$ \begin{array}{l@{}l}
 f_P(x, u):= Ax + Bu, \quad
    &amp;C_P := \mathbf{R}^{n_p}\times\mathbf{R}, \\
 G_P(x, u):= x, \quad
     &amp;D_P := \emptyset,\\
 y = h(x) : =Mx
-\end{array}$$" src="Example_network_estimation_eq11852906703054436761.png" style="width:251px;height:50px;"/>
+\end{array}$$
    </p>
    <p>
     where
    </p>
    <p>
-    <img alt="$$\begin{array}{l@{}l}
+    $$\begin{array}{l@{}l}
 A =
 \left[\begin{tabular}{cccc}
 0&amp;1&amp;0&amp;0\\
@@ -199,18 +199,18 @@ A =
 \end{tabular}\right],\quad
 B = \left[\begin{tabular}{c} 0\\0\\1\\0 \end{tabular}\right],\quad
 M = \left[\begin{tabular}{cccc}1&amp;0&amp;0&amp;0\end{tabular}\right],
-\end{array}$$" src="Example_network_estimation_eq07197155437663834835.png" style="width:446px;height:71px;"/>
+\end{array}$$
    </p>
    <p>
-    <img alt="$n_p=4$" src="Example_network_estimation_eq02542731846997058829.png" style="width:42px;height:14px;"/>
+    $n_p=4$
     ,
-    <img alt="$r_p=1$" src="Example_network_estimation_eq02963583976149074394.png" style="width:38px;height:14px;"/>
+    $r_p=1$
     ,
-    <img alt="$x \in\mathbf{R}^{n_p}$" src="Example_network_estimation_eq15196553749667981341.png" style="width:49px;height:11px;"/>
+    $x \in\mathbf{R}^{n_p}$
     ,
-    <img alt="$y\in\mathbf{R}^{r_p}$" src="Example_network_estimation_eq02728536272302220408.png" style="width:46px;height:14px;"/>
+    $y\in\mathbf{R}^{r_p}$
     , and
-    <img alt="$u\in\mathbf{R}$" src="Example_network_estimation_eq12807357889647964547.png" style="width:39px;height:11px;"/>
+    $u\in\mathbf{R}$
     .
    </p>
    <p>
@@ -219,7 +219,7 @@ M = \left[\begin{tabular}{cccc}1&amp;0&amp;0&amp;0\end{tabular}\right],
     </b>
    </p>
    <p>
-    <img alt="$$\begin{array}{l@{}l}
+    $$\begin{array}{l@{}l}
 f(x_N, u_N):= \left[\begin{tabular}{c}
 0\\0\\-1
 \end{tabular}\right],\quad
@@ -229,17 +229,17 @@ $u_N$ \\ $j_N +1$ \\  $\tau_r$
 \end{tabular}\right],\quad
     &amp;D :=\{(x_N,u_N)\mid \tau_N \leq 0 \},\\
 y_N = h(x_N) : =x_N
-\end{array}$$" src="Example_network_estimation_eq02174874160877729110.png" style="width:350px;height:122px;"/>
+\end{array}$$
    </p>
    <p>
     where
    </p>
    <p>
-    <img alt="$\tau_r\in[T^{*\min}_{N},T^{*\max}_{N}]$" src="Example_network_estimation_eq07075814488105843170.png" style="width:116px;height:17px;"/>
+    $\tau_r\in[T^{*\min}_{N},T^{*\max}_{N}]$
     is a random variable that models the time in-between communication instances. Also, the sate and the input are given by
-    <img alt="$x_N=(m_N,j_N,\tau_N)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}$" src="Example_network_estimation_eq10951096571138301487.png" style="width:210px;height:15px;"/>
+    $x_N=(m_N,j_N,\tau_N)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}$
     , and
-    <img alt="$u_N=y\in\mathbf{R}^{r_p}$" src="Example_network_estimation_eq13435821654346032484.png" style="width:85px;height:14px;"/>
+    $u_N=y\in\mathbf{R}^{r_p}$
     , respectively.
    </p>
    <p>
@@ -248,7 +248,7 @@ y_N = h(x_N) : =x_N
     </b>
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(x_E, u_E):=
 \left[\begin{tabular}{cc}
 $A$ &amp;0 \\ 0 &amp; 0
@@ -261,36 +261,36 @@ $\hat{x} + L(m_N-M\hat{x})$\\
 $j_N$
 \end{tabular}\right],\quad
     &amp;D :=\{(x,u) \mid j_E\in\mathbf{N}\setminus j_N\},
-\end{array}$$" src="Example_network_estimation_eq16041980566415392121.png" style="width:466px;height:71px;"/>
+\end{array}$$
    </p>
    <p>
     where
-    <img alt="$L$" src="Example_network_estimation_eq11651993296838524737.png" style="width:10px;height:10px;"/>
+    $L$
     , which is designed as in [1], is given by
    </p>
    <p>
-    <img alt="$$\begin{array}{l}
+    $$\begin{array}{l}
 L := \left[\begin{tabular}{c}
 1 \\ -0.9433\\ -0.6773\\1.6274
 \end{tabular}\right],
-\end{array}$$" src="Example_network_estimation_eq10415313450339739429.png" style="width:122px;height:71px;"/>
+\end{array}$$
    </p>
    <p>
     the input and the state are given by
-    <img alt="$u_E = (x_N,v) = ((m_N,j_N,\tau_N),v)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}\times\mathbf{R}$" src="Example_network_estimation_eq13481821569123883034.png" style="width:328px;height:15px;"/>
+    $u_E = (x_N,v) = ((m_N,j_N,\tau_N),v)\in\mathbf{R}\times\mathbf{R}\times\mathbf{R}\times\mathbf{R}$
     , and
-    <img alt="$x_E=(\hat{x},j_E)\in\mathbf{R}^{4}\times\mathbf{R}$" src="Example_network_estimation_eq14261053008473841257.png" style="width:145px;height:17px;"/>
+    $x_E=(\hat{x},j_E)\in\mathbf{R}^{4}\times\mathbf{R}$
     , respectively. Notice that the estimator block (Estimator) in the Simulink Model is implemented using a regular hybrid system block with embedded functions.
    </p>
    <p>
     For each hybrid system in the Simulink Model (Continuous Process, network, and Estimator) we have the following Matlab embedded functions that describe the sets
-    <img alt="$C$" src="Example_network_estimation_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="Example_network_estimation_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     and functions
-    <img alt="$f$" src="Example_network_estimation_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     and
-    <img alt="$g$" src="Example_network_estimation_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     .
    </p>
    <h2 id="3">
@@ -642,7 +642,7 @@ L := \left[\begin{tabular}{c}
    </h2>
    <p>
     The solution to the estimation over network system from
-    <img alt="$z(0,0)=[1, 0.1, 1, 0.6]^\top, \hat{z}(0,0)=[-10, 0.5, 0, 0, 0]^\top$" src="Example_network_estimation_eq09490702603558303716.png" style="width:322px;height:17px;"/>
+    $z(0,0)=[1, 0.1, 1, 0.6]^\top, \hat{z}(0,0)=[-10, 0.5, 0, 0, 0]^\top$
     , u(t)=50*sin(0.1*t),and with
     <tt>
      T=30
@@ -656,7 +656,7 @@ L := \left[\begin{tabular}{c}
      rule=1
     </tt>
     shows that the estimated state approaches the system's state before
-    <img alt="$t = T$" src="Example_network_estimation_eq06777127776330656107.png" style="width:36px;height:11px;"/>
+    $t = T$
     , with a small error.
    </p>
    <img alt="" hspace="5" src="Example_network_estimation_02.png" vspace="5"/>

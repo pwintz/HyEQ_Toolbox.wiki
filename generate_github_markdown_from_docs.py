@@ -44,6 +44,18 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
                 # Replace the <a>...</a> tag with the the MediaWiki link.
                 link_tag.replace_with(mediawiki_link_code)
 
+        # Convert equation images into MathJax.
+        # MATLAB stores the LaTeX equations used to generate equation images in the alt text,
+        # so we simply replace the image tag for each equation with the alt text, so that
+        # GitHub will render the equations using MathJax.
+        for img_tag in soup.findAll('img'):
+            alt_text = img_tag.get('alt')
+            latex_equation_pattern = r"\$(.*?)\$"
+            if alt_text:
+                is_equation = re.match(latex_equation_pattern, alt_text)
+                if is_equation:
+                    img_tag.replace_with(alt_text)
+
     # Write the output file.
     with open(base_filename + '.md', 'w', encoding="utf-8") as outfile:
         outfile.write(soup.prettify())

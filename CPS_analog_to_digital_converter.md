@@ -127,7 +127,7 @@
     The ADC is modeled as a hybrid system with the following data:
    </p>
    <p>
-    <img alt="$$\begin{array}{ll}
+    $$\begin{array}{ll}
 f(x,u):=\left[\begin{array}{c}
  0 \\
  1
@@ -138,25 +138,25 @@ g(x,u):=\left[ \begin{array}{c}
                    u \\ 0
                \end{array}\right],
    &amp; D: = \{(x,u) \in \mathbf{R}^2 \times \mathbf{R} \mid x_2 &gt; T_s \}
-\end{array}$$" src="CPS_analog_to_digital_converter_eq05430726084330322988.png" style="width:417px;height:89px;"/>
+\end{array}$$
    </p>
    <p>
     where
-    <img alt="$u$" src="CPS_analog_to_digital_converter_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     is the input to the ADC,
-    <img alt="$x_1$" src="CPS_analog_to_digital_converter_eq15101748249292083964.png" style="width:13px;height:9px;"/>
+    $x_1$
     is a memory state used to store the samples of
-    <img alt="$u$" src="CPS_analog_to_digital_converter_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     ,
-    <img alt="$x_2$" src="CPS_analog_to_digital_converter_eq06755002702476203006.png" style="width:13px;height:9px;"/>
+    $x_2$
     is a timer that causes the ADC to sample
-    <img alt="$u$" src="CPS_analog_to_digital_converter_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     every
-    <img alt="$T_s$" src="CPS_analog_to_digital_converter_eq15904213095574331602.png" style="width:14px;height:13px;"/>
+    $T_s$
     seconds, and
-    <img alt="$T_s &gt; 0$" src="CPS_analog_to_digital_converter_eq15909566044094415110.png" style="width:41px;height:13px;"/>
+    $T_s &gt; 0$
     denotes the time between samples of
-    <img alt="$u$" src="CPS_analog_to_digital_converter_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     .
    </p>
    <h2 id="3">
@@ -226,13 +226,13 @@ g(x,u):=\left[ \begin{array}{c}
    <img alt="" hspace="5" src="CPS_analog_to_digital_converter_01.png" vspace="5"/>
    <p>
     The following Matlab embedded functions that describe the sets
-    <img alt="$C$" src="CPS_analog_to_digital_converter_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="CPS_analog_to_digital_converter_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     and the functions
-    <img alt="$f$" src="CPS_analog_to_digital_converter_eq02527148203711597490.png" style="width:8px;height:14px;"/>
+    $f$
     and
-    <img alt="$g$" src="CPS_analog_to_digital_converter_eq08202502916237421757.png" style="width:7px;height:10px;"/>
+    $g$
     for the ADC system.
    </p>
    <p>
@@ -330,11 +330,11 @@ g(x,u):=\left[ \begin{array}{c}
    </h2>
    <p>
     Let the input function be
-    <img alt="$u(t,j) = \sin(t)$" src="CPS_analog_to_digital_converter_eq07684849001903141311.png" style="width:91px;height:15px;"/>
+    $u(t,j) = \sin(t)$
     and let
-    <img alt="$T_s = \pi/8$" src="CPS_analog_to_digital_converter_eq11886585661354428024.png" style="width:57px;height:15px;"/>
+    $T_s = \pi/8$
     . The solution to the ADC system from
-    <img alt="$x(0,0)=[0,0]^\top$" src="CPS_analog_to_digital_converter_eq08646199085733415159.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[0,0]^\top$
     and with
     <tt>
      T=10
@@ -344,7 +344,7 @@ g(x,u):=\left[ \begin{array}{c}
      J=20, |rule=1
     </tt>
     shows that the ADC samples the sinusoidal input every
-    <img alt="$\pi/8$" src="CPS_analog_to_digital_converter_eq06478076383687319069.png" style="width:23px;height:15px;"/>
+    $\pi/8$
     seconds.
    </p>
    <img alt="" hspace="5" src="CPS_analog_to_digital_converter_02.png" vspace="5"/>
@@ -373,23 +373,23 @@ g(x,u):=\left[ \begin{array}{c}
    </h2>
    <p>
     Let the input function to the bouncing ball be
-    <img alt="$u(t,j) = 0.2$" src="CPS_analog_to_digital_converter_eq02909268473900075442.png" style="width:76px;height:15px;"/>
+    $u(t,j) = 0.2$
     and let
-    <img alt="$\gamma = -9.81$" src="CPS_analog_to_digital_converter_eq15529467360398400388.png" style="width:65px;height:14px;"/>
+    $\gamma = -9.81$
     ,
-    <img alt="$\lambda = 0.8$" src="CPS_analog_to_digital_converter_eq04817003970563066561.png" style="width:46px;height:11px;"/>
+    $\lambda = 0.8$
     , and
-    <img alt="$T_s = 0.1$" src="CPS_analog_to_digital_converter_eq12031081436291730691.png" style="width:52px;height:13px;"/>
+    $T_s = 0.1$
     . The solution to the interconnection from an initial condition of
-    <img alt="$x(0,0)=[0,0]^\top$" src="CPS_analog_to_digital_converter_eq08646199085733415159.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[0,0]^\top$
     for the bouncing ball and
-    <img alt="$x(0,0)=[0,0]^\top$" src="CPS_analog_to_digital_converter_eq08646199085733415159.png" style="width:97px;height:17px;"/>
+    $x(0,0)=[0,0]^\top$
     for the ADC, and with
     <tt>
      T=10, J=20, rule=1
     </tt>
     , shows that the ADC samples the ball position and velocity every
-    <img alt="$0.1$" src="CPS_analog_to_digital_converter_eq06078375368122835400.png" style="width:18px;height:10px;"/>
+    $0.1$
     seconds.
    </p>
    <img alt="" hspace="5" src="CPS_analog_to_digital_converter_04.png" vspace="5"/>

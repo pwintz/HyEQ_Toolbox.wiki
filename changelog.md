@@ -108,7 +108,7 @@
      HyEQsolver
     </tt>
     would sometimes generate solutions that erroneously flowed outside
-    <img alt="$C$" src="changelog_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     .
    </p>
    <p>
@@ -140,9 +140,9 @@
      .m
     </tt>
     MATLAB function files to specify
-    <img alt="$f, g, C,$" src="changelog_eq01129529851149616991.png" style="width:42px;height:14px;"/>
+    $f, g, C,$
     and
-    <img alt="$D$" src="changelog_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     .
    </p>
    <p>
@@ -200,7 +200,7 @@
     <b>
      3.0.0.66
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.68
     </b>
@@ -223,7 +223,7 @@
     <b>
      3.0.0.56
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.66
     </b>
@@ -240,7 +240,7 @@
     <b>
      3.0.0.50
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.56
     </b>
@@ -307,7 +307,7 @@
     <b>
      3.0.0.40
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.50
     </b>
@@ -339,7 +339,7 @@
     <b>
      3.0.0.33
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.40
     </b>
@@ -371,7 +371,7 @@
     <b>
      3.0.0.22
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.33
     </b>
@@ -458,7 +458,7 @@
     <b>
      3.0.0.20
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.22
     </b>
@@ -482,9 +482,9 @@
        HybridSubsystem
       </tt>
       to check that the data for a given hybrid (sub)system return values of the correct sizes and to assert that particular points are or are not inside
-      <img alt="$C$" src="changelog_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+      $C$
       or
-      <img alt="$D$" src="changelog_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+      $D$
       . See
       <tt>
        checkFunctions
@@ -552,7 +552,7 @@
     <b>
      3.0.0.13
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.20
     </b>
@@ -758,7 +758,7 @@
     <b>
      3.0.0.11
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.13
     </b>
@@ -909,7 +909,7 @@
     <b>
      3.0.0.6
     </b>
-    <img alt="$\to$" src="changelog_eq05797031483765111015.png" style="width:14px;height:8px;"/>
+    $\to$
     <b>
      3.0.0.11
     </b>
@@ -1209,7 +1209,7 @@
        hybrid.interal.jumpTimes
       </tt>
       returns the values of
-      <img alt="$j$" src="changelog_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+      $j$
       and indices immediately before a jump, instead of immediately after.
      </li>
      <li>

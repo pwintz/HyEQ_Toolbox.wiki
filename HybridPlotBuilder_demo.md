@@ -128,7 +128,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
      plotFlows
     </tt>
     function plots each component of the solution versus discrete time
-    <img alt="$t$" src="HybridPlotBuilder_demo_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     .
    </p>
    <pre class="codeinput">plotFlows(sol); <span class="comment">% x vs. t</span>
@@ -140,7 +140,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
      plotJumps
     </tt>
     function plots each component of the solution versus discrete time
-    <img alt="$j$" src="HybridPlotBuilder_demo_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     .
    </p>
    <pre class="codeinput">plotJumps(sol); <span class="comment">% x vs. j</span>
@@ -152,7 +152,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
      plotHybrid
     </tt>
     function plots each component of the solution versus hybrid time
-    <img alt="$(t, j)$" src="HybridPlotBuilder_demo_eq02322525278786182439.png" style="width:28px;height:15px;"/>
+    $(t, j)$
     .
    </p>
    <pre class="codeinput">plotHybrid(sol); <span class="comment">% x vs. (t, j)</span>
@@ -368,9 +368,9 @@ plotPhase(sol_3D.select([1,2]));
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_11.png" vspace="5"/>
    <p>
     To switch the order of components in the plot, simply switch the order in the array. Note that the labels
-    <img alt="$x_1$" src="HybridPlotBuilder_demo_eq15101748249292083964.png" style="width:13px;height:9px;"/>
+    $x_1$
     and
-    <img alt="$x_2$" src="HybridPlotBuilder_demo_eq06755002702476203006.png" style="width:13px;height:9px;"/>
+    $x_2$
     do not update to reflect the switched order.
    </p>
    <pre class="codeinput">HybridPlotBuilder().plotPhase(sol_3D.select([2,1]));
@@ -624,9 +624,9 @@ HybridPlotBuilder()<span class="keyword">...</span>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_22.png" vspace="5"/>
    <p>
     If there are fewer labels provided than the number of component axes (or no labels are provided at all), then axis labels are automatically generated. The default format is
-    <img alt="$x_1$" src="HybridPlotBuilder_demo_eq15101748249292083964.png" style="width:13px;height:9px;"/>
+    $x_1$
     ,
-    <img alt="$x_2$" src="HybridPlotBuilder_demo_eq06755002702476203006.png" style="width:13px;height:9px;"/>
+    $x_2$
     , etc., but this can be modified by passing a format string to the function
     <tt>
      xLabelFormat
@@ -645,9 +645,9 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_23.png" vspace="5"/>
    <p>
     The labels for continuous-time and discrete-time axes (i.e.,
-    <img alt="$t$" src="HybridPlotBuilder_demo_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     and
-    <img alt="$j$" src="HybridPlotBuilder_demo_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     ) can be modified as follows. Using an empty string removes the label.
    </p>
    <pre class="codeinput">clf
@@ -1075,13 +1075,13 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
    </p>
    <p>
     Filtering is useful for plotting systems where an integer-value component indicates the mode of the system. Here, we create a 3D system with a continuous variable
-    <img alt="$z \in \bf{R}^2$" src="HybridPlotBuilder_demo_eq07951407728512778987.png" style="width:43px;height:14px;"/>
+    $z \in \bf{R}^2$
     and a discrete variable
-    <img alt="$q \in \{0, 1\}$" src="HybridPlotBuilder_demo_eq05638950275240174463.png" style="width:60px;height:15px;"/>
+    $q \in \{0, 1\}$
     . Points in the solution where
-    <img alt="$q = 0$" src="HybridPlotBuilder_demo_eq14299508905615554741.png" style="width:33px;height:14px;"/>
+    $q = 0$
     are plotted in blue, and points where
-    <img alt="$q = 1$" src="HybridPlotBuilder_demo_eq16369041394849691070.png" style="width:33px;height:14px;"/>
+    $q = 1$
     are plotted in black. The same
     <tt>
      HybridPlotBuilder

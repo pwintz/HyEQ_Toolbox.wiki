@@ -56,19 +56,19 @@
    </p>
    <p>
     It defines the CT dynamics by assembling the time derivative of the state
-    <img alt="$[t\ j\ x^\top]^\top$" src="Help_integrator_system_eq09561448819901802647.png" style="width:54px;height:17px;"/>
+    $[t\ j\ x^\top]^\top$
     . States
-    <img alt="$t$" src="Help_integrator_system_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     and
-    <img alt="$j$" src="Help_integrator_system_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     are considered states of the system because they need to be updated throughout the simulation in order to keep track of the time and number of jumps. Without
-    <img alt="$t$" src="Help_integrator_system_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     and
-    <img alt="$j$" src="Help_integrator_system_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     , solutions could not be plotted accurately. This is given by
    </p>
    <p>
-    <img alt="$$
+    $$
 \left[\begin{array}{c}
 \dot{t} \\ \dot{j} \\ \dot{x}
 \end{array}\right]
@@ -78,13 +78,13 @@
 0 \\
 f(x, u)
 \end{array}\right].
-$$" src="Help_integrator_system_eq08375331557313862410.png" style="width:141px;height:54px;"/>
+$$
    </p>
    <p>
     Note that input port
-    <img alt="$1$" src="Help_integrator_system_eq02136768035765927026.png" style="width:6px;height:10px;"/>
+    $1$
     takes the value of
-    <img alt="$f(x,u)$" src="Help_integrator_system_eq09939162892421854497.png" style="width:42px;height:15px;"/>
+    $f(x,u)$
     through the output of the
     <i>
      Embedded MATLAB function block f
@@ -104,7 +104,7 @@ $$" src="Help_integrator_system_eq08375331557313862410.png" style="width:141px;h
      D
     </i>
     indicating whether the state is in those sets or not, and a random signal with uniform distribution in
-    <img alt="$[0,1]$" src="Help_integrator_system_eq11732357906191158172.png" style="width:26px;height:15px;"/>
+    $[0,1]$
     .
    </p>
    <p>
@@ -185,16 +185,16 @@ $$" src="Help_integrator_system_eq08375331557313862410.png" style="width:141px;h
        rule = 3
       </tt>
       ,       and the random signal
-      <img alt="$r$" src="Help_integrator_system_eq03659017738081218615.png" style="width:6px;height:7px;"/>
+      $r$
       is larger or equal than
-      <img alt="$0.5$" src="Help_integrator_system_eq08200310771530261272.png" style="width:18px;height:10px;"/>
+      $0.5$
       .
      </li>
     </ul>
    </div>
    <p>
     Under these events, the output of this block, which is connected to the integrator external reset input, triggers a reset of the integrator, that is, a jump of
-    <img alt="$\mathcal{H}$" src="Help_integrator_system_eq11797507246274464710.png" style="width:12px;height:11px;"/>
+    $\mathcal{H}$
     . The reset or jump is activated since the configuration of the reset input is set to "level hold", which executes resets when this external input is equal to one (if the next input remains set to one, multiple resets would be triggered). Otherwise, the output is equal to zero.
    </p>
    <h2 id="3">
@@ -216,33 +216,33 @@ $$" src="Help_integrator_system_eq08375331557313862410.png" style="width:141px;h
      state port
     </i>
     information of the integrator. This port reports the value of the state of the integrator,
-    <img alt="$[t\ j\ x^\top]^\top$" src="Help_integrator_system_eq09561448819901802647.png" style="width:54px;height:17px;"/>
+    $[t\ j\ x^\top]^\top$
     , at the exact instant that the reset condition becomes true. Notice that
-    <img alt="$x^-$" src="Help_integrator_system_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+    $x^-$
     differs from
-    <img alt="$x$" src="Help_integrator_system_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     since at a jump,
-    <img alt="$x^-$" src="Help_integrator_system_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+    $x^-$
     indicates the value of the state that triggers the jump, but it is never assigned as the output of the integrator. In other words,
-    <img alt="$x \in D$" src="Help_integrator_system_eq09421097660984235904.png" style="width:38px;height:11px;"/>
+    $x \in D$
     is checked using
-    <img alt="$x^-$" src="Help_integrator_system_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+    $x^-$
     and if true,
-    <img alt="$x$" src="Help_integrator_system_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+    $x$
     is reset to
-    <img alt="$g(x^-,u)$" src="Help_integrator_system_eq09056570296593157737.png" style="width:50px;height:15px;"/>
+    $g(x^-,u)$
     . Notice, however, that
-    <img alt="$u$" src="Help_integrator_system_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     is the same because at a jump,
-    <img alt="$u$" src="Help_integrator_system_eq15012583454694319273.png" style="width:8px;height:7px;"/>
+    $u$
     indicates the next evaluated value of the input, and it is assigned as the output of the integrator. The flow time
-    <img alt="$t$" src="Help_integrator_system_eq10146963226942718528.png" style="width:6px;height:10px;"/>
+    $t$
     is kept constant at jumps and
-    <img alt="$j$" src="Help_integrator_system_eq06791872479074567463.png" style="width:6px;height:14px;"/>
+    $j$
     is incremented by one. More precisely,
    </p>
    <p>
-    <img alt="$$
+    $$
 \left[\begin{array}{c}
   t^+ \\ j^+ \\ x^+
 \end{array}\right]
@@ -252,11 +252,11 @@ $$" src="Help_integrator_system_eq08375331557313862410.png" style="width:141px;h
   j^{-}+1 \\
   g(x^-,u)
 \end{array}\right]
-$$" src="Help_integrator_system_eq17461772488131309911.png" style="width:147px;height:54px;"/>
+$$
    </p>
    <p>
     where
-    <img alt="$[t^-\ j^-\ {x^-}^\top]^\top$" src="Help_integrator_system_eq12703151432937788801.png" style="width:80px;height:18px;"/>
+    $[t^-\ j^-\ {x^-}^\top]^\top$
     is the state that triggers the jump.
    </p>
    <h2 id="4">
@@ -279,21 +279,21 @@ $$" src="Help_integrator_system_eq17461772488131309911.png" style="width:147px;h
     <ul>
      <li>
       The flow time is larger than or equal to the maximum flow time specified by
-      <img alt="$T$" src="Help_integrator_system_eq02773292069783016909.png" style="width:11px;height:10px;"/>
+      $T$
       .
      </li>
      <li>
       The jump time is larger than or equal to the maximum number of jumps specified by
-      <img alt="$J$" src="Help_integrator_system_eq07719450564690685999.png" style="width:9px;height:11px;"/>
+      $J$
       .
      </li>
      <li>
       The state of the hybrid system
-      <img alt="$x$" src="Help_integrator_system_eq16247206711595679522.png" style="width:8px;height:7px;"/>
+      $x$
       is neither in
-      <img alt="$C$" src="Help_integrator_system_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+      $C$
       nor in
-      <img alt="$D$" src="Help_integrator_system_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+      $D$
       .
      </li>
     </ul>
@@ -304,15 +304,15 @@ $$" src="Help_integrator_system_eq17461772488131309911.png" style="width:147px;h
      Stop block
     </i>
     becomes one, stopping the simulation. Note that the inputs
-    <img alt="$C$" src="Help_integrator_system_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     and
-    <img alt="$D$" src="Help_integrator_system_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     are routed from the output of the blocks computing whether the state is in
-    <img alt="$C$" src="Help_integrator_system_eq08596374860807106346.png" style="width:11px;height:11px;"/>
+    $C$
     or
-    <img alt="$D$" src="Help_integrator_system_eq11414838477267473978.png" style="width:12px;height:10px;"/>
+    $D$
     and use the value of
-    <img alt="$x^-$" src="Help_integrator_system_eq12338889069952907847.png" style="width:15px;height:9px;"/>
+    $x^-$
     .
    </p>
   </div>
