@@ -1,0 +1,147 @@
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+ <body>
+  <div class="content">
+   <h1>
+    Credits and Acknowledgements for the HyEQ Toolbox
+   </h1>
+   <!--introduction-->
+   <!--/introduction-->
+   <h2>
+    Contents
+   </h2>
+   <div>
+    <ul>
+     <li>
+      <a href="#1">
+       Version 2.04
+      </a>
+     </li>
+     <li>
+      <a href="#2">
+       Version 3.0
+      </a>
+     </li>
+    </ul>
+   </div>
+   <h2 id="1">
+    Version 2.04
+   </h2>
+   <p>
+    The Hybrid Equations Toolbox was created by Ricardo G. Sanfelice, David A. Copp, and Pablo Nanez.
+   </p>
+   <p>
+    We would like to thank Giampiero Campa for his thoughtful feedback and advice as well as Torstein Ingebrigtsen Bo for his comments and initial version of the lite simulator code.
+   </p>
+   <p>
+    Also, we would like to include the list of people that helped us to test this toolbox:
+   </p>
+   <div>
+    <ul>
+     <li>
+      Cenk Oguz Saglam - University of California, Santa Barbara
+     </li>
+     <li>
+      Bharani Malladi - The University of Arizona
+     </li>
+    </ul>
+   </div>
+   <h2 id="2">
+    Version 3.0
+   </h2>
+   <p>
+    Major revisions to the Toolbox were made in version 3.0 by Paul Wintz.
+   </p>
+   <p>
+    We would like to thank the following people.
+   </p>
+   <p>
+    For help updating the documentation:
+   </p>
+   <div>
+    <ul>
+     <li>
+      Ryan Johnson - University of California, Santa Cruz
+     </li>
+     <li>
+      Santiago Leudo - University of California, Santa Cruz
+     </li>
+     <li>
+      Nan Wang - University of California, Santa Cruz
+     </li>
+     <li>
+      Adeel Akhtar - University of California, Santa Cruz
+     </li>
+    </ul>
+   </div>
+   <p>
+    For proofreading the documentation:
+   </p>
+   <div>
+    <ul>
+     <li>
+      Ricardo Sanfelice - University of California, Santa Cruz
+     </li>
+     <li>
+      Ryan Johnson - University of California, Santa Cruz
+     </li>
+     <li>
+      Adeel Akhtar - University of California, Santa Cruz
+     </li>
+     <li>
+      Kunal Garg  - University of California, Santa Cruz
+     </li>
+     <li>
+      Nathan Wu - University of California, Santa Cruz
+     </li>
+     <li>
+      Zachary Lamb - University of California, Santa Cruz.
+     </li>
+    </ul>
+   </div>
+  </div>
+  <!--
+##### SOURCE BEGIN #####
+%% Credits and Acknowledgements for the HyEQ Toolbox
+%% Version 2.04
+% The Hybrid Equations Toolbox was created by 
+% Ricardo G. Sanfelice, David A. Copp, and Pablo Nanez. 
+% 
+% We would like to thank Giampiero Campa for 
+% his thoughtful feedback and advice as well as 
+% Torstein Ingebrigtsen Bo for his comments 
+% and initial version of the lite simulator code.
+% 
+% Also, we would like to include the list of 
+% people that helped us to test this toolbox:
+% 
+% * Cenk Oguz Saglam - University of California, Santa Barbara
+% * Bharani Malladi - The University of Arizona
+%
+
+%% Version 3.0
+% Major revisions to the Toolbox were made 
+% in version 3.0 by Paul Wintz.
+% 
+% We would like to thank the following people.
+% 
+% For help updating the documentation:
+% 
+% * Ryan Johnson - University of California, Santa Cruz
+% * Santiago Leudo - University of California, Santa Cruz
+% * Nan Wang - University of California, Santa Cruz 
+% * Adeel Akhtar - University of California, Santa Cruz
+%
+% For proofreading the documentation:
+% 
+% * Ricardo Sanfelice - University of California, Santa Cruz
+% * Ryan Johnson - University of California, Santa Cruz
+% * Adeel Akhtar - University of California, Santa Cruz
+% * Kunal Garg  - University of California, Santa Cruz
+% * Nathan Wu - University of California, Santa Cruz
+% * Zachary Lamb - University of California, Santa Cruz.
+##### SOURCE END #####
+-->
+ </body>
+</html>
