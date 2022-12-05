@@ -124,21 +124,21 @@ $$
     </tt>
     is as follows.
    </p>
-   <pre class="language-matlab"><span class="keyword">classdef</span> BouncingBall &lt; HybridSystem
-    <span class="comment">% Define bouncing ball system as a subclass of HybridSystem.</span>
-    <span class="keyword">properties</span>
-        <span class="comment">% Define variable class properties.</span>
-        <span class="keyword">...</span>
-    <span class="keyword">end</span>
-    <span class="keyword">properties</span>(SetAccess = immutable)
-        <span class="comment">% Define constant (i.e., "immutable") class properties.</span>
-        <span class="keyword">...</span>
-    <span class="keyword">end</span>
-    <span class="keyword">methods</span>
-        <span class="comment">% Define functions, including definitions of f, g, C, and D.</span>
-        <span class="keyword">...</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+    % Define bouncing ball system as a subclass of HybridSystem.
+    properties
+        % Define variable class properties.
+        ...
+    end
+    properties(SetAccess = immutable)
+        % Define constant (i.e., "immutable") class properties.
+        ...
+    end
+    methods
+        % Define functions, including definitions of f, g, C, and D.
+        ...
+    end
+end
 </pre>
    <p>
     In the first line,
@@ -171,13 +171,13 @@ $$
     $\lambda$
     .
    </p>
-   <pre class="language-matlab"><span class="keyword">classdef</span> BouncingBall &lt; HybridSystem
-    <span class="keyword">properties</span>
-        gamma = 9.8; <span class="comment">% Acceleration due to gravity.</span>
-        lambda = 0.9; <span class="comment">% Coefficient of bounce restitution.</span>
-    <span class="keyword">end</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+    properties
+        gamma = 9.8; % Acceleration due to gravity.
+        lambda = 0.9; % Coefficient of bounce restitution.
+    end
+    ...
+end
 </pre>
    <p>
     The second properties block defines constants that cannot be modified. The block attribute
@@ -190,16 +190,16 @@ $$
     </tt>
     .
    </p>
-   <pre class="language-matlab"><span class="keyword">classdef</span> BouncingBall &lt; HybridSystem
-    <span class="keyword">...</span>
-    <span class="keyword">properties</span>(SetAccess = immutable)
-        <span class="comment">% The index of 'height' component within the state vector 'x'.</span>
+   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+    ...
+    properties(SetAccess = immutable)
+        % The index of 'height' component within the state vector 'x'.
         height_index = 1;
-        <span class="comment">% The index of 'velocity' component within the state vector 'x'.</span>
+        % The index of 'velocity' component within the state vector 'x'.
         velocity_index = 2;
-    <span class="keyword">end</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+    end
+    ...
+end
 </pre>
    <p>
     For more complicated systems, it is sometimes useful to define constants for a range of indices. For example, if
@@ -213,7 +213,7 @@ $$
     then we could define the following immutable properties:
    </p>
    <pre class="language-matlab">v_indices = 1:4;
-u_indices = 4 + (1:4); <span class="comment">% These parentheses are important!</span>
+u_indices = 4 + (1:4); % These parentheses are important!
 </pre>
    <p>
     Then, we can extract
@@ -276,29 +276,29 @@ u = x(u_indices);
     </tt>
     otherwise.
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xdot = flowMap(this, x, t, j)
-    <span class="comment">% Define the flow map f.</span>
-    <span class="comment">% Set xdot to the value of f(x, t, j).</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">function xdot = flowMap(this, x, t, j)
+    % Define the flow map f.
+    % Set xdot to the value of f(x, t, j).
+    ...
+end
 </pre>
-   <pre class="language-matlab"><span class="keyword">function</span> xplus = jumpMap(this, x, t, j)
-    <span class="comment">% Define the jump map g.</span>
-    <span class="comment">% Set xplus to the value of g(x, t, j).</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">function xplus = jumpMap(this, x, t, j)
+    % Define the jump map g.
+    % Set xplus to the value of g(x, t, j).
+    ...
+end
 </pre>
-   <pre class="language-matlab"><span class="keyword">function</span> inC = flowSetIndicator(this, x, t, j)
-    <span class="comment">% Define the flow set C.</span>
-    <span class="comment">% Set 'inC' to 1 if 'x' is in the flow set C and to 0 otherwise.</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">function inC = flowSetIndicator(this, x, t, j)
+    % Define the flow set C.
+    % Set 'inC' to 1 if 'x' is in the flow set C and to 0 otherwise.
+    ...
+end
 </pre>
-   <pre class="language-matlab"><span class="keyword">function</span> inD = jumpSetIndicator(this, x, t, j)
-    <span class="comment">% Define the flow set C.</span>
-    <span class="comment">% Set 'inD' to 1 if 'x' is in the jump set D and to 0 otherwise.</span>
-    <span class="keyword">...</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">function inD = jumpSetIndicator(this, x, t, j)
+    % Define the flow set C.
+    % Set 'inD' to 1 if 'x' is in the jump set D and to 0 otherwise.
+    ...
+end
 </pre>
    <p>
     Notice that the first argument in each function method is
@@ -336,76 +336,76 @@ u = x(u_indices);
     is shown next.
    </p>
    <pre class="language-matlab">
-<span class="keyword">classdef</span> BouncingBall &lt; HybridSystem
-    <span class="comment">% A bouncing ball modeled as a HybridSystem subclass.</span>
+classdef BouncingBall &lt; HybridSystem
+    % A bouncing ball modeled as a HybridSystem subclass.
 
-    <span class="comment">% Define variable properties that can be modified.</span>
-    <span class="keyword">properties</span>
-        gamma = 9.8;  <span class="comment">% Acceleration due to gravity.</span>
-        lambda = 0.9; <span class="comment">% Coefficient of restitution.</span>
-    <span class="keyword">end</span>
+    % Define variable properties that can be modified.
+    properties
+        gamma = 9.8;  % Acceleration due to gravity.
+        lambda = 0.9; % Coefficient of restitution.
+    end
 
-    <span class="comment">% Define constant properties that cannot be modified (i.e., "immutable").</span>
-    <span class="keyword">properties</span>(SetAccess = immutable) 
-        <span class="comment">% The index of 'height' component </span>
-        <span class="comment">% within the state vector 'x'. </span>
+    % Define constant properties that cannot be modified (i.e., "immutable").
+    properties(SetAccess = immutable) 
+        % The index of 'height' component 
+        % within the state vector 'x'. 
         height_index = 1;
         
-        <span class="comment">% The index of 'velocity' component </span>
-        <span class="comment">% within the state vector 'x'. </span>
+        % The index of 'velocity' component 
+        % within the state vector 'x'. 
         velocity_index = 2;
-    <span class="keyword">end</span>
+    end
 
-    <span class="keyword">methods</span> 
-        <span class="keyword">function</span> this = BouncingBall()
-            <span class="comment">% Constructor for instances of the BouncingBall class.</span>
+    methods 
+        function this = BouncingBall()
+            % Constructor for instances of the BouncingBall class.
 
-            <span class="comment">% Call the constructor for the HybridSystem superclass and</span>
-            <span class="comment">% pass it the state dimension. This is not strictly necessary, </span>
-            <span class="comment">% but it enables more error checking.</span>
+            % Call the constructor for the HybridSystem superclass and
+            % pass it the state dimension. This is not strictly necessary, 
+            % but it enables more error checking.
             state_dim = 2;
             this = this@HybridSystem(state_dim);
-        <span class="keyword">end</span>
+        end
 
-        <span class="comment">% To define the data of the system, we implement </span>
-        <span class="comment">% the abstract functions from HybridSystem.m</span>
+        % To define the data of the system, we implement 
+        % the abstract functions from HybridSystem.m
 
-        <span class="keyword">function</span> xdot = flowMap(this, x, t, j)
-            <span class="comment">% Extract the state components.</span>
+        function xdot = flowMap(this, x, t, j)
+            % Extract the state components.
             v = x(this.velocity_index);
 
-            <span class="comment">% Define the value of f(x). </span>
+            % Define the value of f(x). 
             xdot = [v; -this.gamma];
-        <span class="keyword">end</span>
+        end
 
-        <span class="keyword">function</span> xplus = jumpMap(this, x)
-            <span class="comment">% Extract the state components.</span>
+        function xplus = jumpMap(this, x)
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
 
-            <span class="comment">% Define the value of g(x). </span>
+            % Define the value of g(x). 
             xplus = [h; -this.lambda*v];
-        <span class="keyword">end</span>
+        end
         
-        <span class="keyword">function</span> inC = flowSetIndicator(this, x)
-            <span class="comment">% Extract the state components.</span>
+        function inC = flowSetIndicator(this, x)
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
 
-            <span class="comment">% Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.</span>
+            % Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.
             inC = (h &gt;= 0) || (v &gt;= 0);
-        <span class="keyword">end</span>
+        end
 
-        <span class="keyword">function</span> inD = jumpSetIndicator(this, x)
-            <span class="comment">% Extract the state components.</span>
+        function inD = jumpSetIndicator(this, x)
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
 
-            <span class="comment">% Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.</span>
+            % Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.
             inD = (h &lt;= 0) &amp;&amp; (v &lt;= 0);
-        <span class="keyword">end</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+        end
+    end
+end
 
 </pre>
    <p>
@@ -515,16 +515,16 @@ bb_system.lambda = 0.8;
     </tt>
     object is constructed. The value of an immutable property cannot be modified after an object is created. An example of how to implement an immutable property is included here:
    </p>
-   <pre class="language-matlab"><span class="keyword">classdef</span> MyHybridSystem &lt; HybridSystem
-   <span class="keyword">properties</span>(SetAccess=immutable)
-       my_property <span class="comment">% cannot be modified except in the constructor</span>
-   <span class="keyword">end</span>
-   <span class="keyword">methods</span>
-       <span class="keyword">function</span> this = MyHybridSystem(my_property) <span class="comment">% Constructor</span>
-           this.my_property = my_property; <span class="comment">% set immutable property value.</span>
-       <span class="keyword">end</span>
-   <span class="keyword">end</span>
-<span class="keyword">end</span>
+   <pre class="language-matlab">classdef MyHybridSystem &lt; HybridSystem
+   properties(SetAccess=immutable)
+       my_property % cannot be modified except in the constructor
+   end
+   methods
+       function this = MyHybridSystem(my_property) % Constructor
+           this.my_property = my_property; % set immutable property value.
+       end
+   end
+end
 </pre>
    <p>
     The value of
@@ -577,20 +577,20 @@ assert(sys.my_property == 3.14)
     </tt>
     .
    </p>
-   <pre class="codeinput"><span class="comment">% Define some points.</span>
+   <pre class="codeinput">% Define some points.
 x_ball_above_ground = [1; 0];
-x_ball_at_ground    = [0; 0]; <span class="comment">% and stationary</span>
-x_ball_below_ground = [-1; -1]; <span class="comment">% and moving down</span>
+x_ball_at_ground    = [0; 0]; % and stationary
+x_ball_below_ground = [-1; -1]; % and moving down
 
-<span class="comment">% Check the above-ground point.</span>
+% Check the above-ground point.
 bb_system.assertInC(x_ball_above_ground);
 bb_system.assertNotInD(x_ball_above_ground);
 
-<span class="comment">% Check the at-ground point.</span>
+% Check the at-ground point.
 bb_system.assertInC(x_ball_at_ground);
 bb_system.assertInD(x_ball_at_ground);
 
-<span class="comment">% Check the below-ground point.</span>
+% Check the below-ground point.
 bb_system.assertNotInC(x_ball_below_ground);
 bb_system.assertInD(x_ball_below_ground);
 </pre>
@@ -608,11 +608,11 @@ bb_system.assertInD(x_ball_below_ground);
    <p>
     If an assertion fails, as in following code, then an error is thrown and execution is terminated (unless caught by a try-catch block):
    </p>
-   <pre class="codeinput"><span class="keyword">try</span>
-    bb_system.assertInD(x_ball_above_ground) <span class="comment">% This fails.</span>
-<span class="keyword">catch</span> e
-    fprintf(2,<span class="string">'Error: %s\n'</span>, e.message);
-<span class="keyword">end</span>
+   <pre class="codeinput">try
+    bb_system.assertInD(x_ball_above_ground) % This fails.
+catch e
+    fprintf(2,'Error: %s\n', e.message);
+end
 </pre>
    <pre class="codeoutput">Error: The point
   x: [1;0]
@@ -687,9 +687,9 @@ was expected to be inside D but was not.
    <pre class="codeinput">x0 = [10, 0];
 tspan = [0, 20];
 jspan = [0, 30];
-config = HybridSolverConfig(<span class="string">'refine'</span>, 32); <span class="comment">% Improves plot smoothness for demo.</span>
+config = HybridSolverConfig('refine', 32); % Improves plot smoothness for demo.
 sol = bb_system.solve(x0, tspan, jspan, config);
-plotFlows(sol); <span class="comment">% Display solution</span>
+plotFlows(sol); % Display solution
 </pre>
    <img alt="" hspace="5" src="HybridSystem_demo_01.png" vspace="5"/>
    <p>
@@ -912,17 +912,17 @@ plotFlows(sol); <span class="comment">% Display solution</span>
     </tt>
     for details.
    </p>
-   <pre class="codeinput">hybrid_arc = sol.select(1);                   <span class="comment">% Pick the 1st component.</span>
-hybrid_arc = hybrid_arc.transform(@(x) -x);   <span class="comment">% Negate the value.</span>
-hybrid_arc = hybrid_arc.restrictT([1.5, 12]); <span class="comment">% Truncate to t-values between 4.5 and 7.</span>
-hybrid_arc = hybrid_arc.restrictJ([2, inf]);  <span class="comment">% Truncate to j-values &gt;= 2.</span>
+   <pre class="codeinput">hybrid_arc = sol.select(1);                   % Pick the 1st component.
+hybrid_arc = hybrid_arc.transform(@(x) -x);   % Negate the value.
+hybrid_arc = hybrid_arc.restrictT([1.5, 12]); % Truncate to t-values between 4.5 and 7.
+hybrid_arc = hybrid_arc.restrictJ([2, inf]);  % Truncate to j-values &gt;= 2.
 
-<span class="comment">% Plot hybrid arcs</span>
+% Plot hybrid arcs
 clf
 hpb = HybridPlotBuilder();
-hpb.color(<span class="string">'black'</span>).legend(<span class="string">'Original'</span>).plotFlows(sol.select(1));
-hold <span class="string">on</span>
-hpb.color(<span class="string">'red'</span>).legend(<span class="string">'Modified'</span>).plotFlows(hybrid_arc)
+hpb.color('black').legend('Original').plotFlows(sol.select(1));
+hold on
+hpb.color('red').legend('Modified').plotFlows(hybrid_arc)
 </pre>
    <img alt="" hspace="5" src="HybridSystem_demo_02.png" vspace="5"/>
    <p>
@@ -960,8 +960,8 @@ hpb.color(<span class="string">'red'</span>).legend(<span class="string">'Modifi
    <pre class="codeinput">clf
 energy_fnc = @(x) bb_system.gamma*x(1) + 0.5*x(2)^2;
 plotFlows(sol.transform(energy_fnc))
-title(<span class="string">'Total Energy of Bouncing Ball'</span>)
-ylabel(<span class="string">'Energy'</span>)
+title('Total Energy of Bouncing Ball')
+ylabel('Energy')
 </pre>
    <img alt="" hspace="5" src="HybridSystem_demo_03.png" vspace="5"/>
    <p>
@@ -983,7 +983,7 @@ ylabel(<span class="string">'Energy'</span>)
     </tt>
     as follows:
    </p>
-   <pre class="codeinput">t = linspace(0, 10, 100)'; <span class="comment">% Must be a column vector</span>
+   <pre class="codeinput">t = linspace(0, 10, 100)'; % Must be a column vector
 j = zeros(100, 1);
 x = t.^2;
 hybrid_arc = HybridArc(t, j, x)
@@ -1019,7 +1019,7 @@ hybrid_arc = HybridArc(t, j, x)
      </tt>
      as follows:
     </p>
-    <pre class="codeinput">config = HybridSolverConfig(<span class="string">'AbsTol'</span>, 1e-3);
+    <pre class="codeinput">config = HybridSolverConfig('AbsTol', 1e-3);
 bb_system.solve(x0, tspan, jspan, config);
 </pre>
     <p>
@@ -1066,8 +1066,8 @@ bb_system.solve(x0, tspan, jspan, config);
      [[Behavior in the Intersection of C and D|Help_behavior_in_C_intersection_D]]
      (the linked example uses Simulink instead of MATLAB, which has an additional "random" priority mode, not currently supported in the MATLAB HyEQ library).
     </p>
-    <pre class="codeinput">config.priority(<span class="string">'flow'</span>);
-config.priority(<span class="string">'jump'</span>);
+    <pre class="codeinput">config.priority('flow');
+config.priority('jump');
 </pre>
     <p>
      <h3>
@@ -1093,7 +1093,7 @@ config.priority(<span class="string">'jump'</span>);
      </a>
      .
     </p>
-    <pre class="codeinput">config.odeSolver(<span class="string">'ode23s'</span>);
+    <pre class="codeinput">config.odeSolver('ode23s');
 </pre>
     <p>
      Most of the options for the builtin MATLAB ODE solvers (described
@@ -1110,7 +1110,7 @@ config.priority(<span class="string">'jump'</span>);
      </tt>
      function:
     </p>
-    <pre class="codeinput">config.odeOption(<span class="string">'AbsTol'</span>, 1e-3); <span class="comment">% Set the absolute error tolerance for each time step.</span>
+    <pre class="codeinput">config.odeOption('AbsTol', 1e-3); % Set the absolute error tolerance for each time step.
 </pre>
     <p>
      Several commonly used options can be set by passing name-value pairs to the
@@ -1143,11 +1143,11 @@ config.priority(<span class="string">'jump'</span>);
      </tt>
      .
     </p>
-    <pre class="codeinput">config = HybridSolverConfig(<span class="string">'odeSolver'</span>, <span class="string">'ode23s'</span>, <span class="keyword">...</span>
-                            <span class="string">'RelTol'</span>, 1e-3, <span class="string">'AbsTol'</span>, 1e-4,  <span class="keyword">...</span>
-                            <span class="string">'MaxStep'</span>, 0.5, <span class="string">'Refine'</span>, 4);
+    <pre class="codeinput">config = HybridSolverConfig('odeSolver', 'ode23s', ...
+                            'RelTol', 1e-3, 'AbsTol', 1e-4,  ...
+                            'MaxStep', 0.5, 'Refine', 4);
 
-<span class="comment">% Display the options struct.</span>
+% Display the options struct.
 config.ode_options
 </pre>
     <pre class="codeoutput">ans = 
@@ -1366,10 +1366,10 @@ config.ode_options
      </tt>
      .
     </p>
-    <pre class="codeinput">config.progress(<span class="string">'silent'</span>);
+    <pre class="codeinput">config.progress('silent');
 
-<span class="comment">% To restore the default behavior:</span>
-config.progress(<span class="string">'popup'</span>);
+% To restore the default behavior:
+config.progress('popup');
 </pre>
     <p>
      For brevity,
@@ -1382,7 +1382,7 @@ config.progress(<span class="string">'popup'</span>);
      </tt>
      constructor.
     </p>
-    <pre class="language-matlab">HybridSolverConfig(<span class="string">'silent'</span>, &lt;other options&gt;);
+    <pre class="language-matlab">HybridSolverConfig('silent', &lt;other options&gt;);
 </pre>
     <p>
      Alternatively,
@@ -1399,7 +1399,7 @@ config.progress(<span class="string">'popup'</span>);
      </tt>
      , if no other solver configurations are desired.
     </p>
-    <pre class="language-matlab">bb_system.solve(x0, tspan, jspan, <span class="string">'silent'</span>);
+    <pre class="language-matlab">bb_system.solve(x0, tspan, jspan, 'silent');
 </pre>
     <h2 id="24">
      Concise Hybrid System Definitions
@@ -1411,11 +1411,11 @@ config.progress(<span class="string">'popup'</span>);
      </tt>
      is the recommended method for defining complicated systems.
     </p>
-    <pre class="codeinput">system_inline = HybridSystemBuilder() <span class="keyword">...</span>
-            .f(@(x, t) t*x) <span class="keyword">...</span>
-            .g(@(x) -x/2) <span class="keyword">...</span>
-            .C(@(x) 1) <span class="keyword">...</span>
-            .D(@(x, t, j) abs(x) &gt;= j) <span class="keyword">...</span>
+    <pre class="codeinput">system_inline = HybridSystemBuilder() ...
+            .f(@(x, t) t*x) ...
+            .g(@(x) -x/2) ...
+            .C(@(x) 1) ...
+            .D(@(x, t, j) abs(x) &gt;= j) ...
             .build();
 sol_inline = system_inline.solve(0.5, [0, 10], [0, 10]);
 </pre>

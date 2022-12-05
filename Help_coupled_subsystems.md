@@ -260,22 +260,22 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xi_dot = f1(xi, u)
-    <span class="comment">% Flow map for ball in Example 1.6</span>
+function xi_dot = f1(xi, u)
+    % Flow map for ball in Example 1.6
 
-    <span class="comment">% Magnitude of acceleration due to gravity.</span>
+    % Magnitude of acceleration due to gravity.
     gravity = 0.8;
     
-    <span class="comment">% Input from disturbances.</span>
+    % Input from disturbances.
     v11 = u(2);
     v12 = u(3);
 
-    <span class="comment">% Flow map</span>
+    % Flow map
     xi1_dot = xi(2);
     xi2_dot = -gravity + v11;
 
     xi_dot = [xi1_dot; xi2_dot];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -290,18 +290,18 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C1(xi, u) 
-    <span class="comment">% Flow set indicator for ball in Example 1.6</span>
+function inC  = C1(xi, u) 
+    % Flow set indicator for ball in Example 1.6
 
-    <span class="comment">% Input from platform's output.</span>
-    y21 = u(1); <span class="comment">% Height of platform.</span>
+    % Input from platform's output.
+    y21 = u(1); % Height of platform.
 
-    <span class="keyword">if</span> (xi(1) &gt;= y21 || xi(2) &gt;= 0)
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (xi(1) &gt;= y21 || xi(2) &gt;= 0)
+        inC = 1; % report flow
+    else
+        inC = 0; % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -316,18 +316,18 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xi_plus = g1(xi, u)
-    <span class="comment">% Jump map for ball in Example 1.6</span>
+function xi_plus = g1(xi, u)
+    % Jump map for ball in Example 1.6
 
-    <span class="comment">% Constants</span>
-    lambda = 0.8; <span class="comment">% Coefficient of restitution.</span>
+    % Constants
+    lambda = 0.8; % Coefficient of restitution.
     
-    <span class="comment">% Input from disturbances.</span>
+    % Input from disturbances.
     v11 = u(2);
     v12 = u(3);
 
     xi_plus = [xi(1); lambda*abs(xi(2)) + v12];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -342,18 +342,18 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD = D1(xi, u) 
-    <span class="comment">% Jump set indicator function for ball in Example 1.6</span>
+function inD = D1(xi, u) 
+    % Jump set indicator function for ball in Example 1.6
 
-    <span class="comment">% Input from platform's output.</span>
-    y21 = u(1); <span class="comment">% Height of platform.</span>
+    % Input from platform's output.
+    y21 = u(1); % Height of platform.
 
-    <span class="keyword">if</span> (xi(1) &lt;= y21 &amp;&amp; xi(2) &lt;= 0)
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (xi(1) &lt;= y21 &amp;&amp; xi(2) &lt;= 0)
+        inD = 1; % report jump
+    else
+        inD = 0; % do not report jump
+    end
+end
 
 </pre>
    <p>
@@ -375,22 +375,22 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> eta_dot = f2(eta, u)
-<span class="comment">% Flow map for platform in Example 1.6.</span>
+function eta_dot = f2(eta, u)
+% Flow map for platform in Example 1.6.
 
-    <span class="comment">% Constants</span>
-    beta = 2; <span class="comment">% Velocity damping coefficient.</span>
+    % Constants
+    beta = 2; % Velocity damping coefficient.
 
-    <span class="comment">% Input from disturbances.</span>
+    % Input from disturbances.
     v21 = u(2);
     v22 = u(3);
 
-    <span class="comment">% flow map</span>
+    % flow map
     eta1_dot = eta(2);
     eta2_dot = -eta(1)-beta*eta(2)+v21;
 
     eta_dot = [eta1_dot; eta2_dot]; 
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -405,18 +405,18 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C2(eta, u) 
-    <span class="comment">% Flow set indicator function for platform in Example 1.6.</span>
+function inC  = C2(eta, u) 
+    % Flow set indicator function for platform in Example 1.6.
 
-    <span class="comment">% Input from balls's output.</span>
-    y1 = u(1); <span class="comment">% Height of ball.</span>
+    % Input from balls's output.
+    y1 = u(1); % Height of ball.
     
-    <span class="keyword">if</span> (eta(1) &lt;= y1)
-        inC = 1;  <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
-        inC = 0;  <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (eta(1) &lt;= y1)
+        inC = 1;  % report flow
+    else
+        inC = 0;  % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -431,19 +431,19 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> eta_plus = g2(eta, u)
-<span class="comment">% Jump map for platform in Example 1.6.</span>
+function eta_plus = g2(eta, u)
+% Jump map for platform in Example 1.6.
 
-    <span class="comment">% Constants</span>
-    lambda  = 0.8; <span class="comment">% Coefficient of bounce restitution.</span>
+    % Constants
+    lambda  = 0.8; % Coefficient of bounce restitution.
     
-    <span class="comment">% Input from disturbances.</span>
+    % Input from disturbances.
     v21 = u(2);
     v22 = u(3);
 
-    <span class="comment">% Jump map</span>
+    % Jump map
     eta_plus = [eta(1); -lambda*abs(eta(2))+v22];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -458,18 +458,18 @@ y_2 = h_2(\eta) := \eta_1,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D2(eta, u) 
-    <span class="comment">% Jump set indicator function for platform in Example 1.6.</span>
+function inD  = D2(eta, u) 
+    % Jump set indicator function for platform in Example 1.6.
 
-    <span class="comment">% Input from balls's output.</span>
-    y1 = u(1); <span class="comment">% Height of ball.</span>
+    % Input from balls's output.
+    y1 = u(1); % Height of ball.
 
-    <span class="keyword">if</span> (eta(1) &gt;= y1)
-        inD = 1; <span class="comment">% Report jump</span>
-    <span class="keyword">else</span>
-        inD = 0; <span class="comment">% Do not report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (eta(1) &gt;= y1)
+        inD = 1; % Report jump
+    else
+        inD = 0; % Do not report jump
+    end
+end
 
 </pre>
    <h2 id="6">

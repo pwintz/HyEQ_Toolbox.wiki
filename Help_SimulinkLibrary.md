@@ -432,18 +432,18 @@
    <p>
     Thus, example function signatures for systems without inputs are as follow:
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xdot = f(x, parameters)
-<span class="keyword">function</span> inC = C(x, parameters)
-<span class="keyword">function</span> xplus = g(x, parameters)
-<span class="keyword">function</span> inD = D(x, parameters)
+   <pre class="language-matlab">function xdot = f(x, parameters)
+function inC = C(x, parameters)
+function xplus = g(x, parameters)
+function inD = D(x, parameters)
 </pre>
    <p>
     For systems with inputs, the following function signatures can be used:
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xdot = f(x, u, parameters)
-<span class="keyword">function</span> inC = C(x, u, parameters)
-<span class="keyword">function</span> xplus = g(x, u, parameters)
-<span class="keyword">function</span> inD = D(x, u, parameters)
+   <pre class="language-matlab">function xdot = f(x, u, parameters)
+function inC = C(x, u, parameters)
+function xplus = g(x, u, parameters)
+function inD = D(x, u, parameters)
 </pre>
    <p>
     The names of the functions and arguments can be modified when using external functions, but for embedded functions the input arguments must match those given above (unless the names of the data signals are renamed in the
@@ -503,7 +503,7 @@
    <pre class="language-matlab">parameters = struct();
 parameters.A = [0, 1; 0, 0];
 parameters.B = [0; 1];
-parameters.optimizer = <span class="string">'BFGS'</span>; <span class="comment">% Nonnumeric values are OK.</span>
+parameters.optimizer = 'BFGS'; % Nonnumeric values are OK.
 </pre>
    <p>
     The
@@ -531,12 +531,12 @@ parameters.optimizer = <span class="string">'BFGS'</span>; <span class="comment"
     </tt>
     , parameters are accessed via the last input argument, as shown below.
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xdot = f(x, u, parameters)
-    <span class="comment">% Flow map</span>
+   <pre class="language-matlab">function xdot = f(x, u, parameters)
+    % Flow map
     A = parameters.A;
     B = parameters.B;
     xdot = A*x + B*u;
-<span class="keyword">end</span>
+end
 </pre>
    <p>
     The last input argument
@@ -637,21 +637,21 @@ parameters.optimizer = <span class="string">'BFGS'</span>; <span class="comment"
     .
    </p>
    <pre class="language-matlab">
-<span class="comment">% Initialization script for Bouncing Ball example.</span>
+% Initialization script for Bouncing Ball example.
 
-<span class="comment">% Initial conditions</span>
+% Initial conditions
 x0 = [1; 0];
           
-<span class="comment">% Physical variables</span>
+% Physical variables
 parameters = struct();
-parameters.gamma = -9.81; <span class="comment">% Acceleration due to gravity.</span>
-parameters.lambda = 0.9;  <span class="comment">% Coefficient of restitution.</span>
+parameters.gamma = -9.81; % Acceleration due to gravity.
+parameters.lambda = 0.9;  % Coefficient of restitution.
 
-<span class="comment">% Simulation horizon</span>
+% Simulation horizon
 T = 10;
 J = 30;                                                       
                                                                         
-<span class="comment">% Solver tolerances</span>
+% Solver tolerances
 RelTol = 1e-6;
 MaxStep = 1e-2;
 
@@ -730,29 +730,29 @@ MaxStep = 1e-2;
     .
    </p>
    <pre class="language-matlab">
-<span class="comment">%% Postprocessing script for Bouncing Ball example.</span>
+%% Postprocessing script for Bouncing Ball example.
 
-<span class="comment">% Construct a HybridArc object from (t, j, x) computed by Simulink so that</span>
-<span class="comment">% we can use the plotting tools associated with HybridArcs, namely</span>
-<span class="comment">% HybridPlotBuilder.</span>
+% Construct a HybridArc object from (t, j, x) computed by Simulink so that
+% we can use the plotting tools associated with HybridArcs, namely
+% HybridPlotBuilder.
 sol = HybridArc(t, j, x);
 
-<span class="comment">% Plot the solution vs. t.</span>
+% Plot the solution vs. t.
 figure(1)
 clf
 plotFlows(sol)
 
-<span class="comment">% Plot the solution in the phase plane.</span>
+% Plot the solution in the phase plane.
 figure(2)
 clf
 plotPhase(sol)
-grid <span class="string">on</span>
+grid on
 
-<span class="comment">% Plot the first component of the solution vs. t and j.</span>
+% Plot the first component of the solution vs. t and j.
 figure(3)
 clf
 plotHybrid(sol.select(1))     
-grid <span class="string">on</span>
+grid on
 view(37.5,30)
 
 </pre>

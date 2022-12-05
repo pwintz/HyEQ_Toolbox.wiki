@@ -31,10 +31,11 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
         if tag:
             tag.decompose()
 
+        # Remove unwanted "span" tags from comment blocks.
+        unwanted_span_class_names = ["string", "keyword", "comment"]
         for span_tag in soup.findAll('span'):
-            if span_tag.has_attr('class') and span_tag['class'][0] in ["string", "keyword", "comment"]:
-                span_tag = span_tag.string
-            print(span_tag)
+            if span_tag.has_attr('class') and span_tag['class'][0] in unwanted_span_class_names:
+                span_tag.replace_with(span_tag.string)
 
         # Translate each link from using calls to "matlab.internal.openHelp()"
         # to relative MediaWiki links.

@@ -157,30 +157,30 @@ D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, u)
-    <span class="comment">% Flow map for Vehicle Traveling on a Track</span>
+function xdot = f(x, u)
+    % Flow map for Vehicle Traveling on a Track
 
-    <span class="comment">% State</span>
-    xi3 = x(3); <span class="comment">% Orientation angle</span>
+    % State
+    xi3 = x(3); % Orientation angle
     q = x(4);       
 
-    <span class="comment">% q = 1 --&gt; going left</span>
-    <span class="comment">% q = 2 --&gt; going right</span>
-    <span class="keyword">if</span> q == 1
+    % q = 1 --&gt; going left
+    % q = 2 --&gt; going right
+    if q == 1
         r = 3*pi/4;
-    <span class="keyword">elseif</span> q == 2
+    elseif q == 2
         r = pi/4;
-    <span class="keyword">else</span>
+    else
         r = 0;
-    <span class="keyword">end</span>
+    end
 
-    xi1dot = u*cos(xi3);  <span class="comment">% Tangential velocity in x-direction</span>
-    xi2dot = u*sin(xi3);  <span class="comment">% Tangential velocity in y-direction</span>
-    xi3dot = -xi3 + r;    <span class="comment">% Angular velocity</span>
+    xi1dot = u*cos(xi3);  % Tangential velocity in x-direction
+    xi2dot = u*sin(xi3);  % Tangential velocity in y-direction
+    xi3dot = -xi3 + r;    % Angular velocity
     qdot = 0;
 
     xdot = [xi1dot; xi2dot; xi3dot; qdot];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -195,21 +195,21 @@ D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(x, u) 
-    <span class="comment">% Flow set for Vehicle Traveling on a Track</span>
+function inC  = C(x, u) 
+    % Flow set for Vehicle Traveling on a Track
 
-    <span class="comment">% State</span>
-    xi1 = x(1);      <span class="comment">%x-position</span>
+    % State
+    xi1 = x(1);      %x-position
     q = x(4);  
 
-    <span class="comment">% q = 1 --&gt; going left</span>
-    <span class="comment">% q = 2 --&gt; going right</span>
-    <span class="keyword">if</span> ((xi1 &lt; 1) &amp;&amp; (q == 2)) || ((xi1 &gt; -1) &amp;&amp; (q == 1))  <span class="comment">% flow condition</span>
-        inC = 1;  <span class="comment">% report flow</span>
-    <span class="keyword">else</span> 
-        inC = 0;   <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    % q = 1 --&gt; going left
+    % q = 2 --&gt; going right
+    if ((xi1 &lt; 1) &amp;&amp; (q == 2)) || ((xi1 &gt; -1) &amp;&amp; (q == 1))  % flow condition
+        inC = 1;  % report flow
+    else 
+        inC = 0;   % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -224,24 +224,24 @@ D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xplus = g(x, u)
-    <span class="comment">% Jump map for Vehicle Traveling on a Track</span>
+function xplus = g(x, u)
+    % Jump map for Vehicle Traveling on a Track
 
-    <span class="comment">% State</span>
+    % State
     xi = x(1:3);
 
-    <span class="comment">% q = 1 --&gt; going left</span>
-    <span class="comment">% q = 2 --&gt; going right</span>
+    % q = 1 --&gt; going left
+    % q = 2 --&gt; going right
     q = x(4);  
 
-    <span class="keyword">if</span> ((xi(1) &gt;= 1) &amp;&amp; (q == 2)) || ((xi(1) &lt;= -1) &amp;&amp; (q == 1))
+    if ((xi(1) &gt;= 1) &amp;&amp; (q == 2)) || ((xi(1) &lt;= -1) &amp;&amp; (q == 1))
        qplus = 3-q;
-    <span class="keyword">else</span>
+    else
         qplus = q;
-    <span class="keyword">end</span>
+    end
 
     xplus = [xi; qplus];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -256,22 +256,22 @@ D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(x, u)
-    <span class="comment">% Jump set indicator function for Vehicle Traveling on a Track</span>
+function inD  = D(x, u)
+    % Jump set indicator function for Vehicle Traveling on a Track
 
-    <span class="comment">% State</span>
-    xi1 = x(1);      <span class="comment">%x-position</span>
+    % State
+    xi1 = x(1);      %x-position
 
-    <span class="comment">% q = 1 --&gt; going left</span>
-    <span class="comment">% q = 2 --&gt; going right</span>
+    % q = 1 --&gt; going left
+    % q = 2 --&gt; going right
     q = x(4);
 
-    <span class="keyword">if</span> ((xi1 &gt;= 1) &amp;&amp; (q == 2)) || ((xi1 &lt;= -1) &amp;&amp; (q == 1))  <span class="comment">% jump condition</span>
-        inD = 1;  <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if ((xi1 &gt;= 1) &amp;&amp; (q == 2)) || ((xi1 &lt;= -1) &amp;&amp; (q == 1))  % jump condition
+        inD = 1;  % report jump
+    else
+        inD = 0; % do not report jump
+    end
+end
 
 </pre>
    <h2 id="5">

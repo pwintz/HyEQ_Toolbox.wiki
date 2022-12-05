@@ -208,11 +208,11 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, u, parameters)
-    <span class="comment">% Flow map for Bouncing Ball with Input</span>
+function xdot = f(x, u, parameters)
+    % Flow map for Bouncing Ball with Input
     v = x(2);
     xdot = [v; parameters.gamma];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -227,15 +227,15 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(x, u) 
-    <span class="comment">% Flow set indicator for Bouncing Ball with Input</span>
+function inC  = C(x, u) 
+    % Flow set indicator for Bouncing Ball with Input
     h = x(1);
-    <span class="keyword">if</span> (h &gt;= u)  <span class="comment">% flow condition</span>
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (h &gt;= u)  % flow condition
+        inC = 1; % report flow
+    else
+        inC = 0; % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -250,12 +250,12 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
- <span class="keyword">function</span> xplus = g(x, u, parameters)
-    <span class="comment">% Jump map for Bouncing Ball with Input</span>
+ function xplus = g(x, u, parameters)
+    % Jump map for Bouncing Ball with Input
     lambda = parameters.lambda;
     v = x(2);
     xplus = [u; -lambda*v];
-<span class="keyword">end</span>
+end
 
 
 </pre>
@@ -271,16 +271,16 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(x, u) 
-    <span class="comment">% Jump set indicator function for Bouncing Ball with Input.   </span>
+function inD  = D(x, u) 
+    % Jump set indicator function for Bouncing Ball with Input.   
     h = x(1);
     v = x(2);
-    <span class="keyword">if</span> (h &lt;= u) &amp;&amp; (v &lt;= 0) <span class="comment">% jump condition</span>
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if (h &lt;= u) &amp;&amp; (v &lt;= 0) % jump condition
+        inD = 1; % report jump
+    else
+        inD = 0; % do not report jump
+    end
+end
 
 </pre>
    <h2 id="7">

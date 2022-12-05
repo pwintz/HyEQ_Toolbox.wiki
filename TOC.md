@@ -93,12 +93,12 @@
     </tt>
     , run
    </p>
-   <pre class="language-matlab">help <span class="string">HybridSystem</span>
+   <pre class="language-matlab">help HybridSystem
 </pre>
    <p>
     or
    </p>
-   <pre class="language-matlab">doc <span class="string">HybridSystem</span>
+   <pre class="language-matlab">doc HybridSystem
 </pre>
    <p>
     To report a problem, request a feature, or ask for help,

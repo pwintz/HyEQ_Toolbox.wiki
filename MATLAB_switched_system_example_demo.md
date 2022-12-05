@@ -18,10 +18,10 @@ plant = hybrid.subsystems.LinearContinuousSubsystem(A, B);
 controller_0 = hybrid.subsystems.MemorylessSubsystem(2, 1, @(~, z_plant) K0*z_plant);
 controller_1 = hybrid.subsystems.MemorylessSubsystem(2, 1, @(~, z_plant) K1*z_plant);
 switcher = hybrid.subsystems.SwitchSubsystem(input_dim);
-sys = CompositeHybridSystem(<span class="string">'plant'</span>, plant, <span class="keyword">...</span>
-                             <span class="string">'kappa0'</span>, controller_0, <span class="keyword">...</span>
-                             <span class="string">'kappa1'</span>, controller_1, <span class="keyword">...</span>
-                             <span class="string">'switcher'</span>, switcher)
+sys = CompositeHybridSystem('plant', plant, ...
+                             'kappa0', controller_0, ...
+                             'kappa1', controller_1, ...
+                             'switcher', switcher)
 </pre>
    <pre class="codeoutput">sys = 
 CompositeHybridSystem:
@@ -49,8 +49,8 @@ CompositeHybridSystem:
    <p>
     The full state vector is passed as input to the controllers. We can ommit the '~'s from the argument list since we only use the first argument is used.
    </p>
-   <pre class="codeinput">sys.setInput(controller_0, @(z_plant, ~, ~, ~) z_plant);  <span class="comment">% '~'s included</span>
-sys.setInput(controller_1, @(z_plant) z_plant); <span class="comment">% '~'s omitted</span>
+   <pre class="codeinput">sys.setInput(controller_0, @(z_plant, ~, ~, ~) z_plant);  % '~'s included
+sys.setInput(controller_1, @(z_plant) z_plant); % '~'s omitted
 </pre>
    <p>
     The current choice of controller is stored as state variable
@@ -139,7 +139,7 @@ sys.setInput(controller_1, @(z_plant) z_plant); <span class="comment">% '~'s omi
     </tt>
     is held constant.
    </p>
-   <pre class="codeinput">sys.setInput(switcher, @(z_plant, u0, u1) <span class="keyword">...</span>
+   <pre class="codeinput">sys.setInput(switcher, @(z_plant, u0, u1) ...
              switcher.wrapInput(u0, u1, norm(z_plant) &gt;= 3, norm(z_plant) &lt;= 1));
 </pre>
    <p>
@@ -181,26 +181,26 @@ sol = sys.solve(x0, [0, 100], [0, 100])
     .
    </p>
    <pre class="codeinput">clf
-hold <span class="string">on</span>
-q = sol(<span class="string">'switcher'</span>).x;
-hpb = HybridPlotBuilder().jumpMarker(<span class="string">'none'</span>);
+hold on
+q = sol('switcher').x;
+hpb = HybridPlotBuilder().jumpMarker('none');
 
-<span class="comment">% Plot solution where q=0</span>
-hpb.filter(q == 0)<span class="keyword">...</span>
-    .legend(<span class="string">'$q = 0$'</span>)<span class="keyword">...</span>
-    .plotPhase(sol(<span class="string">'plant'</span>));
+% Plot solution where q=0
+hpb.filter(q == 0)...
+    .legend('$q = 0$')...
+    .plotPhase(sol('plant'));
 
-<span class="comment">% Plot solution where q=1</span>
-hpb.filter(q == 1)<span class="keyword">...</span>
-    .legend(<span class="string">'$q = 1$'</span>)<span class="keyword">...</span>
-    .flowColor(<span class="string">'green'</span>)<span class="keyword">...</span>
-    .plotPhase(sol(<span class="string">'plant'</span>));
+% Plot solution where q=1
+hpb.filter(q == 1)...
+    .legend('$q = 1$')...
+    .flowColor('green')...
+    .plotPhase(sol('plant'));
 
-<span class="comment">% Configure plot appearance</span>
-axis <span class="string">equal</span>
-axis <span class="string">padded</span>
-set(gca(), <span class="string">'XAxisLocation'</span>, <span class="string">'origin'</span>);
-set(gca(), <span class="string">'YAxisLocation'</span>, <span class="string">'origin'</span>);
+% Configure plot appearance
+axis equal
+axis padded
+set(gca(), 'XAxisLocation', 'origin');
+set(gca(), 'YAxisLocation', 'origin');
 </pre>
    <img alt="" hspace="5" src="MATLAB_switched_system_example_demo_01.png" vspace="5"/>
   </div>

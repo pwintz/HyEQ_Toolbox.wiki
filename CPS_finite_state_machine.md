@@ -214,17 +214,17 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(q, u) 
-    <span class="comment">% Flow set indicator function for finite state machine.</span>
-    qplus = zeros(size(q)); <span class="comment">% dynamics of the q state, e.g.,     qplus(1) = u(1)+u(2);</span>
+function inC  = C(q, u) 
+    % Flow set indicator function for finite state machine.
+    qplus = zeros(size(q)); % dynamics of the q state, e.g.,     qplus(1) = u(1)+u(2);
     qplus(1) = u(1) + u(2);
     qplus(2) = u(1) - u(2);
-    <span class="keyword">if</span> q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
+        inC = 1; % report flow
+    else
+        inC = 0; % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -239,12 +239,12 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> qplus = g(q, u)
-    <span class="comment">% Jump map for finite state machine.</span>
+function qplus = g(q, u)
+    % Jump map for finite state machine.
     qplus = zeros(size(q));
     qplus(1) = u(1) + u(2);
     qplus(2) = u(1) - u(2);
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -259,18 +259,18 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(q, u) 
-    <span class="comment">% Jump set indicator for finite state machine.</span>
+function inD  = D(q, u) 
+    % Jump set indicator for finite state machine.
 
-    qplus = zeros(size(q)); <span class="comment">% dynamics of the q state e.g., </span>
+    qplus = zeros(size(q)); % dynamics of the q state e.g., 
     qplus(1) = u(1) + u(2);
     qplus(2) = u(1) - u(2);
-    <span class="keyword">if</span> q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">else</span>
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
+        inD = 0; % do not report jump
+    else
+        inD = 1; % report jump
+    end
+end
 
 </pre>
    <h2 id="7">

@@ -382,14 +382,14 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> zdot = f(z, u, parameters)
-    <span class="comment">% Flow map for Estimation over a network</span>
+function zdot = f(z, u, parameters)
+    % Flow map for Estimation over a network
     
     A = parameters.A;
     B = parameters.B;
 
     zdot = A*z + B*u;
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -404,10 +404,10 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC = C(x, u, parameters) <span class="comment">%#ok&lt;INUSD&gt;</span>
-    <span class="comment">% Flow set indicator function.</span>
+function inC = C(x, u, parameters) %#ok&lt;INUSD&gt;
+    % Flow set indicator function.
     inC = 1;
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -440,15 +440,15 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, u)
-    <span class="comment">% Network flow map</span>
-    n = length(u); <span class="comment">% measured input size</span>
+function xdot = f(x, u)
+    % Network flow map
+    n = length(u); % measured input size
 
-    msdot = zeros(n,1); <span class="comment">% measured continuous dynamics</span>
+    msdot = zeros(n,1); % measured continuous dynamics
     jdot = 0;
-    tau_sdot = -1; <span class="comment">% Timer tau_s</span>
+    tau_sdot = -1; % Timer tau_s
     xdot = [msdot; jdot; tau_sdot];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -463,18 +463,18 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC = C(x, vs, T_max) 
-    <span class="comment">% Flow set indicator function</span>
-    tau_s = x(end); <span class="comment">% timer state</span>
+function inC = C(x, vs, T_max) 
+    % Flow set indicator function
+    tau_s = x(end); % timer state
 
-    <span class="keyword">if</span> tau_s &gt;= 0 &amp;&amp; tau_s &lt;= T_max
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">elseif</span> tau_s&gt; T_max
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">else</span>
+    if tau_s &gt;= 0 &amp;&amp; tau_s &lt;= T_max
+        inC = 1; % report flow
+    elseif tau_s&gt; T_max
+        inC = 0; % do not report flow
+    else
         inC = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -489,17 +489,17 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xplus = g(x, vs, measurement_times)
-    <span class="comment">% Jump map for network.</span>
+function xplus = g(x, vs, measurement_times)
+    % Jump map for network.
 
-    n = length(vs); <span class="comment">% input size</span>
+    n = length(vs); % input size
     j = x(n+1);
-    msplus = vs; <span class="comment">% output = measured input</span>
-    <span class="comment">% The value tau_s is updated as a function of vs.</span>
-    tau_splus = measurement_times(j+1); <span class="comment">% Timer tau_s</span>
+    msplus = vs; % output = measured input
+    % The value tau_s is updated as a function of vs.
+    tau_splus = measurement_times(j+1); % Timer tau_s
     j_plus = j+1;
     xplus = [msplus; j_plus; tau_splus];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -514,18 +514,18 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(x, vs) 
-    <span class="comment">% Jump set indicator function for network</span>
-    tau_s = x(end); <span class="comment">% timer state</span>
+function inD  = D(x, vs) 
+    % Jump set indicator function for network
+    tau_s = x(end); % timer state
 
-    <span class="keyword">if</span> tau_s&gt;=0
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">elseif</span> tau_s&lt;= 0
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
+    if tau_s&gt;=0
+        inD = 0; % do not report jump
+    elseif tau_s&lt;= 0
+        inD = 1; % report jump
+    else
         inD = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -545,8 +545,8 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, v, parameters)
-    <span class="comment">% Estimator flow map for Estimation over a network</span>
+function xdot = f(x, v, parameters)
+    % Estimator flow map for Estimation over a network
     A = parameters.A;
     B = parameters.B;
     n = length(A);
@@ -555,7 +555,7 @@ L := \left[\begin{tabular}{c}
     jdot = 0;
     zdot = A*z + B*u;
     xdot = [zdot; jdot];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -570,17 +570,17 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(x, v) 
-    <span class="comment">% Estimator flow set for Estimation over a network</span>
-    j = x(end); <span class="comment">% internal communication memory event</span>
-    jnet = v(end-2); <span class="comment">% communication event</span>
+function inC  = C(x, v) 
+    % Estimator flow set for Estimation over a network
+    j = x(end); % internal communication memory event
+    jnet = v(end-2); % communication event
 
-    <span class="keyword">if</span> j == jnet
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
+    if j == jnet
+        inC = 1; % report flow
+    else
         inC = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -595,21 +595,21 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xplus = g(x, v, parameters)
-    <span class="comment">% Estimator jump map for Estimation over a network</span>
+function xplus = g(x, v, parameters)
+    % Estimator jump map for Estimation over a network
     A = parameters.A;
     M = parameters.M;
     L = parameters.L;
 
     n = length(A);
     z = x(1:n);
-    jnet = v(end-2); <span class="comment">% communication event</span>
+    jnet = v(end-2); % communication event
     y = v(1:end-3);
 
     jplus = jnet;
     zplus = z + L*(y-M*z);
     xplus = [zplus; jplus];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -624,17 +624,17 @@ L := \left[\begin{tabular}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(x, v) 
-    <span class="comment">% Estimator jump set for Estimation over a network</span>
-    j = x(end); <span class="comment">% internal communication memory event</span>
-    jnet = v(end-2); <span class="comment">% communication event</span>
+function inD  = D(x, v) 
+    % Estimator jump set for Estimation over a network
+    j = x(end); % internal communication memory event
+    jnet = v(end-2); % communication event
 
-    <span class="keyword">if</span> j ~= jnet
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
+    if j ~= jnet
+        inD = 1; % report jump
+    else
         inD = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <h2 id="6">

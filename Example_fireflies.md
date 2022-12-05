@@ -134,10 +134,10 @@ g_i(\tau_i,u_i) :=
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> taudot = f(tau, u)
-    <span class="comment">% Flow map for firefly.</span>
+function taudot = f(tau, u)
+    % Flow map for firefly.
     taudot = 1;
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -152,14 +152,14 @@ g_i(\tau_i,u_i) :=
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(tau, u) 
-    <span class="comment">% Flow set indicator function for firefly.</span>
-    <span class="keyword">if</span> ((tau &gt;= 0) &amp;&amp; (tau &lt;= 1)) &amp;&amp; ((u &gt;= 0) &amp;&amp; (u &lt;= 1))  <span class="comment">% flow condition</span>
-        inC = 1;  <span class="comment">% report flow</span>
-    <span class="keyword">else</span> 
-        inC = 0;  <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+function inC  = C(tau, u) 
+    % Flow set indicator function for firefly.
+    if ((tau &gt;= 0) &amp;&amp; (tau &lt;= 1)) &amp;&amp; ((u &gt;= 0) &amp;&amp; (u &lt;= 1))  % flow condition
+        inC = 1;  % report flow
+    else 
+        inC = 0;  % do not report flow
+    end
+end
 
 </pre>
    <p>
@@ -174,16 +174,16 @@ g_i(\tau_i,u_i) :=
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> tauplus = g(tau, u, e)
-    <span class="comment">% Jump map for firefly.</span>
-    <span class="keyword">if</span> (1+e)*tau &lt; 1
+function tauplus = g(tau, u, e)
+    % Jump map for firefly.
+    if (1+e)*tau &lt; 1
         tauplus = (1+e)*tau;
-    <span class="keyword">elseif</span> (1+e)*tau &gt;= 1
+    elseif (1+e)*tau &gt;= 1
         tauplus = 0;
-    <span class="keyword">else</span>
+    else
         tauplus = tau;   
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -198,14 +198,14 @@ g_i(\tau_i,u_i) :=
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(tau, u) 
-    <span class="comment">% Jump set indicator function for firefly.</span>
-    <span class="keyword">if</span> (u &gt;= 1) || (tau &gt;= 1) <span class="comment">% jump condition</span>
-        inD = 1;  <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
-        inD = 0;  <span class="comment">% do not report jump</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+function inD  = D(tau, u) 
+    % Jump set indicator function for firefly.
+    if (u &gt;= 1) || (tau &gt;= 1) % jump condition
+        inD = 1;  % report jump
+    else
+        inD = 0;  % do not report jump
+    end
+end
 
 </pre>
    <h2 id="6">

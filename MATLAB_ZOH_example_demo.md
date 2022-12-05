@@ -101,22 +101,22 @@ CompositeHybridSystem:
     Finally, simulate and plot.
    </p>
    <pre class="codeinput">sol_zoh = sys_zoh.solve({[10; 0], [], [0; zoh.sample_time]}, [0, 10], [0, 100]);
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'$x_1$'</span>, <span class="string">'$x_2$'</span>, <span class="string">'$u_{ZOH}$'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .labels('$x_1$', '$x_2$', '$u_{ZOH}$')...
     .plotFlows(sol_zoh.select(1:3))
 </pre>
    <img alt="" hspace="5" src="MATLAB_ZOH_example_demo_01.png" vspace="5"/>
    <p>
     The subsystem solutions can also be plotted in isolation.
    </p>
-   <pre class="codeinput">HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .title(<span class="string">'Trajectory of Plant State'</span>)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder().subplots('on')...
+    .title('Trajectory of Plant State')...
     .plotPhase(sol_zoh(plant_zoh))
-axis <span class="string">equal</span>
-axis <span class="string">padded</span>
-grid <span class="string">on</span>
-set(gca(), <span class="string">'XAxisLocation'</span>, <span class="string">'origin'</span>);
-set(gca(), <span class="string">'YAxisLocation'</span>, <span class="string">'origin'</span>);
+axis equal
+axis padded
+grid on
+set(gca(), 'XAxisLocation', 'origin');
+set(gca(), 'YAxisLocation', 'origin');
 </pre>
    <img alt="" hspace="5" src="MATLAB_ZOH_example_demo_02.png" vspace="5"/>
   </div>

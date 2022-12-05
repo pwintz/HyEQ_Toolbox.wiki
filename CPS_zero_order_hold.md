@@ -178,12 +178,12 @@ $$
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, vs)
-    <span class="comment">% Flow map for zero-order hold.</span>
+function xdot = f(x, vs)
+    % Flow map for zero-order hold.
     tau_dot = 1; 
-    xdot = zeros(size(x)); <span class="comment">% All entries zero, except tau_dot</span>
+    xdot = zeros(size(x)); % All entries zero, except tau_dot
     xdot(end) = tau_dot;
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -198,17 +198,17 @@ $$
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(x, vs, sample_time) 
-    <span class="comment">% Flow set indicator function zero-order hold.</span>
-    tau = x(end); <span class="comment">% Timer state</span>
-    <span class="keyword">if</span> tau&gt;=0 &amp;&amp; tau &lt;= sample_time
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">elseif</span> tau &gt; sample_time
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">else</span>
+function inC  = C(x, vs, sample_time) 
+    % Flow set indicator function zero-order hold.
+    tau = x(end); % Timer state
+    if tau&gt;=0 &amp;&amp; tau &lt;= sample_time
+        inC = 1; % report flow
+    elseif tau &gt; sample_time
+        inC = 0; % do not report flow
+    else
         inC = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -223,12 +223,12 @@ $$
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xplus = g(x, vs)
-    <span class="comment">% Jump map for zero-order hold.</span>
-    msplus = vs; <span class="comment">% output = measured input</span>
-    tau_splus = 0; <span class="comment">% Timer tau_s</span>
+function xplus = g(x, vs)
+    % Jump map for zero-order hold.
+    msplus = vs; % output = measured input
+    tau_splus = 0; % Timer tau_s
     xplus = [msplus; tau_splus];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -243,17 +243,17 @@ $$
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inD  = D(x, vs, sample_time) 
-    <span class="comment">% Jump set indicator function for zero-order hold.</span>
-    tau_s = x(end); <span class="comment">% timer state</span>
-    <span class="keyword">if</span> tau_s&gt;=0 &amp;&amp; tau_s&lt;= sample_time
-        inD = 0; <span class="comment">% do not report jump</span>
-    <span class="keyword">elseif</span> tau_s&gt; sample_time
-        inD = 1; <span class="comment">% report jump</span>
-    <span class="keyword">else</span>
+function inD  = D(x, vs, sample_time) 
+    % Jump set indicator function for zero-order hold.
+    tau_s = x(end); % timer state
+    if tau_s&gt;=0 &amp;&amp; tau_s&lt;= sample_time
+        inD = 0; % do not report jump
+    elseif tau_s&gt; sample_time
+        inD = 1; % report jump
+    else
         inD = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <h2 id="6">

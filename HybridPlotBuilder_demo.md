@@ -91,8 +91,8 @@
     </tt>
     solution objects to use as examples
    </p>
-   <pre class="codeinput">import <span class="string">hybrid.examples.*</span>
-config = HybridSolverConfig(<span class="string">'Refine'</span>, 15); <span class="comment">% 'Refine' option makes the plots smoother.</span>
+   <pre class="codeinput">import hybrid.examples.*
+config = HybridSolverConfig('Refine', 15); % 'Refine' option makes the plots smoother.
 system = BouncingBall();
 system_3D = Example3DHybridSystem();
 sol    = system.solve([10, 0], [0 30], [0 30], config);
@@ -131,7 +131,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
     $t$
     .
    </p>
-   <pre class="codeinput">plotFlows(sol); <span class="comment">% x vs. t</span>
+   <pre class="codeinput">plotFlows(sol); % x vs. t
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_01.png" vspace="5"/>
    <p>
@@ -143,7 +143,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
     $j$
     .
    </p>
-   <pre class="codeinput">plotJumps(sol); <span class="comment">% x vs. j</span>
+   <pre class="codeinput">plotJumps(sol); % x vs. j
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_02.png" vspace="5"/>
    <p>
@@ -155,7 +155,7 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
     $(t, j)$
     .
    </p>
-   <pre class="codeinput">plotHybrid(sol); <span class="comment">% x vs. (t, j)</span>
+   <pre class="codeinput">plotHybrid(sol); % x vs. (t, j)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_03.png" vspace="5"/>
    <p>
@@ -169,12 +169,12 @@ sol_8D = HybridArc(sol.t, sol.j, sol.x(:, 1)*(1:8));
     </tt>
     in phase space.
    </p>
-   <pre class="codeinput">plotPhase(sol); <span class="comment">% x1 vs. x2</span>
-title(<span class="string">'2D Phase Plot'</span>)
+   <pre class="codeinput">plotPhase(sol); % x1 vs. x2
+title('2D Phase Plot')
 snapnow; clf
 plotPhase(sol_3D)
-title(<span class="string">'3D Phase Plot'</span>)
-view([63.6 28.2]) <span class="comment">% Adjust the view angle.</span>
+title('3D Phase Plot')
+view([63.6 28.2]) % Adjust the view angle.
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_04.png" vspace="5"/>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_05.png" vspace="5"/>
@@ -220,7 +220,7 @@ view([63.6 28.2]) <span class="comment">% Adjust the view angle.</span>
     </tt>
     object.
    </p>
-   <pre class="codeinput">hpb.flowColor(<span class="string">'black'</span>); <span class="comment">% Set the flow color to black.</span>
+   <pre class="codeinput">hpb.flowColor('black'); % Set the flow color to black.
 </pre>
    <p>
     To create a plot, one of the plotting functions
@@ -251,13 +251,13 @@ view([63.6 28.2]) <span class="comment">% Adjust the view angle.</span>
     </i>
     a series of function calls.
    </p>
-   <pre class="language-matlab">HybridPlotBuilder().flowColor(<span class="string">'black'</span>).plotFlows(sol);
+   <pre class="language-matlab">HybridPlotBuilder().flowColor('black').plotFlows(sol);
 </pre>
    <p>
     Prior to MATLAB R2016a, function calls cannot be chained directly after a constructor, so the code above must be split into a variable assignment, followed by the function calls:
    </p>
    <pre class="language-matlab">hpb = HybridPlotBuilder();
-hpb.flowColor(<span class="string">'black'</span>).plotFlows(sol);
+hpb.flowColor('black').plotFlows(sol);
 </pre>
    <h2 id="11">
     Automatic Subplots
@@ -289,7 +289,7 @@ hpb.flowColor(<span class="string">'black'</span>).plotFlows(sol);
     </tt>
     is called, then a single subplot is created. If the current figure did not, previously, have the correct number of subplots, then the figure is cleared before plotting.
    </p>
-   <pre class="codeinput">HybridPlotBuilder().subplots(<span class="string">'on'</span>).plotFlows(sol)
+   <pre class="codeinput">HybridPlotBuilder().subplots('on').plotFlows(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_08.png" vspace="5"/>
    <p>
@@ -303,12 +303,12 @@ hpb.flowColor(<span class="string">'black'</span>).plotFlows(sol);
     </tt>
     ).
    </p>
-   <pre class="codeinput">clf <span class="comment">% clear figure. Otherwise previous subplots are reused.</span>
+   <pre class="codeinput">clf % clear figure. Otherwise previous subplots are reused.
 subplot(2, 1, 1)
-HybridPlotBuilder().subplots(<span class="string">'off'</span>).plotFlows(sol_8D)
+HybridPlotBuilder().subplots('off').plotFlows(sol_8D)
 subplot(2, 1, 2)
-HybridPlotBuilder().subplots(<span class="string">'off'</span>).plotPhase(sol)
-axis <span class="string">padded</span>
+HybridPlotBuilder().subplots('off').plotPhase(sol)
+axis padded
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_09.png" vspace="5"/>
    <p>
@@ -318,8 +318,8 @@ axis <span class="string">padded</span>
     </tt>
     , then the figure is reset to the correct number of subplots.
    </p>
-   <pre class="codeinput"><span class="comment">%    &lt;- No 'clf' here.</span>
-HybridPlotBuilder().subplots(<span class="string">'on'</span>).plotPhase(sol)
+   <pre class="codeinput">%    &lt;- No 'clf' here.
+HybridPlotBuilder().subplots('on').plotPhase(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_10.png" vspace="5"/>
    <h2 id="14">
@@ -395,10 +395,10 @@ plotPhase(sol_3D.select([1,2]));
     .
    </p>
    <pre class="codeinput">clf
-height = sol.x(:, 1); <span class="comment">% Extract height component</span>
-HybridPlotBuilder().plotFlows(sol, -height) <span class="comment">% Plot negative height</span>
-title(<span class="string">'Negative Height'</span>)
-ylabel(<span class="string">'$x_1$'</span>)
+height = sol.x(:, 1); % Extract height component
+HybridPlotBuilder().plotFlows(sol, -height) % Plot negative height
+title('Negative Height')
+ylabel('$x_1$')
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_13.png" vspace="5"/>
    <p>
@@ -414,10 +414,10 @@ ylabel(<span class="string">'$x_1$'</span>)
     </a>
     .
    </p>
-   <pre class="codeinput">g = system.gamma; <span class="comment">% gravity</span>
+   <pre class="codeinput">g = system.gamma; % gravity
 HybridPlotBuilder().plotFlows(sol, @(x) g*x(1) + 0.5*x(2)^2);
-title(<span class="string">'Total Energy'</span>)
-ylabel(<span class="string">'$E$'</span>)
+title('Total Energy')
+ylabel('$E$')
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_14.png" vspace="5"/>
    <p>
@@ -441,24 +441,24 @@ ylabel(<span class="string">'$E$'</span>)
    <p>
     The following functions modify the appearance of flows.
    </p>
-   <pre class="codeinput">HybridPlotBuilder()<span class="keyword">...</span>
-    .flowColor(<span class="string">'black'</span>)<span class="keyword">...</span>
-    .flowLineWidth(2)<span class="keyword">...</span>
-    .flowLineStyle(<span class="string">':'</span>)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder()...
+    .flowColor('black')...
+    .flowLineWidth(2)...
+    .flowLineStyle(':')...
     .plotFlows(sol.select(1))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_15.png" vspace="5"/>
    <p>
     Similarly, we can change the appearance of jumps.
    </p>
-   <pre class="codeinput">HybridPlotBuilder()<span class="keyword">...</span>
-    .jumpColor(<span class="string">'m'</span>)<span class="keyword">...</span><span class="comment"> % magenta</span>
-    .jumpLineWidth(1)<span class="keyword">...</span>
-    .jumpLineStyle(<span class="string">'-.'</span>)<span class="keyword">...</span>
-    .jumpStartMarker(<span class="string">'+'</span>)<span class="keyword">...</span>
-    .jumpStartMarkerSize(16)<span class="keyword">...</span>
-    .jumpEndMarker(<span class="string">'o'</span>)<span class="keyword">...</span>
-    .jumpEndMarkerSize(10)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder()...
+    .jumpColor('m')... % magenta
+    .jumpLineWidth(1)...
+    .jumpLineStyle('-.')...
+    .jumpStartMarker('+')...
+    .jumpStartMarkerSize(16)...
+    .jumpEndMarker('o')...
+    .jumpEndMarkerSize(10)...
     .plotPhase(sol_3D.select(1:2))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_16.png" vspace="5"/>
@@ -469,9 +469,9 @@ ylabel(<span class="string">'$E$'</span>)
     </i>
     sides of jumps with a single function call, omit 'Start' and 'End' from the function names:
    </p>
-   <pre class="codeinput">HybridPlotBuilder()<span class="keyword">...</span>
-    .jumpMarker(<span class="string">'s'</span>)<span class="keyword">...</span><span class="comment"> % square</span>
-    .jumpMarkerSize(12)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder()...
+    .jumpMarker('s')... % square
+    .jumpMarkerSize(12)...
     .plotPhase(sol_3D.select(1:2))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_17.png" vspace="5"/>
@@ -490,23 +490,23 @@ ylabel(<span class="string">'$E$'</span>)
     </tt>
     .
    </p>
-   <pre class="codeinput">HybridPlotBuilder()<span class="keyword">...</span>
-    .flowColor(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .jumpEndMarker(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .jumpLineStyle(<span class="string">'none'</span>)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder()...
+    .flowColor('none')...
+    .jumpEndMarker('none')...
+    .jumpLineStyle('none')...
     .plotFlows(sol.select(2))
-title(<span class="string">'Start of Each Jump'</span>) <span class="comment">% An alternative way to add titles is shown below.</span>
-ylabel(<span class="string">'$x_2$'</span>)
+title('Start of Each Jump') % An alternative way to add titles is shown below.
+ylabel('$x_2$')
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_18.png" vspace="5"/>
    <p>
     Sequences of colors can be set by passing a cell array to the color functions. When auto-subplots are off, the color that each component is plotted rotates through the given colors. The following commands create a plot where the first component is plotted with blue flows and red jumps, and the second component is plotted with black flows and green jumps. (If the solution had a third component, the colors would cycle back to blue flows and red jumps.)
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().subplots(<span class="string">'off'</span>)<span class="keyword">...</span>
-    .flowColor({<span class="string">'blue'</span>, <span class="string">'black'</span>})<span class="keyword">...</span>
-    .jumpColor({<span class="string">'red'</span>, <span class="string">'green'</span>})<span class="keyword">...</span>
-    .legend(<span class="string">'Component 1'</span>, <span class="string">'Component 2'</span>)<span class="keyword">...</span><span class="comment"> % The 'legend' function is described below.</span>
+HybridPlotBuilder().subplots('off')...
+    .flowColor({'blue', 'black'})...
+    .jumpColor({'red', 'green'})...
+    .legend('Component 1', 'Component 2')... % The 'legend' function is described below.
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_19.png" vspace="5"/>
@@ -525,11 +525,11 @@ HybridPlotBuilder().subplots(<span class="string">'off'</span>)<span class="keyw
     </tt>
     to use the default colors used by MATLAB plots.
    </p>
-   <pre class="codeinput">hpb = HybridPlotBuilder().subplots(<span class="string">'on'</span>).color(<span class="string">'matlab'</span>);
-hold <span class="string">on</span>
-hpb.legend(<span class="string">'$h$'</span>, <span class="string">'$v$'</span>).plotFlows(sol);
-hpb.legend(<span class="string">'$2h$'</span>, <span class="string">'$2v$'</span>).plotFlows(sol, @(x) 2*x);
-hpb.legend(<span class="string">'$3h$'</span>, <span class="string">'$3v$'</span>).plotFlows(sol, @(x) 3*x);
+   <pre class="codeinput">hpb = HybridPlotBuilder().subplots('on').color('matlab');
+hold on
+hpb.legend('$h$', '$v$').plotFlows(sol);
+hpb.legend('$2h$', '$2v$').plotFlows(sol, @(x) 2*x);
+hpb.legend('$3h$', '$3v$').plotFlows(sol, @(x) 3*x);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_20.png" vspace="5"/>
    <h2 id="25">
@@ -591,9 +591,9 @@ hpb.legend(<span class="string">'$3h$'</span>, <span class="string">'$3v$'</span
     ).
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .subplots(<span class="string">'off'</span>)<span class="keyword">...</span><span class="comment"> % This is the default</span>
-    .label(<span class="string">'All Components'</span>)<span class="keyword">...</span>
+HybridPlotBuilder()...
+    .subplots('off')... % This is the default
+    .label('All Components')...
     .plotFlows(sol_8D)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_21.png" vspace="5"/>
@@ -617,8 +617,8 @@ HybridPlotBuilder()<span class="keyword">...</span>
     .
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .labels(<span class="string">'Component 1'</span>, <span class="string">'Component 2'</span>)<span class="keyword">...</span>
+HybridPlotBuilder()...
+    .labels('Component 1', 'Component 2')...
     .plotPhase(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_22.png" vspace="5"/>
@@ -638,8 +638,8 @@ HybridPlotBuilder()<span class="keyword">...</span>
     in the format string is substituted with the index number of the component.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .xLabelFormat(<span class="string">'$Z_{%d}$'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .xLabelFormat('$Z_{%d}$')...
     .plotFlows(sol_8D.select(1:4))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_23.png" vspace="5"/>
@@ -651,9 +651,9 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
     ) can be modified as follows. Using an empty string removes the label.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .tLabel(<span class="string">'$t$ [s]'</span>)<span class="keyword">...</span>
-    .jLabel(<span class="string">'$j$ [count]'</span>)<span class="keyword">...</span>
+HybridPlotBuilder()...
+    .tLabel('$t$ [s]')...
+    .jLabel('$j$ [count]')...
     .plotHybrid(sol.select(1))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_24.png" vspace="5"/>
@@ -674,8 +674,8 @@ HybridPlotBuilder()<span class="keyword">...</span>
     function if there is only one title).
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .titles(<span class="string">'Component 1'</span>, <span class="string">'Component 2'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .titles('Component 1', 'Component 2')...
     .plotFlows(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_25.png" vspace="5"/>
@@ -687,7 +687,7 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
     or a phase plot is generated, then there is only one subplot and thus only one title is used.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().title(<span class="string">'Phase Plot'</span>).plotPhase(sol)
+HybridPlotBuilder().title('Phase Plot').plotPhase(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_26.png" vspace="5"/>
    <p>
@@ -707,7 +707,7 @@ HybridPlotBuilder().title(<span class="string">'Phase Plot'</span>).plotPhase(so
     , only one legend entry is used.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().legend(<span class="string">'Phase Plot'</span>).plotPhase(sol);
+HybridPlotBuilder().legend('Phase Plot').plotPhase(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_27.png" vspace="5"/>
    <p>
@@ -734,8 +734,8 @@ HybridPlotBuilder().legend(<span class="string">'Phase Plot'</span>).plotPhase(s
     ).
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().color(<span class="string">'matlab'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'Component 1'</span>, <span class="string">'Component 2'</span>, <span class="string">'Component 3'</span>, <span class="string">'Component 4'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().color('matlab')...
+    .legend('Component 1', 'Component 2', 'Component 3', 'Component 4')...
     .plotFlows(sol_8D.select(1:4));
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_28.png" vspace="5"/>
@@ -747,18 +747,18 @@ HybridPlotBuilder().color(<span class="string">'matlab'</span>)<span class="keyw
     object.
    </p>
    <pre class="codeinput">clf
-hpb = HybridPlotBuilder().subplots(<span class="string">'on'</span>).color(<span class="string">'matlab'</span>);
-hpb.legend(<span class="string">'$x_1$'</span>, <span class="string">'$x_2$'</span>).plotFlows(sol);
-hold <span class="string">on</span>
-hpb.legend(<span class="string">'$-x_1$'</span>, <span class="string">'$-x_2$'</span>).plotFlows(sol.transform(@(x) -x))
+hpb = HybridPlotBuilder().subplots('on').color('matlab');
+hpb.legend('$x_1$', '$x_2$').plotFlows(sol);
+hold on
+hpb.legend('$-x_1$', '$-x_2$').plotFlows(sol.transform(@(x) -x))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_29.png" vspace="5"/>
    <p>
     To omit a component from the legend, set the label to an empty string.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">''</span>, <span class="string">'Component 2'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .legend('', 'Component 2')...
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_30.png" vspace="5"/>
@@ -774,16 +774,16 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
     .
    </p>
    <pre class="codeinput">clf
-pb = HybridPlotBuilder().legend(<span class="string">'Hybrid Plot'</span>).plotPhase(sol);
-hold <span class="string">on</span>
-axis <span class="string">equal</span>
+pb = HybridPlotBuilder().legend('Hybrid Plot').plotPhase(sol);
+hold on
+axis equal
 
-<span class="comment">% Plot a circle.</span>
+% Plot a circle.
 theta = linspace(0, 2*pi);
-plt_handle = plot(10*cos(theta), 10*sin(theta), <span class="string">'black'</span>);
+plt_handle = plot(10*cos(theta), 10*sin(theta), 'black');
 
-<span class="comment">% Pass the circle to the plot builder with the desired legend label 'Circle'.</span>
-pb.addLegendEntry(plt_handle, <span class="string">'Circle'</span>);
+% Pass the circle to the plot builder with the desired legend label 'Circle'.
+pb.addLegendEntry(plt_handle, 'Circle');
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_31.png" vspace="5"/>
    <p>
@@ -800,8 +800,8 @@ pb.addLegendEntry(plt_handle, <span class="string">'Circle'</span>);
     for a description of legend properties.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .legend({<span class="string">'h'</span>, <span class="string">'v'</span>}, <span class="string">'Location'</span>, <span class="string">'eastoutside'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .legend({'h', 'v'}, 'Location', 'eastoutside')...
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_32.png" vspace="5"/>
@@ -946,11 +946,11 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
     .
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().color(<span class="string">'matlab'</span>)<span class="keyword">...</span>
-    .subplots(<span class="string">'off'</span>)<span class="keyword">...</span><span class="comment"> % (default)</span>
-    .label(<span class="string">'My Label'</span>)<span class="keyword">...</span><span class="comment"> % Single: auto-subplots is 'off' and using plotFlows.</span>
-    .title(<span class="string">'My Title'</span>)<span class="keyword">...</span><span class="comment"> % Single: auto-subplots is 'off'.</span>
-    .legend(<span class="string">'Legend 1'</span>, <span class="string">'Legend 2'</span>)<span class="keyword">...</span><span class="comment"> % One per component: using plotFlows</span>
+HybridPlotBuilder().color('matlab')...
+    .subplots('off')... % (default)
+    .label('My Label')... % Single: auto-subplots is 'off' and using plotFlows.
+    .title('My Title')... % Single: auto-subplots is 'off'.
+    .legend('Legend 1', 'Legend 2')... % One per component: using plotFlows
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_33.png" vspace="5"/>
@@ -977,11 +977,11 @@ HybridPlotBuilder().color(<span class="string">'matlab'</span>)<span class="keyw
     .
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'Label 1'</span>, <span class="string">'Label 2'</span>)<span class="keyword">...</span><span class="comment"> % One per component: auto-subplots is 'on'</span>
-    .titles(<span class="string">'Title 1'</span>, <span class="string">'Title 2'</span>)<span class="keyword">...</span><span class="comment"> % One per component: auto-subplots is 'on'</span>
-    .legend(<span class="string">'Legend 1'</span>, <span class="string">'Legend 2'</span>)<span class="keyword">...</span><span class="comment"> % One per component: using plotFlows</span>
+HybridPlotBuilder()...
+    .subplots('on')...
+    .labels('Label 1', 'Label 2')... % One per component: auto-subplots is 'on'
+    .titles('Title 1', 'Title 2')... % One per component: auto-subplots is 'on'
+    .legend('Legend 1', 'Legend 2')... % One per component: using plotFlows
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_34.png" vspace="5"/>
@@ -996,10 +996,10 @@ HybridPlotBuilder()<span class="keyword">...</span>
     (auto-subplots has no effect).
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .labels(<span class="string">'Label 1'</span>, <span class="string">'Label 2'</span>)<span class="keyword">...</span><span class="comment"> % One per component: using plotPhase</span>
-    .title(<span class="string">'My Title'</span>)<span class="keyword">...</span><span class="comment"> % Single: using plotPhase</span>
-    .legend(<span class="string">'My legend'</span>)<span class="keyword">...</span><span class="comment"> % Single: using plotPhase</span>
+HybridPlotBuilder()...
+    .labels('Label 1', 'Label 2')... % One per component: using plotPhase
+    .title('My Title')... % Single: using plotPhase
+    .legend('My legend')... % Single: using plotPhase
     .plotPhase(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_35.png" vspace="5"/>
@@ -1043,12 +1043,12 @@ HybridPlotBuilder()<span class="keyword">...</span>
     </tt>
     . The default labels automatically change to match the label interpreter.
    </p>
-   <pre class="codeinput">HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .titleInterpreter(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .labelInterpreter(<span class="string">'tex'</span>)<span class="keyword">...</span>
-    .titles(<span class="string">'In this figure, ''tex'' is used for labels and ''none'' for titles'</span>,<span class="keyword">...</span>
-            <span class="string">'In ''tex'', dollar signs do not indicate a switch to math mode'</span>) <span class="keyword">...</span>
-    .labels(<span class="string">'z_1'</span>, <span class="string">'$z_2$'</span>)<span class="keyword">...</span>
+   <pre class="codeinput">HybridPlotBuilder().subplots('on')...
+    .titleInterpreter('none')...
+    .labelInterpreter('tex')...
+    .titles('In this figure, ''tex'' is used for labels and ''none'' for titles',...
+            'In ''tex'', dollar signs do not indicate a switch to math mode') ...
+    .labels('z_1', '$z_2$')...
     .plotFlows(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_36.png" vspace="5"/>
@@ -1063,8 +1063,8 @@ HybridPlotBuilder()<span class="keyword">...</span>
     function. In this example, we create a filter that only includes points where the second component (velocity) is negative. (If the time-step size along flows is large, deleted lines connected to filtered points may extends a noticible distance into the portion of the solution that should be visible.)
    </p>
    <pre class="codeinput">is_falling = sol.x(:,2) &lt; 0;
-HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .filter(is_falling)<span class="keyword">...</span>
+HybridPlotBuilder().subplots('on')...
+    .filter(is_falling)...
     .plotFlows(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_37.png" vspace="5"/>
@@ -1095,32 +1095,32 @@ HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keywo
    <pre class="codeinput">clf
 system_with_modes = hybrid.examples.ExampleModesHybridSystem();
 
-<span class="comment">% Create initial condition and solve.</span>
+% Create initial condition and solve.
 z0 = [-7; 7];
 q0 = 0;
-sol_modes = system_with_modes.solve([z0; q0], [0, 10], [0, 10], <span class="string">'silent'</span>);
+sol_modes = system_with_modes.solve([z0; q0], [0, 10], [0, 10], 'silent');
 
-<span class="comment">% Extract values for q-component.</span>
+% Extract values for q-component.
 q = sol_modes.x(:, 3);
 
-<span class="comment">% Plot the [1, 2] components (that is, the first two components) of</span>
-<span class="comment">% sol_modes at all time steps where q == 0.</span>
+% Plot the [1, 2] components (that is, the first two components) of
+% sol_modes at all time steps where q == 0.
 builder = HybridPlotBuilder();
-builder.title(<span class="string">'Phase Portrait'</span>) <span class="keyword">...</span>
-    .labels(<span class="string">'$x_1$'</span>, <span class="string">'$x_2$'</span>) <span class="keyword">...</span>
-    .legend(<span class="string">'$q = 0$'</span>) <span class="keyword">...</span>
-    .filter(q == 0) <span class="keyword">...</span><span class="comment"> % Only plot points where q is 0.</span>
+builder.title('Phase Portrait') ...
+    .labels('$x_1$', '$x_2$') ...
+    .legend('$q = 0$') ...
+    .filter(q == 0) ... % Only plot points where q is 0.
     .plotPhase(sol_modes.select([1,2]))
-hold <span class="string">on</span> <span class="comment">% See the section below about 'hold on'</span>
-<span class="comment">% Plot in black the solution (still only the [1,2] components) for all time</span>
-<span class="comment">% steps where q == 1.</span>
-builder.flowColor(<span class="string">'black'</span>) <span class="keyword">...</span>
-    .jumpColor(<span class="string">'none'</span>) <span class="keyword">...</span>
-    .legend(<span class="string">'$q = 1$'</span>) <span class="keyword">...</span>
-    .filter(q == 1) <span class="keyword">...</span><span class="comment"> % Only plot points where q is 1.</span>
+hold on % See the section below about 'hold on'
+% Plot in black the solution (still only the [1,2] components) for all time
+% steps where q == 1.
+builder.flowColor('black') ...
+    .jumpColor('none') ...
+    .legend('$q = 1$') ...
+    .filter(q == 1) ... % Only plot points where q is 1.
     .plotPhase(sol_modes.select([1,2]))
-axis <span class="string">padded</span>
-axis <span class="string">equal</span>
+axis padded
+axis equal
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_38.png" vspace="5"/>
    <p>
@@ -1133,17 +1133,17 @@ axis <span class="string">equal</span>
    </p>
    <pre class="codeinput">clf
 is_falling = sol.x(:, 2) &lt; 0;
-pb = HybridPlotBuilder()<span class="keyword">...</span><span class="comment">.</span>
-    .subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .filter(is_falling)<span class="keyword">...</span>
-    .jumpColor(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .flowColor(<span class="string">'k'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'Falling'</span>, <span class="string">'Falling'</span>)<span class="keyword">...</span>
+pb = HybridPlotBuilder()....
+    .subplots('on')...
+    .filter(is_falling)...
+    .jumpColor('none')...
+    .flowColor('k')...
+    .legend('Falling', 'Falling')...
     .plotFlows(sol);
-hold <span class="string">on</span>
-pb.filter(~is_falling)<span class="keyword">...</span>
-    .flowColor(<span class="string">'g'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'Rising'</span>, <span class="string">'Rising'</span>)<span class="keyword">...</span>
+hold on
+pb.filter(~is_falling)...
+    .flowColor('g')...
+    .legend('Rising', 'Rising')...
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_39.png" vspace="5"/>
@@ -1167,10 +1167,10 @@ sol1 = system.solve([10, 0], tspan, jspan, config);
 sol2 = system.solve([ 5, 10], tspan, jspan, config);
 
 clf
-HybridPlotBuilder()<span class="keyword">...</span><span class="comment"> % Plots blue flows and red jumps by default.</span>
+HybridPlotBuilder()... % Plots blue flows and red jumps by default.
     .plotFlows(sol1.select(1))
-HybridPlotBuilder().flowColor(<span class="string">'black'</span>).jumpColor(<span class="string">'green'</span>)<span class="keyword">...</span>
-    .title(<span class="string">'Multiple Calls to $\texttt{plotFlows}$ with \texttt{hold off}'</span>) <span class="keyword">...</span>
+HybridPlotBuilder().flowColor('black').jumpColor('green')...
+    .title('Multiple Calls to $\texttt{plotFlows}$ with \texttt{hold off}') ...
     .plotFlows(sol2.select(1))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_40.png" vspace="5"/>
@@ -1182,10 +1182,10 @@ HybridPlotBuilder().flowColor(<span class="string">'black'</span>).jumpColor(<sp
     , similar to standard MATLAB plotting functions.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder().plotFlows(sol1.select(1)) <span class="comment">% Plots blue flows and red jumps by default.</span>
-hold <span class="string">on</span>
-HybridPlotBuilder().flowColor(<span class="string">'black'</span>).jumpColor(<span class="string">'green'</span>)<span class="keyword">...</span>
-    .title(<span class="string">'Multiple Calls to $\texttt{plotFlows}$ with \texttt{hold on}'</span>)<span class="keyword">...</span>
+HybridPlotBuilder().plotFlows(sol1.select(1)) % Plots blue flows and red jumps by default.
+hold on
+HybridPlotBuilder().flowColor('black').jumpColor('green')...
+    .title('Multiple Calls to $\texttt{plotFlows}$ with \texttt{hold on}')...
     .plotFlows(sol2.select(1))
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_41.png" vspace="5"/>
@@ -1200,24 +1200,24 @@ HybridPlotBuilder().flowColor(<span class="string">'black'</span>).jumpColor(<sp
     settings can be modified by calling 'set' on the 'defaults' property. The arguments are must be name-value pairs, where the name is a string that matches one of the properties in PlotSettings (names are case insensitive and underscores can be replaced with spaces).
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder.defaults.set(<span class="string">'auto_subplots'</span>, <span class="string">'on'</span>, <span class="keyword">...</span>
-                             <span class="string">'Label Size'</span>, 14, <span class="keyword">...</span>
-                             <span class="string">'Title Size'</span>, 16, <span class="keyword">...</span>
-                             <span class="string">'label interpreter'</span>, <span class="string">'tex'</span>, <span class="keyword">...</span>
-                             <span class="string">'title interpreter'</span>, <span class="string">'none'</span>, <span class="keyword">...</span>
-                             <span class="string">'flow_color'</span>, <span class="string">'k'</span>, <span class="keyword">...</span>
-                             <span class="string">'flow line width'</span>, 2, <span class="keyword">...</span>
-                             <span class="string">'jump_color'</span>, <span class="string">'k'</span>, <span class="keyword">...</span>
-                             <span class="string">'jump line width'</span>, 2, <span class="keyword">...</span>
-                             <span class="string">'jump line style'</span>, <span class="string">':'</span>, <span class="keyword">...</span>
-                             <span class="string">'jump start marker'</span>, <span class="string">'s'</span>, <span class="keyword">...</span>
-                             <span class="string">'jump start marker size'</span>, 10, <span class="keyword">...</span>
-                             <span class="string">'jump end marker'</span>, <span class="string">'none'</span>, <span class="keyword">...</span>
-                             <span class="string">'x_label_format'</span>, <span class="string">'z_{%d}'</span>, <span class="keyword">...</span>
-                             <span class="string">'t_label'</span>, <span class="string">'t [s]'</span>)
-HybridPlotBuilder()<span class="keyword">...</span>
-    .title(<span class="string">'Title'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'Legend A'</span>, <span class="string">'Legend B'</span>)<span class="keyword">...</span>
+HybridPlotBuilder.defaults.set('auto_subplots', 'on', ...
+                             'Label Size', 14, ...
+                             'Title Size', 16, ...
+                             'label interpreter', 'tex', ...
+                             'title interpreter', 'none', ...
+                             'flow_color', 'k', ...
+                             'flow line width', 2, ...
+                             'jump_color', 'k', ...
+                             'jump line width', 2, ...
+                             'jump line style', ':', ...
+                             'jump start marker', 's', ...
+                             'jump start marker size', 10, ...
+                             'jump end marker', 'none', ...
+                             'x_label_format', 'z_{%d}', ...
+                             't_label', 't [s]')
+HybridPlotBuilder()...
+    .title('Title')...
+    .legend('Legend A', 'Legend B')...
     .plotFlows(sol);
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_42.png" vspace="5"/>
@@ -1235,16 +1235,16 @@ HybridPlotBuilder()<span class="keyword">...</span>
     MATLAB is inconsistent about the size of text and graphics in plots on different devices. To mitigate this difference, three values are included in the settings to adjust the size of text, lines, and markers.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder.defaults.set(<span class="string">'text scale'</span>, 1.5, <span class="keyword">...</span>
-                                <span class="string">'line scale'</span>, 3, <span class="keyword">...</span>
-                                <span class="string">'marker scale'</span>, 2)
-<span class="comment">% Example output:</span>
-HybridPlotBuilder()<span class="keyword">...</span>
-    .title(<span class="string">'Title'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'height'</span>)<span class="keyword">...</span>
+HybridPlotBuilder.defaults.set('text scale', 1.5, ...
+                                'line scale', 3, ...
+                                'marker scale', 2)
+% Example output:
+HybridPlotBuilder()...
+    .title('Title')...
+    .legend('height')...
     .plotFlows(sol.select(1));
 
-HybridPlotBuilder.defaults.reset() <span class="comment">% Cleanup</span>
+HybridPlotBuilder.defaults.reset() % Cleanup
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_43.png" vspace="5"/>
    <p>
@@ -1269,9 +1269,9 @@ HybridPlotBuilder.defaults.reset() <span class="comment">% Cleanup</span>
     ). For plots with a single subplot, the appearance can be modified just like any other MATLAB plot.
    </p>
    <pre class="codeinput">HybridPlotBuilder().plotPhase(sol);
-grid <span class="string">on</span>
+grid on
 ax = gca;
-ax.YAxisLocation = <span class="string">'right'</span>;
+ax.YAxisLocation = 'right';
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_44.png" vspace="5"/>
    <p>
@@ -1318,26 +1318,26 @@ ax.YAxisLocation = <span class="string">'right'</span>;
     , this will be a vector of two or three integers, depending on the dimension of the plot.
    </p>
    <pre class="codeinput">clf
-HybridPlotBuilder()<span class="keyword">...</span>
-    .subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .legend(<span class="string">'A'</span>, <span class="string">'B'</span>)<span class="keyword">...</span>
-    .configurePlots(@apply_plot_settings)<span class="keyword">...</span>
+HybridPlotBuilder()...
+    .subplots('on')...
+    .legend('A', 'B')...
+    .configurePlots(@apply_plot_settings)...
     .plotFlows(sol);
 
-<span class="keyword">function</span> apply_plot_settings(ax, component_ndxs)
-    title(ax, sprintf(<span class="string">'This is the plot of component %d'</span>, component_ndxs))
-    <span class="comment">% Set the location of the legend in each plot to different positions.</span>
-    <span class="keyword">switch</span> component_ndxs
-        <span class="keyword">case</span> 1
-            ax.Legend.Location = <span class="string">'northeast'</span>;
-        <span class="keyword">case</span> 2
-            ax.Legend.Location = <span class="string">'southeast'</span>;
-    <span class="keyword">end</span>
-    <span class="comment">% Configure grid</span>
-    grid(ax, <span class="string">'on'</span>)
-    grid(ax, <span class="string">'minor'</span>)
-    ax.GridLineStyle = <span class="string">'--'</span>;
-<span class="keyword">end</span>
+function apply_plot_settings(ax, component_ndxs)
+    title(ax, sprintf('This is the plot of component %d', component_ndxs))
+    % Set the location of the legend in each plot to different positions.
+    switch component_ndxs
+        case 1
+            ax.Legend.Location = 'northeast';
+        case 2
+            ax.Legend.Location = 'southeast';
+    end
+    % Configure grid
+    grid(ax, 'on')
+    grid(ax, 'minor')
+    ax.GridLineStyle = '--';
+end
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_45.png" vspace="5"/>
   </div>

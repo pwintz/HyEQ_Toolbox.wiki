@@ -148,9 +148,9 @@
     </b>
     :
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> in_C = C(x) <span class="comment">% Flow set indicator function</span>
+   <pre class="language-matlab">function in_C = C(x) % Flow set indicator function
     in_C = x(1) &gt;= 0;
-<span class="keyword">end</span>
+end
 </pre>
    <p>
     <b>
@@ -158,10 +158,10 @@
     </b>
     :
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xdot = f(x) <span class="comment">% Flow map</span>
-    <span class="keyword">global</span> gamma
+   <pre class="language-matlab">function xdot = f(x) % Flow map
+    global gamma
     xdot = [x(2); gamma];
-<span class="keyword">end</span>
+end
 </pre>
    <p>
     <b>
@@ -169,9 +169,9 @@
     </b>
     :
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> in_D = D(x) <span class="comment">% Jump set indicator function</span>
+   <pre class="language-matlab">function in_D = D(x) % Jump set indicator function
     in_D = x1 &lt;= 0 &amp;&amp; x2 &lt;= 0
-<span class="keyword">end</span>
+end
 </pre>
    <p>
     <b>
@@ -179,10 +179,10 @@
     </b>
     :
    </p>
-   <pre class="language-matlab"><span class="keyword">function</span> xplus = g(x) <span class="comment">% Jump map</span>
-    <span class="keyword">global</span> lambda
+   <pre class="language-matlab">function xplus = g(x) % Jump map
+    global lambda
     xplus = [-x(1) ; -lambda*x2];
-<span class="keyword">end</span>
+end
 </pre>
    <h2 id="2">
     Solving Hybrid Systems
@@ -194,18 +194,18 @@
     </tt>
     :
    </p>
-   <pre class="language-matlab"><span class="comment">% Initial conditions</span>
+   <pre class="language-matlab">% Initial conditions
 x0 = [1; 0];
 </pre>
-   <pre class="language-matlab"><span class="comment">% Simulation horizon</span>
+   <pre class="language-matlab">% Simulation horizon
 TSPAN = [0 10];
 JSPAN = [0 20];
 </pre>
-   <pre class="language-matlab"><span class="comment">% Set the behavior of the simulation in the intersection of C and D.</span>
+   <pre class="language-matlab">% Set the behavior of the simulation in the intersection of C and D.
 rule = 1;
 </pre>
-   <pre class="language-matlab"><span class="comment">% ODE solver options.</span>
-options = odeset(<span class="string">'RelTol'</span>,1e-6, <span class="string">'MaxStep'</span>, 0.1);
+   <pre class="language-matlab">% ODE solver options.
+options = odeset('RelTol',1e-6, 'MaxStep', 0.1);
 </pre>
    <pre class="language-matlab">[t j x] = HyEQsolver(@f, @g, @C, @D, x0, TSPAN, JSPAN, rule, options);
 </pre>
@@ -252,7 +252,7 @@ options = odeset(<span class="string">'RelTol'</span>,1e-6, <span class="string"
     </tt>
     to
    </p>
-   <pre class="language-matlab">config = HybridSolverConfig(<span class="string">'RelTol'</span>,1e-6, <span class="string">'MaxStep'</span>, 0.1);
+   <pre class="language-matlab">config = HybridSolverConfig('RelTol',1e-6, 'MaxStep', 0.1);
 </pre>
    <p>
     Then, to set jump priority in the intersection of C and D, call

@@ -239,13 +239,13 @@ y = h(x) := x,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, u, parameters)
-    <span class="comment">% Flow map for plant.</span>
-    <span class="comment">% parameters: [A,B,C,K'];</span>
+function xdot = f(x, u, parameters)
+    % Flow map for plant.
+    % parameters: [A,B,C,K'];
     A = parameters(:,1:2);
     B = parameters(:,3);    
     xdot = A*x + B*u;
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -260,10 +260,10 @@ y = h(x) := x,
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> v  = C(x, u) 
-    <span class="comment">% Flow set inidicator function for plant.</span>
-    v = 1; <span class="comment">% report flow</span>
-<span class="keyword">end</span>
+function v  = C(x, u) 
+    % Flow set inidicator function for plant.
+    v = 1; % report flow
+end
 
 </pre>
    <p>

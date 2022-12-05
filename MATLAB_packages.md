@@ -133,7 +133,7 @@
     </tt>
     can be viewed by running
    </p>
-   <pre class="language-matlab">help <span class="string">mypackage.mysubpackage</span>
+   <pre class="language-matlab">help mypackage.mysubpackage
 </pre>
    <p>
     In the file system, package contents are located in a
@@ -180,7 +180,7 @@
     </tt>
     . The package path can be omitted if the package is first imported by calling
    </p>
-   <pre class="language-matlab">import <span class="string">hybrid.subsystems.*</span>
+   <pre class="language-matlab">import hybrid.subsystems.*
 </pre>
    <p>
     For clarity, however, we use the explicit package path for classes throughout the HyEQ Toolbox documentation.

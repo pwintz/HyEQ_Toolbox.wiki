@@ -360,7 +360,7 @@ $$ \quad \left\{\begin{array}{l}
     </tt>
     package.
    </p>
-   <pre class="codeinput">help <span class="string">hybrid.subsystems</span>
+   <pre class="codeinput">help hybrid.subsystems
 </pre>
    <pre class="codeoutput">Contents of hybrid.subsystems package:
 
@@ -422,74 +422,74 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
     The bouncing ball subsystem is translated into MATLAB code as follows.
    </p>
    <pre class="language-matlab">
-<span class="keyword">classdef</span> BouncingBallSubsystem &lt; HybridSubsystem
-<span class="comment">% A bouncing ball with an input modeled as a HybridSubsystem subclass.</span>
+classdef BouncingBallSubsystem &lt; HybridSubsystem
+% A bouncing ball with an input modeled as a HybridSubsystem subclass.
 
 
-    <span class="comment">% Define properties of the system that can be modified.</span>
-    <span class="keyword">properties</span>
-        gamma = -9.8; <span class="comment">% Acceleration due to gravity.</span>
-        lambda = 0.9; <span class="comment">% Coefficient of bounce restitution.</span>
-    <span class="keyword">end</span>
+    % Define properties of the system that can be modified.
+    properties
+        gamma = -9.8; % Acceleration due to gravity.
+        lambda = 0.9; % Coefficient of bounce restitution.
+    end
 
-    <span class="comment">% Define properties of the system that cannot be modified (i.e., "immutable").</span>
-    <span class="keyword">properties</span>(SetAccess = immutable)
-        <span class="comment">% The index of the ball's height within the state vector.</span>
+    % Define properties of the system that cannot be modified (i.e., "immutable").
+    properties(SetAccess = immutable)
+        % The index of the ball's height within the state vector.
         height_index = 1;
-        <span class="comment">% The index of the ball's velocity within the state vector.</span>
+        % The index of the ball's velocity within the state vector.
         velocity_index = 2;
-    <span class="keyword">end</span>
+    end
     
-    <span class="keyword">methods</span>
-        <span class="keyword">function</span> obj = BouncingBallSubsystem() <span class="comment">% Constructor.</span>
+    methods
+        function obj = BouncingBallSubsystem() % Constructor.
             state_dim = 2;
             input_dim = 1;
-            output_dim = 2; <span class="comment">% Matches state_dim (default).</span>
-            output_fnc = @(x) x; <span class="comment">% Full-state output (default).</span>
+            output_dim = 2; % Matches state_dim (default).
+            output_fnc = @(x) x; % Full-state output (default).
 
-            <span class="comment">% Call the constructor of the superclass 'HybridSubsystem' to create</span>
-            <span class="comment">% the object.</span>
+            % Call the constructor of the superclass 'HybridSubsystem' to create
+            % the object.
             obj = obj@HybridSubsystem(state_dim, input_dim, output_dim, output_fnc);
-        <span class="keyword">end</span>
+        end
 
-        <span class="comment">% To define the data (f, g, C, D) of the system, we implement </span>
-        <span class="comment">% the abstract functions from HybridSubsystem.m</span>
+        % To define the data (f, g, C, D) of the system, we implement 
+        % the abstract functions from HybridSubsystem.m
         
-        <span class="keyword">function</span> xdot = flowMap(this, x, u, t, j)  
-            <span class="comment">% Extract the state component 'v'.</span>
+        function xdot = flowMap(this, x, u, t, j)  
+            % Extract the state component 'v'.
             v = x(this.velocity_index);
 
-            <span class="comment">% Define the value of f(x, u). </span>
+            % Define the value of f(x, u). 
             xdot = [v; this.gamma];
-        <span class="keyword">end</span>
+        end
 
-        <span class="keyword">function</span> xplus = jumpMap(this, x, u, t, j) 
-            <span class="comment">% Extract the state components.</span>
+        function xplus = jumpMap(this, x, u, t, j) 
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
-            <span class="comment">% Define the value of g(x, u). </span>
+            % Define the value of g(x, u). 
             xplus = [h; -this.lambda*v + u];
-        <span class="keyword">end</span> 
+        end 
 
-        <span class="keyword">function</span> inC = flowSetIndicator(this, x, u, t, j)
-            <span class="comment">% Extract the state components.</span>
+        function inC = flowSetIndicator(this, x, u, t, j)
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
 
-            <span class="comment">% Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.</span>
+            % Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.
             inC = h &gt;= 0 || v &gt;= 0;
-        <span class="keyword">end</span> 
+        end 
 
-        <span class="keyword">function</span> inD = jumpSetIndicator(this, x, u, t, j)
-            <span class="comment">% Extract the state components.</span>
+        function inD = jumpSetIndicator(this, x, u, t, j)
+            % Extract the state components.
             h = x(this.height_index);
             v = x(this.velocity_index);
 
-            <span class="comment">% Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.</span>
+            % Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.
             inD = h &lt;= 0 &amp;&amp; v &lt;= 0;
-        <span class="keyword">end</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+        end
+    end
+end
 
 </pre>
    <p>
@@ -597,16 +597,16 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
     </tt>
     for details).
    </p>
-   <pre class="codeinput">HybridSubsystemBuilder()<span class="keyword">...</span>
-    .stateDimension(2)<span class="keyword">...</span>
-    .inputDimension(1)<span class="keyword">...</span>
-    .outputDimension(1)<span class="keyword">...</span>
-    .flowMap(@(x, u) x + [1; 0]*u)<span class="keyword">...</span>
-    .jumpMap(@(x) 0.5*x)<span class="keyword">...</span>
-    .flowSetIndicator(@(x) norm(x) &lt;= 0)<span class="keyword">...</span>
-    .jumpSetIndicator(@(x) norm(x) &gt;= 0)<span class="keyword">...</span>
-    .flowOutput(@(x) x(1))<span class="keyword">...</span>
-    .jumpOutput(@(x) x(2))<span class="keyword">...</span>
+   <pre class="codeinput">HybridSubsystemBuilder()...
+    .stateDimension(2)...
+    .inputDimension(1)...
+    .outputDimension(1)...
+    .flowMap(@(x, u) x + [1; 0]*u)...
+    .jumpMap(@(x) 0.5*x)...
+    .flowSetIndicator(@(x) norm(x) &lt;= 0)...
+    .jumpSetIndicator(@(x) norm(x) &gt;= 0)...
+    .flowOutput(@(x) x(1))...
+    .jumpOutput(@(x) x(2))...
     .build();
 </pre>
    <p>
@@ -642,26 +642,26 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
    </p>
    <pre class="codeinput">target_period = 2.0;
 
-<span class="comment">% For clarity, we name the indices for each component in the state vector.</span>
+% For clarity, we name the indices for each component in the state vector.
 p_ndx = 1;
 tau_ndx = 2;
 
-<span class="comment">% During flows, p is constant and tau increases at a constant rate.</span>
-f = @(x) [0; 1]; <span class="comment">% pdot = 0, taudot = 1.</span>
+% During flows, p is constant and tau increases at a constant rate.
+f = @(x) [0; 1]; % pdot = 0, taudot = 1.
 
-<span class="comment">% At each jump, the controller updates the first component based on whether the</span>
-<span class="comment">% timer was more or less than the target period.</span>
+% At each jump, the controller updates the first component based on whether the
+% timer was more or less than the target period.
 g = @(x, u) [max(0, x(p_ndx) + target_period-x(tau_ndx)); 0];
 
-controller_subsys = HybridSubsystemBuilder()<span class="keyword">...</span>
-                    .stateDimension(2)<span class="keyword">...</span><span class="comment"> % state: p and \tau</span>
-                    .inputDimension(1)<span class="keyword">...</span><span class="comment"> % input: u=1 if ball should bounce and 0 otherwise.</span>
-                    .outputDimension(1)<span class="keyword">...</span><span class="comment"> % output: impulse p</span>
-                    .flowMap(f)<span class="keyword">...</span>
-                    .jumpMap(g)<span class="keyword">...</span>
-                    .flowSetIndicator(@(x) 1)<span class="keyword">...</span>
-                    .jumpSetIndicator(@(~, u) u)<span class="keyword">...</span><span class="comment"> % 'u' will be 1 when the ball bounces.</span>
-                    .output(@(x) x(p_ndx))<span class="keyword">...</span><span class="comment"> % Output 'p'</span>
+controller_subsys = HybridSubsystemBuilder()...
+                    .stateDimension(2)... % state: p and \tau
+                    .inputDimension(1)... % input: u=1 if ball should bounce and 0 otherwise.
+                    .outputDimension(1)... % output: impulse p
+                    .flowMap(f)...
+                    .jumpMap(g)...
+                    .flowSetIndicator(@(x) 1)...
+                    .jumpSetIndicator(@(~, u) u)... % 'u' will be 1 when the ball bounces.
+                    .output(@(x) x(p_ndx))... % Output 'p'
                     .build();
 </pre>
    <p>
@@ -671,24 +671,24 @@ controller_subsys = HybridSubsystemBuilder()<span class="keyword">...</span>
     $D$
     .
    </p>
-   <pre class="codeinput"> <span class="comment">% Evaluates functions at origin and checks output sizes.</span>
+   <pre class="codeinput"> % Evaluates functions at origin and checks output sizes.
 ball_subsys.checkFunctions();
 
-<span class="comment">% Evaluate functions at x=[10;0] and check output sizes.</span>
+% Evaluate functions at x=[10;0] and check output sizes.
 ball_subsys.checkFunctions([10; 0]);
 
-<span class="comment">% Above ground.</span>
+% Above ground.
 ball_subsys.assertInC([1; 0]);
 ball_subsys.assertNotInD([1; 0]);
 
-<span class="comment">% At ground, stationary.</span>
+% At ground, stationary.
 ball_subsys.assertInC([0; 0]);
 ball_subsys.assertInD([0; 0]);
 
-<span class="comment">% Below ground, moving down.</span>
+% Below ground, moving down.
 ball_subsys.assertNotInC([-1; -1]);
 ball_subsys.assertInD([-1; -1]);
-disp(<span class="string">'All checks passed.'</span>)
+disp('All checks passed.')
 </pre>
    <pre class="codeoutput">All checks passed.
 </pre>
@@ -708,7 +708,7 @@ disp(<span class="string">'All checks passed.'</span>)
     </tt>
     constructor. If any subsystems are named, then all the subsystems must be named.
    </p>
-   <pre class="codeinput">sys_bb = CompositeHybridSystem(<span class="string">'Ball'</span>, ball_subsys, <span class="string">'Controller'</span>, controller_subsys)
+   <pre class="codeinput">sys_bb = CompositeHybridSystem('Ball', ball_subsys, 'Controller', controller_subsys)
 </pre>
    <pre class="codeoutput">sys_bb = 
 CompositeHybridSystem:
@@ -858,7 +858,7 @@ CompositeHybridSystem:
    </div>
    <pre class="language-matlab">sys.setJumpInput(1, @(y1, y2) y2);
 sys.setInput(bb_controller, @(y1, y2) y2);
-sys.setFlowInput(<span class="string">'Plant'</span>, @(y1, y2) y1(1)-y2(1));
+sys.setFlowInput('Plant', @(y1, y2) y1(1)-y2(1));
 </pre>
    <p>
     The input functions must have between zero and
@@ -903,7 +903,7 @@ sys.setFlowInput(<span class="string">'Plant'</span>, @(y1, y2) y1(1)-y2(1));
    <p>
     For our example, we set the jump input for the ball such that the output of the controller is passed as the input to the ball.
    </p>
-   <pre class="codeinput">sys_bb.setJumpInput(<span class="string">'Ball'</span>,  @( ~, y_controller) y_controller);
+   <pre class="codeinput">sys_bb.setJumpInput('Ball',  @( ~, y_controller) y_controller);
 </pre>
    <p>
     The input for the controller is set such that the output of the ball's
@@ -913,7 +913,7 @@ sys.setFlowInput(<span class="string">'Plant'</span>, @(y1, y2) y1(1)-y2(1));
     is passed to the input of the controller. Thus, the input to the controller is 1 if the ball should jump and 0 otherwise. This allows the controller to know when the ball hits the ground.
    </p>
    <pre class="codeinput">controller_fcn = @(y_ball,  ~) ball_subsys.jumpSetIndicator(y_ball);
-sys_bb.setInput(<span class="string">'Controller'</span>, controller_fcn);
+sys_bb.setInput('Controller', controller_fcn);
 </pre>
    <p>
     Calling
@@ -1004,12 +1004,12 @@ sol_bb = sys_bb.solve(x0_cell, tspan, jspan)
     </tt>
     . See
    </p>
-   <pre class="language-matlab">doc <span class="string">HybridSystem.solve</span>
+   <pre class="language-matlab">doc HybridSystem.solve
 </pre>
    <p>
     and
    </p>
-   <pre class="language-matlab">doc <span class="string">HybridSolverConfig.</span>
+   <pre class="language-matlab">doc HybridSolverConfig.
 </pre>
    <h2 id="19">
     Plotting Solutions
@@ -1021,19 +1021,19 @@ sol_bb = sys_bb.solve(x0_cell, tspan, jspan)
     </tt>
     , we see all of the states of the composite system.
    </p>
-   <pre class="codeinput">hpb = HybridPlotBuilder().subplots(<span class="string">'on'</span>);
-hpb.title(<span class="string">'Ball Subsystem'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'$h$'</span>, <span class="string">'$v$'</span>)<span class="keyword">...</span>
+   <pre class="codeinput">hpb = HybridPlotBuilder().subplots('on');
+hpb.title('Ball Subsystem')...
+    .labels('$h$', '$v$')...
     .plotFlows(sol_bb.select(1:2));
-snapnow() <span class="comment">% Show current figure in document.</span>
+snapnow() % Show current figure in document.
 
-hpb.title(<span class="string">'Controller Subsystem'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'$u$'</span>, <span class="string">'$\tau$'</span>)<span class="keyword">...</span>
+hpb.title('Controller Subsystem')...
+    .labels('$u$', '$\tau$')...
     .plotFlows(sol_bb.select(3:4));
-snapnow() <span class="comment">% Show current figure in document.</span>
+snapnow() % Show current figure in document.
 
-hpb.title(<span class="string">'Discrete Times'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'$j_1$'</span>, <span class="string">'$j_2$'</span>)<span class="keyword">...</span>
+hpb.title('Discrete Times')...
+    .labels('$j_1$', '$j_2$')...
     .plotFlows(sol_bb.select(5:6));
 </pre>
    <img alt="" hspace="5" src="CompositeHybridSystem_demo_01.png" vspace="5"/>
@@ -1063,7 +1063,7 @@ hpb.title(<span class="string">'Discrete Times'</span>)<span class="keyword">...
    </p>
    <pre class="codeinput">sol_bb(1);
 sol_bb(controller_subsys);
-sol_bb(<span class="string">'Ball'</span>);
+sol_bb('Ball');
 </pre>
    <p>
     <img alt="" hspace="5" src="images/solution_hierarchy.svg" vspace="5"/>
@@ -1075,7 +1075,7 @@ sol_bb(<span class="string">'Ball'</span>);
     </tt>
     , e.g.,
    </p>
-   <pre class="codeinput">sol_bb(<span class="string">'Ball'</span>).termination_cause
+   <pre class="codeinput">sol_bb('Ball').termination_cause
 </pre>
    <pre class="codeoutput">ans = 
   TerminationCause enumeration
@@ -1092,8 +1092,8 @@ sol_bb(<span class="string">'Ball'</span>);
     </tt>
     , respectively.
    </p>
-   <pre class="codeinput">size(sol_bb(<span class="string">'Ball'</span>).u)
-size(sol_bb(<span class="string">'Ball'</span>).y)
+   <pre class="codeinput">size(sol_bb('Ball').u)
+size(sol_bb('Ball').y)
 </pre>
    <pre class="codeoutput">ans =
         1064           1
@@ -1108,10 +1108,10 @@ ans =
     .
    </p>
    <pre class="codeinput">clf
-hpb = HybridPlotBuilder().subplots(<span class="string">'on'</span>)<span class="keyword">...</span>
-    .labels(<span class="string">'$h$'</span>, <span class="string">'$v$'</span>)<span class="keyword">...</span>
-    .titles(<span class="string">'Height'</span>, <span class="string">'Velocity'</span>);
-hpb.plotFlows(sol_bb(<span class="string">'Ball'</span>));
+hpb = HybridPlotBuilder().subplots('on')...
+    .labels('$h$', '$v$')...
+    .titles('Height', 'Velocity');
+hpb.plotFlows(sol_bb('Ball'));
 </pre>
    <img alt="" hspace="5" src="CompositeHybridSystem_demo_04.png" vspace="5"/>
    <h2 id="25">
@@ -1125,27 +1125,27 @@ hpb.plotFlows(sol_bb(<span class="string">'Ball'</span>));
     . If flow inputs and jump inputs are different functions, we recommend plotting flows and jumps separately. In our case, the jump input was not set, so the plot shows that the values are zero.
    </p>
    <pre class="codeinput">clf
-<span class="comment">% Plot Input Signal</span>
+% Plot Input Signal
 subplot(2, 1, 1)
-<span class="comment">% We reuse a single HybridPlotBuilder for both plots so they are both included in the legend.</span>
-hpb = HybridPlotBuilder().title(<span class="string">'Input Signal'</span>).jumpColor(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .filter(~sol_bb.is_jump_start)<span class="keyword">...</span>
-    .legend(<span class="string">'$u_{C}$'</span>)<span class="keyword">...</span>
-    .plotFlows(sol_bb, sol_bb(<span class="string">'Ball'</span>).u);
-hold <span class="string">on</span>
-hpb.jumpMarker(<span class="string">'*'</span>).jumpColor(<span class="string">'r'</span>).flowColor(<span class="string">'none'</span>)<span class="keyword">...</span>
-    .filter(sol_bb.is_jump_start)<span class="keyword">...</span>
-    .legend({<span class="string">'$u_D$'</span>}, <span class="string">'location'</span>, <span class="string">'northeast'</span>)<span class="keyword">...</span>
-    .plotFlows(sol_bb, sol_bb(<span class="string">'Ball'</span>).u)
-title(<span class="string">'Plant Input'</span>)
-ylim(<span class="string">'padded'</span>)
+% We reuse a single HybridPlotBuilder for both plots so they are both included in the legend.
+hpb = HybridPlotBuilder().title('Input Signal').jumpColor('none')...
+    .filter(~sol_bb.is_jump_start)...
+    .legend('$u_{C}$')...
+    .plotFlows(sol_bb, sol_bb('Ball').u);
+hold on
+hpb.jumpMarker('*').jumpColor('r').flowColor('none')...
+    .filter(sol_bb.is_jump_start)...
+    .legend({'$u_D$'}, 'location', 'northeast')...
+    .plotFlows(sol_bb, sol_bb('Ball').u)
+title('Plant Input')
+ylim('padded')
 
-<span class="comment">% Plot Output Signal</span>
+% Plot Output Signal
 subplot(2, 1, 2)
-HybridPlotBuilder().color(<span class="string">'matlab'</span>)<span class="keyword">...</span>
-    .legend({<span class="string">'$h$'</span>, <span class="string">'$v$'</span>}, <span class="string">'location'</span>, <span class="string">'southeast'</span>)<span class="keyword">...</span>
-    .plotFlows(sol_bb, sol_bb(<span class="string">'Ball'</span>).y)
-title(<span class="string">'Plant Output'</span>)
+HybridPlotBuilder().color('matlab')...
+    .legend({'$h$', '$v$'}, 'location', 'southeast')...
+    .plotFlows(sol_bb, sol_bb('Ball').y)
+title('Plant Output')
 </pre>
    <img alt="" hspace="5" src="CompositeHybridSystem_demo_05.png" vspace="5"/>
    <h2 id="26">

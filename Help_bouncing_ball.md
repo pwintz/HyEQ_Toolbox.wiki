@@ -231,11 +231,11 @@ g(x) := \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, parameters)
-    <span class="comment">% Flow map for Bouncing Ball.</span>
-    gamma = parameters.gamma; <span class="comment">% Acceleration due to gravity.</span>
+function xdot = f(x, parameters)
+    % Flow map for Bouncing Ball.
+    gamma = parameters.gamma; % Acceleration due to gravity.
     xdot = [x(2); gamma];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -244,15 +244,15 @@ g(x) := \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inside_C = C(x, ~) 
-    <span class="comment">% Flow set for Bouncing Ball.</span>
-    <span class="comment">% Return 0 if outside of C, and 1 if inside C</span>
-    <span class="keyword">if</span> x(1) &gt;= 0 <span class="comment">% Flow if height is nonnegative.</span>
+function inside_C = C(x, ~) 
+    % Flow set for Bouncing Ball.
+    % Return 0 if outside of C, and 1 if inside C
+    if x(1) &gt;= 0 % Flow if height is nonnegative.
         inside_C = 1;
-    <span class="keyword">else</span> 
+    else 
         inside_C = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <p>
@@ -261,11 +261,11 @@ g(x) := \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xplus = g(x, parameters)
-    <span class="comment">% Jump map for Bouncing Ball.</span>
-    lambda = parameters.lambda; <span class="comment">% Coefficient of bounce restitution.</span>
+function xplus = g(x, parameters)
+    % Jump map for Bouncing Ball.
+    lambda = parameters.lambda; % Coefficient of bounce restitution.
     xplus = [-x(1); -lambda*x(2)];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -274,15 +274,15 @@ g(x) := \left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inside_D = D(x, ~) 
-    <span class="comment">% Jump set for Bouncing Ball.</span>
-    <span class="comment">% Return 0 if outside of D, and 1 if inside D</span>
-    <span class="keyword">if</span> (x(1) &lt;= 0 &amp;&amp; x(2) &lt;= 0)
+function inside_D = D(x, ~) 
+    % Jump set for Bouncing Ball.
+    % Return 0 if outside of D, and 1 if inside D
+    if (x(1) &lt;= 0 &amp;&amp; x(2) &lt;= 0)
         inside_D = 1;
-    <span class="keyword">else</span> 
+    else 
         inside_D = 0;
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    end
+end
 
 </pre>
    <h2 id="7">

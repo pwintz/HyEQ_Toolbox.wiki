@@ -162,10 +162,10 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> xdot = f(x, u)
-    <span class="comment">% Flow map for plant.</span>
+function xdot = f(x, u)
+    % Flow map for plant.
     xdot = [sin(x(3)); cos(x(3)); u];
-<span class="keyword">end</span>
+end
 
 </pre>
    <p>
@@ -180,19 +180,19 @@ g(x,u):=\left[ \begin{array}{c}
     </b>
    </p>
    <pre class="language-matlab">
-<span class="keyword">function</span> inC  = C(x, u, parameters) 
-    <span class="comment">% Flow set indicator function for plant.</span>
+function inC  = C(x, u, parameters) 
+    % Flow set indicator function for plant.
     x1 = x(1);
     x2 = x(2);
     minU = parameters.minU;
     maxU = parameters.maxU;
     maxX = parameters.maxX;
-    <span class="keyword">if</span> u &gt;= minU &amp;&amp; u &lt;= maxU &amp;&amp; x1^2+x2^2 &lt;= maxX^2
-        inC = 1; <span class="comment">% report flow</span>
-    <span class="keyword">else</span>
-        inC = 0; <span class="comment">% do not report flow</span>
-    <span class="keyword">end</span>
-<span class="keyword">end</span>
+    if u &gt;= minU &amp;&amp; u &lt;= maxU &amp;&amp; x1^2+x2^2 &lt;= maxX^2
+        inC = 1; % report flow
+    else
+        inC = 0; % do not report flow
+    end
+end
 
 </pre>
    <p>
