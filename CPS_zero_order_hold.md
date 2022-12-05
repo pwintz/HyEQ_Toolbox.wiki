@@ -86,12 +86,12 @@ f(q,u):=\left[\begin{array}{c}
   0 \\
   1
  \end{array}\right],
-   &amp; C := \{ (x,u) \mid \tau\in [0, T^{*}_{s}] \} \\ \\
+   & C := \{ (x,u) \mid \tau\in [0, T^{*}_{s}] \} \\ \\
 g(x,u):= \left[ \begin{array}{c}
                    u \\
                    0
                \end{array}\right],
-   &amp; D: = \{ (x,u) \mid \tau_{s} \geq T^{*}_{s}\}
+   & D: = \{ (x,u) \mid \tau_{s} \geq T^{*}_{s}\}
 \end{array}$$
    </p>
    <p>
@@ -141,7 +141,7 @@ $$
       </i>
       button or select
       <tt>
-       Simulation&gt;Run
+       Simulation>Run
       </tt>
       .
      </li>
@@ -158,7 +158,7 @@ $$
     Simulink Model
    </h2>
    <p>
-    The following diagram shows the Simulink model of the ZOH. When the Simulink model is open, the blocks can be viewed and modified by double clicking on them. To look inside the ZOH block, click the down arrow in the lower-left corner of the block or open the block's context menu and select Mask &gt; Look under mask.
+    The following diagram shows the Simulink model of the ZOH. When the Simulink model is open, the blocks can be viewed and modified by double clicking on them. To look inside the ZOH block, click the down arrow in the lower-left corner of the block or open the block's context menu and select Mask > Look under mask.
    </p>
    <img alt="" hspace="5" src="CPS_zero_order_hold_01.png" vspace="5"/>
    <p>
@@ -201,9 +201,9 @@ end
 function inC  = C(x, vs, sample_time) 
     % Flow set indicator function zero-order hold.
     tau = x(end); % Timer state
-    if tau&gt;=0 &amp;&amp; tau &lt;= sample_time
+    if tau>=0 && tau <= sample_time
         inC = 1; % report flow
-    elseif tau &gt; sample_time
+    elseif tau > sample_time
         inC = 0; % do not report flow
     else
         inC = 0;
@@ -246,9 +246,9 @@ end
 function inD  = D(x, vs, sample_time) 
     % Jump set indicator function for zero-order hold.
     tau_s = x(end); % timer state
-    if tau_s&gt;=0 &amp;&amp; tau_s&lt;= sample_time
+    if tau_s>=0 && tau_s<= sample_time
         inD = 0; % do not report jump
-    elseif tau_s&gt; sample_time
+    elseif tau_s> sample_time
         inD = 1; % report jump
     else
         inD = 0;

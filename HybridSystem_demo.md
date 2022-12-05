@@ -76,17 +76,17 @@
 \left\{\begin{array}{ll}
     \left[\begin{array}{c} \dot x_1 \\ \dot x_2 \end{array}\right]
                    = \left[\begin{array}{c} x_2 \\ -\gamma \end{array}\right]
-           &amp; x \in C := \{ (x_1, x_2) \in R^2 \mid x_1 \geq 0 \textrm{ or } x_2 \geq 0 \}
+           & x \in C := \{ (x_1, x_2) \in R^2 \mid x_1 \geq 0 \textrm{ or } x_2 \geq 0 \}
       \\ \\
     \left[\begin{array}{c} x_1^+ \\ x_2^+ \end{array}\right]
                    = \left[\begin{array}{c} x_1 \\ -\lambda x_2 \end{array}\right]
-           &amp;x \in D := \{ (x_1, x_2) \in R^2 \mid x_1 \leq 0,\: x_2 \leq 0 \}
+           &x \in D := \{ (x_1, x_2) \in R^2 \mid x_1 \leq 0,\: x_2 \leq 0 \}
 \end{array} \right.
 $$
    </p>
    <p>
     where
-    $\gamma &gt; 0$
+    $\gamma > 0$
     is the acceleration due to gravity and
     $\lambda \geq 0$
     is the coefficient of restitution when the ball hits the ground.
@@ -124,7 +124,7 @@ $$
     </tt>
     is as follows.
    </p>
-   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+   <pre class="language-matlab">classdef BouncingBall < HybridSystem
     % Define bouncing ball system as a subclass of HybridSystem.
     properties
         % Define variable class properties.
@@ -143,7 +143,7 @@ end
    <p>
     In the first line,
     <tt>
-     "classdef BouncingBall  &lt; HybridSystem"
+     "classdef BouncingBall  < HybridSystem"
     </tt>
     specifies that
     <tt>
@@ -171,7 +171,7 @@ end
     $\lambda$
     .
    </p>
-   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+   <pre class="language-matlab">classdef BouncingBall < HybridSystem
     properties
         gamma = 9.8; % Acceleration due to gravity.
         lambda = 0.9; % Coefficient of bounce restitution.
@@ -190,7 +190,7 @@ end
     </tt>
     .
    </p>
-   <pre class="language-matlab">classdef BouncingBall &lt; HybridSystem
+   <pre class="language-matlab">classdef BouncingBall < HybridSystem
     ...
     properties(SetAccess = immutable)
         % The index of 'height' component within the state vector 'x'.
@@ -336,7 +336,7 @@ end
     is shown next.
    </p>
    <pre class="language-matlab">
-classdef BouncingBall &lt; HybridSystem
+classdef BouncingBall < HybridSystem
     % A bouncing ball modeled as a HybridSystem subclass.
 
     % Define variable properties that can be modified.
@@ -393,7 +393,7 @@ classdef BouncingBall &lt; HybridSystem
             v = x(this.velocity_index);
 
             % Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.
-            inC = (h &gt;= 0) || (v &gt;= 0);
+            inC = (h >= 0) || (v >= 0);
         end
 
         function inD = jumpSetIndicator(this, x)
@@ -402,7 +402,7 @@ classdef BouncingBall &lt; HybridSystem
             v = x(this.velocity_index);
 
             % Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.
-            inD = (h &lt;= 0) &amp;&amp; (v &lt;= 0);
+            inD = (h <= 0) && (v <= 0);
         end
     end
 end
@@ -515,7 +515,7 @@ bb_system.lambda = 0.8;
     </tt>
     object is constructed. The value of an immutable property cannot be modified after an object is created. An example of how to implement an immutable property is included here:
    </p>
-   <pre class="language-matlab">classdef MyHybridSystem &lt; HybridSystem
+   <pre class="language-matlab">classdef MyHybridSystem < HybridSystem
    properties(SetAccess=immutable)
        my_property % cannot be modified except in the constructor
    end
@@ -915,7 +915,7 @@ plotFlows(sol); % Display solution
    <pre class="codeinput">hybrid_arc = sol.select(1);                   % Pick the 1st component.
 hybrid_arc = hybrid_arc.transform(@(x) -x);   % Negate the value.
 hybrid_arc = hybrid_arc.restrictT([1.5, 12]); % Truncate to t-values between 4.5 and 7.
-hybrid_arc = hybrid_arc.restrictJ([2, inf]);  % Truncate to j-values &gt;= 2.
+hybrid_arc = hybrid_arc.restrictJ([2, inf]);  % Truncate to j-values >= 2.
 
 % Plot hybrid arcs
 clf
@@ -1382,7 +1382,7 @@ config.progress('popup');
      </tt>
      constructor.
     </p>
-    <pre class="language-matlab">HybridSolverConfig('silent', &lt;other options&gt;);
+    <pre class="language-matlab">HybridSolverConfig('silent', <other options>);
 </pre>
     <p>
      Alternatively,
@@ -1415,7 +1415,7 @@ config.progress('popup');
             .f(@(x, t) t*x) ...
             .g(@(x) -x/2) ...
             .C(@(x) 1) ...
-            .D(@(x, t, j) abs(x) &gt;= j) ...
+            .D(@(x, t, j) abs(x) >= j) ...
             .build();
 sol_inline = system_inline.solve(0.5, [0, 10], [0, 10]);
 </pre>
@@ -1480,7 +1480,7 @@ sol_inline = system_inline.solve(0.5, [0, 10], [0, 10]);
     <pre class="codeinput">f = @(x, t) t*x;
 g = @(x) -x/2;
 C = @(x) 1;
-D = @(x, t, j) abs(x) &gt;= j;
+D = @(x, t, j) abs(x) >= j;
 system_inline = HybridSystem(f, g, C, D);
 </pre>
    </p>

@@ -318,7 +318,7 @@ axis padded
     </tt>
     , then the figure is reset to the correct number of subplots.
    </p>
-   <pre class="codeinput">%    &lt;- No 'clf' here.
+   <pre class="codeinput">%    <- No 'clf' here.
 HybridPlotBuilder().subplots('on').plotPhase(sol)
 </pre>
    <img alt="" hspace="5" src="HybridPlotBuilder_demo_10.png" vspace="5"/>
@@ -1062,7 +1062,7 @@ HybridPlotBuilder()...
     </tt>
     function. In this example, we create a filter that only includes points where the second component (velocity) is negative. (If the time-step size along flows is large, deleted lines connected to filtered points may extends a noticible distance into the portion of the solution that should be visible.)
    </p>
-   <pre class="codeinput">is_falling = sol.x(:,2) &lt; 0;
+   <pre class="codeinput">is_falling = sol.x(:,2) < 0;
 HybridPlotBuilder().subplots('on')...
     .filter(is_falling)...
     .plotFlows(sol)
@@ -1132,7 +1132,7 @@ axis equal
     For the bouncing ball system, we can change the color of the plot based on whether the ball is falling.
    </p>
    <pre class="codeinput">clf
-is_falling = sol.x(:, 2) &lt; 0;
+is_falling = sol.x(:, 2) < 0;
 pb = HybridPlotBuilder()....
     .subplots('on')...
     .filter(is_falling)...

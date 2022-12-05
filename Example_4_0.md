@@ -12,9 +12,9 @@
    <p>
     $$\begin{array}{ll}
 \dot{x} = f(x,u),
-      &amp; C := \{ x \mid x \in \mathbf{R}^{n}\}, \\
+      & C := \{ x \mid x \in \mathbf{R}^{n}\}, \\
 x^+ = g(x) = \emptyset, \quad
-      &amp; D := \emptyset, \\
+      & D := \emptyset, \\
 y = h(x,u),
 \end{array}$$
    </p>

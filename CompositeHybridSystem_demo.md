@@ -117,12 +117,12 @@
    </p>
    <p>
     $$ \left\{\begin{array}{ll}
-   \dot{x}_1 = f_1(x_1, u_{C1}, t, j_1) &amp;(x_1, u_{C1}, t, j_1) \in C_1 \\
-   x_1^+ = g_1(x_1, u_{D1}, t, j_1) &amp;(x_1, u_{D1}, t, j_1) \in D_1
+   \dot{x}_1 = f_1(x_1, u_{C1}, t, j_1) &(x_1, u_{C1}, t, j_1) \in C_1 \\
+   x_1^+ = g_1(x_1, u_{D1}, t, j_1) &(x_1, u_{D1}, t, j_1) \in D_1
 \end{array} \right. \quad $$ and
 $$ \quad \left\{\begin{array}{ll}
-   \dot{x}_2 = f_2(x_2, u_{C2}, t, j_2) &amp;(x_2, u_{C2}, t, j_2) \in C_2 \\
-   x_2^+ = g_2(x_2, u_{D2}, t, j_2) &amp;(x_2, u_{D2}, t, j_2) \in D_2.
+   \dot{x}_2 = f_2(x_2, u_{C2}, t, j_2) &(x_2, u_{C2}, t, j_2) \in C_2 \\
+   x_2^+ = g_2(x_2, u_{D2}, t, j_2) &(x_2, u_{D2}, t, j_2) \in D_2.
 \end{array}. \right. $$
    </p>
    <p>
@@ -412,17 +412,17 @@ LinearContinuousSubsystem - Hybrid subsystems that have linear continuous dynami
    <p>
     $$ \mathcal{H}_{\mathrm{BB}}:\left\{\begin{array}{ll}
    \dot{x} = f_{\mathrm{BB}}(x) := \left[\matrix{x_2 \\ -\gamma}\right]
-      &amp; x \in C_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \geq 0 \textrm{ or } x_2 \geq 0\} \\
+      & x \in C_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \geq 0 \textrm{ or } x_2 \geq 0\} \\
    x^+ = g_{\mathrm{BB}}(x, u_{D}) := \left[\matrix{x_1 \\ -\lambda x_2}\right]
                                       + \left[\matrix{0 \\ 1}\right]u_D
-      &amp; x \in D_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \leq 0, x_2 \leq 0\}
+      & x \in D_{\mathrm{BB}} := \{(x_1, x_2) \in R^2 \mid x_1 \leq 0, x_2 \leq 0\}
 \end{array} \right.$$
    </p>
    <p>
     The bouncing ball subsystem is translated into MATLAB code as follows.
    </p>
    <pre class="language-matlab">
-classdef BouncingBallSubsystem &lt; HybridSubsystem
+classdef BouncingBallSubsystem < HybridSubsystem
 % A bouncing ball with an input modeled as a HybridSubsystem subclass.
 
 
@@ -477,7 +477,7 @@ classdef BouncingBallSubsystem &lt; HybridSubsystem
             v = x(this.velocity_index);
 
             % Set 'inC' to 1 if 'x' is in the flow set and to 0 otherwise.
-            inC = h &gt;= 0 || v &gt;= 0;
+            inC = h >= 0 || v >= 0;
         end 
 
         function inD = jumpSetIndicator(this, x, u, t, j)
@@ -486,7 +486,7 @@ classdef BouncingBallSubsystem &lt; HybridSubsystem
             v = x(this.velocity_index);
 
             % Set 'inD' to 1 if 'x' is in the jump set and to 0 otherwise.
-            inD = h &lt;= 0 &amp;&amp; v &lt;= 0;
+            inD = h <= 0 && v <= 0;
         end
     end
 end
@@ -603,8 +603,8 @@ end
     .outputDimension(1)...
     .flowMap(@(x, u) x + [1; 0]*u)...
     .jumpMap(@(x) 0.5*x)...
-    .flowSetIndicator(@(x) norm(x) &lt;= 0)...
-    .jumpSetIndicator(@(x) norm(x) &gt;= 0)...
+    .flowSetIndicator(@(x) norm(x) <= 0)...
+    .jumpSetIndicator(@(x) norm(x) >= 0)...
     .flowOutput(@(x) x(1))...
     .jumpOutput(@(x) x(2))...
     .build();
@@ -637,8 +637,8 @@ end
    </p>
    <p>
     $$\left\{ \begin{array}{ll} \left[\matrix{ \dot p \\ \dot \tau } \right] =
-\left[\matrix{0 \\ 1}\right] &amp; u \in C := \{0\} \\ \left[\matrix{p^+ \\ \tau^+ } \right] =
-\left[\matrix{\max\{0, p + (T-\tau)\} \\ 0}\right] &amp; u \in D := \{1\} \end{array} \right. .$$
+\left[\matrix{0 \\ 1}\right] & u \in C := \{0\} \\ \left[\matrix{p^+ \\ \tau^+ } \right] =
+\left[\matrix{\max\{0, p + (T-\tau)\} \\ 0}\right] & u \in D := \{1\} \end{array} \right. .$$
    </p>
    <pre class="codeinput">target_period = 2.0;
 

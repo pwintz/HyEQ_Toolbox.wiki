@@ -149,7 +149,7 @@
     :
    </p>
    <pre class="language-matlab">function in_C = C(x) % Flow set indicator function
-    in_C = x(1) &gt;= 0;
+    in_C = x(1) >= 0;
 end
 </pre>
    <p>
@@ -170,7 +170,7 @@ end
     :
    </p>
    <pre class="language-matlab">function in_D = D(x) % Jump set indicator function
-    in_D = x1 &lt;= 0 &amp;&amp; x2 &lt;= 0
+    in_D = x1 <= 0 && x2 <= 0
 end
 </pre>
    <p>

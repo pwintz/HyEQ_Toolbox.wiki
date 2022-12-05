@@ -1,5 +1,7 @@
 import os
+import pathlib
 import re
+import html
 
 import bs4
 import shutil
@@ -20,6 +22,7 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
 
     with open(base_filename + '.html', 'r') as fp:
         soup = bs4.BeautifulSoup(fp.read(), 'html.parser')
+        # soup.encode("utf8")
 
         # Remove the header, which tries to change the style.
         soup.html.head.decompose()
@@ -64,7 +67,9 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
 
     # Write the output file.
     with open(base_filename + '.md', 'w', encoding="utf-8") as outfile:
-        outfile.write(soup.prettify())
+        # We use formatter=None to prevent converting "&", "<", etc. into HTML entities (e.g., "&amp;").
+        outfile.write(soup.prettify(formatter=None))
+        print(f"Wrote output to {base_filename + '.md'}")
 
 
 main()

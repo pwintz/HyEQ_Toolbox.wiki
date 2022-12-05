@@ -120,8 +120,8 @@
    </p>
    <p>
     $$\left\{\begin{array}{ll}
-f_P(x,u):= Ax + Bu, &amp; C_P := \mathbf{R}^{2} \times \mathbf{R}^{2} \\ \\
-g_P(x,u):=x, &amp; D_P: = \emptyset, \\ \\
+f_P(x,u):= Ax + Bu, & C_P := \mathbf{R}^{2} \times \mathbf{R}^{2} \\ \\
+g_P(x,u):=x, & D_P: = \emptyset, \\ \\
 y = h(x) := x,
 \end{array}\right.$$
    </p>
@@ -135,9 +135,9 @@ y = h(x) := x,
    <p>
     $$\begin{array}{lll}
 A := \left[\begin{array}{cc}
-   0 &amp; 1 \\
-   0 &amp; -b/m
- \end{array}\right] \in \mathbf{R}^{2 \times 2}, &amp;
+   0 & 1 \\
+   0 & -b/m
+ \end{array}\right] \in \mathbf{R}^{2 \times 2}, &
 B := \left[\begin{array}{c}
   1  \\ 1/m
  \end{array}\right] \in \mathbf{R}^{1 \times 2}.
@@ -155,12 +155,12 @@ f(x,u):=\left[\begin{array}{c}
    0 \\
    1
  \end{array}\right],
-   &amp; C := \{ (x,u) \mid \tau_s \in [0,T_s^*]\} \\ \\
+   & C := \{ (x,u) \mid \tau_s \in [0,T_s^*]\} \\ \\
 g(x,u):=\left[ \begin{array}{c}
                    u \\
                    0
                \end{array}\right],
-   &amp; D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
+   & D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
 y = h(x) := x,
 \end{array}\right.$$
    </p>
@@ -182,12 +182,12 @@ f(x,u):=\left[\begin{array}{c}
    0 \\
    1
  \end{array}\right],
-   &amp; C := \{ (x,u) \mid \tau_s \in [0,T_s^*]\} \\ \\
+   & C := \{ (x,u) \mid \tau_s \in [0,T_s^*]\} \\ \\
 g(x,u):=\left[ \begin{array}{c}
                    u \\
                    0
                \end{array}\right],
-   &amp; D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
+   & D: = \{ (x,u) \mid \tau_s \geq [0,T_s^*]\}, \\ \\
 y = h(x) := x,
 \end{array}\right.$$
    </p>

@@ -112,14 +112,14 @@ f(x,u):=\left[\begin{array}{c}
    \cos x_{3} \\
    u
  \end{array}\right],
-   &amp; C := \{ (x,u) \in \mathbf{R}^{3} \times \mathbf{R}
+   & C := \{ (x,u) \in \mathbf{R}^{3} \times \mathbf{R}
               \mid u \in [U_{\min},\ U_{\max}], x_1^2 + x_2^2 \leq X^2_{\max}\} \\ \\
 g(x,u):=\left[ \begin{array}{c}
                    0 \\
                    0 \\
                    0
                \end{array}\right],
-   &amp; D: = \emptyset
+   & D: = \emptyset
 \end{array}$$
    </p>
    <h2 id="3">
@@ -187,7 +187,7 @@ function inC  = C(x, u, parameters)
     minU = parameters.minU;
     maxU = parameters.maxU;
     maxX = parameters.maxX;
-    if u &gt;= minU &amp;&amp; u &lt;= maxU &amp;&amp; x1^2+x2^2 &lt;= maxX^2
+    if u >= minU && u <= maxU && x1^2+x2^2 <= maxX^2
         inC = 1; % report flow
     else
         inC = 0; % do not report flow

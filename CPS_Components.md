@@ -74,8 +74,8 @@
    <p>
     $$
 \begin{array}{ll}
-\dot{x} = f(x,u), &amp; C := \mathbf{R}^n,\\
-x^+ = g(x) =\emptyset, &amp;  D := \emptyset,\\
+\dot{x} = f(x,u), & C := \mathbf{R}^n,\\
+x^+ = g(x) =\emptyset, &  D := \emptyset,\\
 y = h(x,u)
 \end{array}
 $$
@@ -214,7 +214,7 @@ $$
     1 \\
     0
   \end{array}\right]
-  &amp; \textrm{ when } \tau_s \in [0,T^*_s] \\
+  & \textrm{ when } \tau_s \in [0,T^*_s] \\
   \left[\begin{array}{cc}
    \tau_s^+ \\
    m_s^+
@@ -223,7 +223,7 @@ $$
     0 \\
     v_s
   \end{array}\right]
-  &amp; \textrm{ when } \tau_s \geq T^*_s
+  & \textrm{ when } \tau_s \geq T^*_s
 \end{array}
 $$
    </p>
@@ -285,7 +285,7 @@ $$
       -1 \\
       0
   \end{array}\right]
-&amp;\textrm{ when } \tau_h \in [T^{\textrm{min}},T^{\textrm{max}}] \\
+&\textrm{ when } \tau_h \in [T^{\textrm{min}},T^{\textrm{max}}] \\
   \left[\begin{array}{cc}
       \tau_h^+ \\
       m_h^+
@@ -295,7 +295,7 @@ $$
       \tau_r \\
       v_h
   \end{array}\right]
-&amp; \textrm{ when } \tau_h \leq T^{\textrm{min}}.
+& \textrm{ when } \tau_h \leq T^{\textrm{min}}.
 \end{array}
 $$
    </p>
@@ -363,7 +363,7 @@ $$
     -1 \\
     0 \\
     0
-  \end{array}\right] &amp; \textrm{ when } \tau_N \in [0,T^{*\max}_{N}] \\ \\
+  \end{array}\right] & \textrm{ when } \tau_N \in [0,T^{*\max}_{N}] \\ \\
   \left\{\begin{array}{c}
     \tau_N^+ \in [T^{*\min}_{N},T^{*\max}_{N}]  \\
     \left[\begin{array}{c}
@@ -374,7 +374,7 @@ $$
         v_N \\
         j_N+1
     \end{array}\right]
-  \end{array}\right. &amp;  \textrm{ when } \tau_N \leq 0
+  \end{array}\right. &  \textrm{ when } \tau_N \leq 0
 \end{array}
 $$
    </p>

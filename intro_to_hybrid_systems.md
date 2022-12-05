@@ -17,9 +17,9 @@
    <p>
     $$
 \mathcal{H}: \left\{\begin{array}{rl}
-    \dot x = f(x) &amp; x \in C
+    \dot x = f(x) & x \in C
       \\
-    x^+ = g(x) &amp;x \in D
+    x^+ = g(x) &x \in D
 \end{array} \right.
 $$
    </p>

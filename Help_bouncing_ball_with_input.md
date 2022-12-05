@@ -96,18 +96,18 @@ f(x,u):=\left[\begin{array}{c}
    x_{2} \\
  -\gamma
  \end{array}\right],
-   &amp; C := \{ (x,u) \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \geq u \}
+   & C := \{ (x,u) \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \geq u \}
    \\ \\
 g(x,u):=\left[ \begin{array}{c}
                    u \\ -\lambda x_{2}
                \end{array}\right],
-   &amp; D: = \{ (x,u) \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \leq u, \
+   & D: = \{ (x,u) \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \leq u, \
   x_{2} \leq 0\}
 \end{array}\right.$$
    </p>
    <p>
     where
-    $\gamma &gt;0$
+    $\gamma >0$
     is the acceleration due to gravity,
     $u$
     is the height of the platform given as an input, and
@@ -230,7 +230,7 @@ end
 function inC  = C(x, u) 
     % Flow set indicator for Bouncing Ball with Input
     h = x(1);
-    if (h &gt;= u)  % flow condition
+    if (h >= u)  % flow condition
         inC = 1; % report flow
     else
         inC = 0; % do not report flow
@@ -275,7 +275,7 @@ function inD  = D(x, u)
     % Jump set indicator function for Bouncing Ball with Input.   
     h = x(1);
     v = x(2);
-    if (h &lt;= u) &amp;&amp; (v &lt;= 0) % jump condition
+    if (h <= u) && (v <= 0) % jump condition
         inD = 1; % report jump
     else
         inD = 0; % do not report jump

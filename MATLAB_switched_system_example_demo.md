@@ -140,7 +140,7 @@ sys.setInput(controller_1, @(z_plant) z_plant); % '~'s omitted
     is held constant.
    </p>
    <pre class="codeinput">sys.setInput(switcher, @(z_plant, u0, u1) ...
-             switcher.wrapInput(u0, u1, norm(z_plant) &gt;= 3, norm(z_plant) &lt;= 1));
+             switcher.wrapInput(u0, u1, norm(z_plant) >= 3, norm(z_plant) <= 1));
 </pre>
    <p>
     The output of the switch is passed to the plant.

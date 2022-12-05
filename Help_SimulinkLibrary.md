@@ -277,7 +277,7 @@
       $x^-$
       . Most of the time, you should use the
       $x$
-      output, as it is the current state of the Hybrid Subsystem block. Sometimes, however, when you have a closed loop system, Simulink warns of an "&lt;https://www.mathworks.com/help/simulink/ug/algebraic-loops.html Alegbraic Loop&gt;" error. This means that there is a dependency loop that must be resolved. To fix it, switch from using the
+      output, as it is the current state of the Hybrid Subsystem block. Sometimes, however, when you have a closed loop system, Simulink warns of an "<https://www.mathworks.com/help/simulink/ug/algebraic-loops.html Alegbraic Loop>" error. This means that there is a dependency loop that must be resolved. To fix it, switch from using the
       $x$
       output to the
       $x^-$
@@ -385,7 +385,7 @@
     $C$
     , and
     $D$
-    for a Hybrid System with Embedded Functions block, "Look inside" the block mask by either clicking the down arrow in the lower-left corner or selecting "Mask" &gt; "Look Under Mask" from the context menu. Double-click on each MATLAB Function block to edit the respective functions. (There's nothing "magic" about the MATLAB function blocks. If desired, these blocks can be replaced with any other Simulink blocks that have the correct input and output dimensions.)
+    for a Hybrid System with Embedded Functions block, "Look inside" the block mask by either clicking the down arrow in the lower-left corner or selecting "Mask" > "Look Under Mask" from the context menu. Double-click on each MATLAB Function block to edit the respective functions. (There's nothing "magic" about the MATLAB function blocks. If desired, these blocks can be replaced with any other Simulink blocks that have the correct input and output dimensions.)
    </p>
    <h2 id="4">
     Writing Functions for
@@ -679,7 +679,7 @@ MaxStep = 1e-2;
     </tt>
     , and other solver settings. These parameters can have significant effects on the speed and accuracy of solutions. To modify other solver settings, open
     <tt>
-     Modeling&gt;Model Settings&gt;Solver
+     Modeling>Model Settings>Solver
     </tt>
     .
    </p>
@@ -709,7 +709,7 @@ MaxStep = 1e-2;
    <p>
     After initialization, the simulation is run by clicking the run button or selecting
     <tt>
-     Simulation&gt;Start
+     Simulation>Start
     </tt>
     .
    </p>
@@ -772,7 +772,7 @@ view(37.5,30)
     <i>
      model callbacks
     </i>
-    . To setup model callbacks, open the Simulink Library Browser and navigate to Hybrid Equations Toolbox &gt; Other.
+    . To setup model callbacks, open the Simulink Library Browser and navigate to Hybrid Equations Toolbox > Other.
    </p>
    <p>
     <img src="images/set_callback_blocks.png" style="width: 100%; max-height: 140px; object-fit: contain"/>

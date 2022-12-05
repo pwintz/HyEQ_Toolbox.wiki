@@ -132,12 +132,12 @@ f(x,u):=\left[\begin{array}{c}
  0 \\
  1
  \end{array}\right],
-   &amp; C := \{ (x,u) \in \mathbf{R}^2 \times \mathbf{R} \mid (x_2 \geq 0)
+   & C := \{ (x,u) \in \mathbf{R}^2 \times \mathbf{R} \mid (x_2 \geq 0)
    \wedge (x_2 \leq T_s) \} \\ \\
 g(x,u):=\left[ \begin{array}{c}
                    u \\ 0
                \end{array}\right],
-   &amp; D: = \{(x,u) \in \mathbf{R}^2 \times \mathbf{R} \mid x_2 &gt; T_s \}
+   & D: = \{(x,u) \in \mathbf{R}^2 \times \mathbf{R} \mid x_2 > T_s \}
 \end{array}$$
    </p>
    <p>
@@ -154,7 +154,7 @@ g(x,u):=\left[ \begin{array}{c}
     every
     $T_s$
     seconds, and
-    $T_s &gt; 0$
+    $T_s > 0$
     denotes the time between samples of
     $u$
     .
@@ -190,7 +190,7 @@ g(x,u):=\left[ \begin{array}{c}
       </i>
       button or select
       <tt>
-       Simulation&gt;Run
+       Simulation>Run
       </tt>
       .
      </li>
@@ -270,9 +270,9 @@ end
 function inC  = C(x, u, sample_time) 
     % Flow set indicator function for analog to digial converter.
     tau = x(end); % timer state
-    if tau &gt;= 0 &amp;&amp; tau &lt;= sample_time
+    if tau >= 0 && tau <= sample_time
         inC = 1;      % report flow
-    elseif tau&gt; sample_time
+    elseif tau> sample_time
         inC = 0;      % do not report flow
     else
         inC = 0;
@@ -315,9 +315,9 @@ end
 function inD  = D(x, u, sample_time) 
     % Jump set indicator function for analog to digial converter.
     tau = x(end); % timer state
-    if tau &gt;= 0 &amp;&amp; tau &lt;= sample_time
+    if tau >= 0 && tau <= sample_time
         inD = 0;          % do not report jump
-    elseif tau &gt; sample_time
+    elseif tau > sample_time
         inD = 1;          % report jump
     else
         inD = 0;

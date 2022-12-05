@@ -111,12 +111,12 @@ f(q,u):=\left[\begin{array}{c}
    0 \\
    0
  \end{array}\right],
-   &amp; C := \{ (q,u) \in Q \times \Sigma \mid \delta(q, u) = q \}
+   & C := \{ (q,u) \in Q \times \Sigma \mid \delta(q, u) = q \}
 \\
 g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
                    u_{1} + u_2 \\ u_1 - u_{2}
                \end{array}\right],
-   &amp; D: = \{ (q,u) \in Q \times \Sigma \mid \delta(q, u) \neq q\}
+   & D: = \{ (q,u) \in Q \times \Sigma \mid \delta(q, u) \neq q\}
 \\
   y:= h(q) = q
 \end{array}$$
@@ -163,7 +163,7 @@ g(q,u):= \delta(q, u) = \left[ \begin{array}{c}
       </i>
       button or select
       <tt>
-       Simulation&gt;Run
+       Simulation>Run
       </tt>
       .
      </li>
@@ -219,7 +219,7 @@ function inC  = C(q, u)
     qplus = zeros(size(q)); % dynamics of the q state, e.g.,     qplus(1) = u(1)+u(2);
     qplus(1) = u(1) + u(2);
     qplus(2) = u(1) - u(2);
-    if q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
+    if q(1)==qplus(1) && q(2)==qplus(2)
         inC = 1; % report flow
     else
         inC = 0; % do not report flow
@@ -265,7 +265,7 @@ function inD  = D(q, u)
     qplus = zeros(size(q)); % dynamics of the q state e.g., 
     qplus(1) = u(1) + u(2);
     qplus(2) = u(1) - u(2);
-    if q(1)==qplus(1) &amp;&amp; q(2)==qplus(2)
+    if q(1)==qplus(1) && q(2)==qplus(2)
         inD = 0; % do not report jump
     else
         inD = 1; % report jump
@@ -282,12 +282,12 @@ end
    <p>
     $$\begin{array}{ll}
 u_{1}(t,u):=\left\{\begin{array}{ll}
-   1 &amp; \textrm{if } t\in[2k,\ 2k + 0.4) = [0, 0.4) \cup [2, 2.4) \cup \cdots \\
-   0 &amp; \textrm{otherwise} \\
+   1 & \textrm{if } t\in[2k,\ 2k + 0.4) = [0, 0.4) \cup [2, 2.4) \cup \cdots \\
+   0 & \textrm{otherwise} \\
  \end{array}\right., \\ \\
 u_{2}(t,u):=\left\{\begin{array}{ll}
-   1 &amp; \textrm{if } t\in[3k + 1,\ 3k + 1.6) = [1, 1.6) \cup [4, 4.6) \cup \cdots\\
-   0 &amp; \textrm{otherwise} \\
+   1 & \textrm{if } t\in[3k + 1,\ 3k + 1.6) = [1, 1.6) \cup [4, 4.6) \cup \cdots\\
+   0 & \textrm{otherwise} \\
  \end{array}\right.
 \end{array}
 $$

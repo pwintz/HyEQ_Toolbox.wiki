@@ -118,8 +118,8 @@ f(x,u) := \left[\begin{array}{c}
   0 \\ 0 \\ 0 \\ 1
 \end{array}\right] u, \quad
 r(q) := \left\{\begin{array}{cc}
-  \frac{3\pi}{4} &amp; \textrm{if } q=1 \\
-  \frac{\pi}{4} &amp; \textrm{if } q=2 \\
+  \frac{3\pi}{4} & \textrm{if } q=1 \\
+  \frac{\pi}{4} & \textrm{if } q=2 \\
 \end{array}\right. \\ \\
 C := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\}\times \mathbf{R}\mid (\xi_1 \leq 1,\ q = 2) \textrm{ or } (\xi_1 \geq -1,\ q=1)\},
 \\ \\
@@ -128,11 +128,11 @@ g(x,u) :=
   \left[\begin{array}{c}
     \xi \\ 2
   \end{array}\right]
-  &amp; \textrm{if } \xi_1\leq-1,\ q=1 \\ \\
+  & \textrm{if } \xi_1\leq-1,\ q=1 \\ \\
   \left[\begin{array}{c}
     \xi \\ 1
   \end{array}\right]
-  &amp; \textrm{if } \xi_1\geq 1,\ q=2,
+  & \textrm{if } \xi_1\geq 1,\ q=2,
 \end{array} \right.
 \\ \\
 D := \{(\xi, q, u)\in \mathbf{R}^{3}\times\{1,2\} \times \mathbf{R}
@@ -164,8 +164,8 @@ function xdot = f(x, u)
     xi3 = x(3); % Orientation angle
     q = x(4);       
 
-    % q = 1 --&gt; going left
-    % q = 2 --&gt; going right
+    % q = 1 --> going left
+    % q = 2 --> going right
     if q == 1
         r = 3*pi/4;
     elseif q == 2
@@ -202,9 +202,9 @@ function inC  = C(x, u)
     xi1 = x(1);      %x-position
     q = x(4);  
 
-    % q = 1 --&gt; going left
-    % q = 2 --&gt; going right
-    if ((xi1 &lt; 1) &amp;&amp; (q == 2)) || ((xi1 &gt; -1) &amp;&amp; (q == 1))  % flow condition
+    % q = 1 --> going left
+    % q = 2 --> going right
+    if ((xi1 < 1) && (q == 2)) || ((xi1 > -1) && (q == 1))  % flow condition
         inC = 1;  % report flow
     else 
         inC = 0;   % do not report flow
@@ -230,11 +230,11 @@ function xplus = g(x, u)
     % State
     xi = x(1:3);
 
-    % q = 1 --&gt; going left
-    % q = 2 --&gt; going right
+    % q = 1 --> going left
+    % q = 2 --> going right
     q = x(4);  
 
-    if ((xi(1) &gt;= 1) &amp;&amp; (q == 2)) || ((xi(1) &lt;= -1) &amp;&amp; (q == 1))
+    if ((xi(1) >= 1) && (q == 2)) || ((xi(1) <= -1) && (q == 1))
        qplus = 3-q;
     else
         qplus = q;
@@ -262,11 +262,11 @@ function inD  = D(x, u)
     % State
     xi1 = x(1);      %x-position
 
-    % q = 1 --&gt; going left
-    % q = 2 --&gt; going right
+    % q = 1 --> going left
+    % q = 2 --> going right
     q = x(4);
 
-    if ((xi1 &gt;= 1) &amp;&amp; (q == 2)) || ((xi1 &lt;= -1) &amp;&amp; (q == 1))  % jump condition
+    if ((xi1 >= 1) && (q == 2)) || ((xi1 <= -1) && (q == 1))  % jump condition
         inD = 1;  % report jump
     else
         inD = 0; % do not report jump

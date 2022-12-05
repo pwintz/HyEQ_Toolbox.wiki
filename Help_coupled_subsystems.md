@@ -124,13 +124,13 @@ f_1(\xi, u_1,v_1):=\left[\begin{array}{c}
    \xi_2 \\
    -\gamma + v_{11}
  \end{array}\right],
-&amp; C_1 : = \{(\xi,u_1) \mid \xi_1 \geq u_1, u_1 \geq 0\}
+& C_1 : = \{(\xi,u_1) \mid \xi_1 \geq u_1, u_1 \geq 0\}
 \\ \\
 g_1(\xi, u_1, v_1):=\left[\begin{array}{c}
    \xi_1 \\
    \lambda|\xi_2| + v_{12}
 \end{array}\right],
-     &amp;D_1: =\{(\xi,u_1) \mid \xi_1 =u_1, u_1 \geq 0\},
+     &D_1: =\{(\xi,u_1) \mid \xi_1 =u_1, u_1 \geq 0\},
 \\ \\
 y_1 = h_1(\xi) := \xi_1
 \end{array}\right.
@@ -138,7 +138,7 @@ $$
    </p>
    <p>
     where
-    $\gamma&gt;0$
+    $\gamma>0$
     is the acceleration due to gravity, and
     $\lambda \in [0,1)$
     is the cofficient of restitution for collisions between the ball and the platform.
@@ -187,13 +187,13 @@ f_2(\eta,u_2,v_2):=\left[\begin{array}{c}
    \eta_2 \\
    -\eta_1-\beta\eta_2 +v_{12}
  \end{array} \right],
-   &amp; C_2 : = \{(\eta,u_2) \mid \eta_1 \leq u_2, \eta_1 \geq 0\}
+   & C_2 : = \{(\eta,u_2) \mid \eta_1 \leq u_2, \eta_1 \geq 0\}
  \\ \\
 g_2(\eta,u_2,v_2):=\left[\begin{array}{c}
    \eta_1 \\
    -\lambda|\eta_2| + v_{22}
 \end{array} \right],
-   &amp; D_2: =\{(\eta,u_2) \mid \eta_1 = u_2, \eta_1 \geq 0 \},
+   & D_2: =\{(\eta,u_2) \mid \eta_1 = u_2, \eta_1 \geq 0 \},
  \\ \\
 y_2 = h_2(\eta) := \eta_1,
 \end{array}\right.$$
@@ -296,7 +296,7 @@ function inC  = C1(xi, u)
     % Input from platform's output.
     y21 = u(1); % Height of platform.
 
-    if (xi(1) &gt;= y21 || xi(2) &gt;= 0)
+    if (xi(1) >= y21 || xi(2) >= 0)
         inC = 1; % report flow
     else
         inC = 0; % do not report flow
@@ -348,7 +348,7 @@ function inD = D1(xi, u)
     % Input from platform's output.
     y21 = u(1); % Height of platform.
 
-    if (xi(1) &lt;= y21 &amp;&amp; xi(2) &lt;= 0)
+    if (xi(1) <= y21 && xi(2) <= 0)
         inD = 1; % report jump
     else
         inD = 0; % do not report jump
@@ -411,7 +411,7 @@ function inC  = C2(eta, u)
     % Input from balls's output.
     y1 = u(1); % Height of ball.
     
-    if (eta(1) &lt;= y1)
+    if (eta(1) <= y1)
         inC = 1;  % report flow
     else
         inC = 0;  % do not report flow
@@ -464,7 +464,7 @@ function inD  = D2(eta, u)
     % Input from balls's output.
     y1 = u(1); % Height of ball.
 
-    if (eta(1) &gt;= y1)
+    if (eta(1) >= y1)
         inD = 1; % Report jump
     else
         inD = 0; % Do not report jump

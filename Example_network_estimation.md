@@ -179,9 +179,9 @@ $$
    <p>
     $$ \begin{array}{l@{}l}
 f_P(x, u):= Ax + Bu, \quad
-   &amp;C_P := \mathbf{R}^{n_p}\times\mathbf{R}, \\
+   &C_P := \mathbf{R}^{n_p}\times\mathbf{R}, \\
 G_P(x, u):= x, \quad
-    &amp;D_P := \emptyset,\\
+    &D_P := \emptyset,\\
 y = h(x) : =Mx
 \end{array}$$
    </p>
@@ -192,13 +192,13 @@ y = h(x) : =Mx
     $$\begin{array}{l@{}l}
 A =
 \left[\begin{tabular}{cccc}
-0&amp;1&amp;0&amp;0\\
--1&amp;0&amp;0&amp;0\\
--2&amp;1&amp;-1&amp;0\\
-2&amp;-2&amp;0&amp;-2
+0&1&0&0\\
+-1&0&0&0\\
+-2&1&-1&0\\
+2&-2&0&-2
 \end{tabular}\right],\quad
 B = \left[\begin{tabular}{c} 0\\0\\1\\0 \end{tabular}\right],\quad
-M = \left[\begin{tabular}{cccc}1&amp;0&amp;0&amp;0\end{tabular}\right],
+M = \left[\begin{tabular}{cccc}1&0&0&0\end{tabular}\right],
 \end{array}$$
    </p>
    <p>
@@ -223,11 +223,11 @@ M = \left[\begin{tabular}{cccc}1&amp;0&amp;0&amp;0\end{tabular}\right],
 f(x_N, u_N):= \left[\begin{tabular}{c}
 0\\0\\-1
 \end{tabular}\right],\quad
-   &amp;C := \{(x_N,u_N)\mid \tau_N \geq 0 \},\\
+   &C := \{(x_N,u_N)\mid \tau_N \geq 0 \},\\
 g(x_N, u_N):= \left[\begin{tabular}{c}
 $u_N$ \\ $j_N +1$ \\  $\tau_r$
 \end{tabular}\right],\quad
-    &amp;D :=\{(x_N,u_N)\mid \tau_N \leq 0 \},\\
+    &D :=\{(x_N,u_N)\mid \tau_N \leq 0 \},\\
 y_N = h(x_N) : =x_N
 \end{array}$$
    </p>
@@ -251,16 +251,16 @@ y_N = h(x_N) : =x_N
     $$\begin{array}{ll}
 f(x_E, u_E):=
 \left[\begin{tabular}{cc}
-$A$ &amp;0 \\ 0 &amp; 0
+$A$ &0 \\ 0 & 0
 \end{tabular}\right]x_E + \left[\begin{tabular}{c}
 $B$\\0
 \end{tabular}\right]v,\quad
-   &amp;C := \{(x_E,u_E) \mid j_E = j_N \},\\
+   &C := \{(x_E,u_E) \mid j_E = j_N \},\\
 g((\hat{x},j_E), u_E):= \left[\begin{tabular}{c}
 $\hat{x} + L(m_N-M\hat{x})$\\
 $j_N$
 \end{tabular}\right],\quad
-    &amp;D :=\{(x,u) \mid j_E\in\mathbf{N}\setminus j_N\},
+    &D :=\{(x,u) \mid j_E\in\mathbf{N}\setminus j_N\},
 \end{array}$$
    </p>
    <p>
@@ -328,7 +328,7 @@ L := \left[\begin{tabular}{c}
       </i>
       button or select
       <tt>
-       Simulation&gt;Run
+       Simulation>Run
       </tt>
       .
      </li>
@@ -404,7 +404,7 @@ end
     </b>
    </p>
    <pre class="language-matlab">
-function inC = C(x, u, parameters) %#ok&lt;INUSD&gt;
+function inC = C(x, u, parameters) %#ok<INUSD>
     % Flow set indicator function.
     inC = 1;
 end
@@ -467,9 +467,9 @@ function inC = C(x, vs, T_max)
     % Flow set indicator function
     tau_s = x(end); % timer state
 
-    if tau_s &gt;= 0 &amp;&amp; tau_s &lt;= T_max
+    if tau_s >= 0 && tau_s <= T_max
         inC = 1; % report flow
-    elseif tau_s&gt; T_max
+    elseif tau_s> T_max
         inC = 0; % do not report flow
     else
         inC = 0;
@@ -518,9 +518,9 @@ function inD  = D(x, vs)
     % Jump set indicator function for network
     tau_s = x(end); % timer state
 
-    if tau_s&gt;=0
+    if tau_s>=0
         inD = 0; % do not report jump
-    elseif tau_s&lt;= 0
+    elseif tau_s<= 0
         inD = 1; % report jump
     else
         inD = 0;

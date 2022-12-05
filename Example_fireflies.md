@@ -91,17 +91,17 @@
    <p>
     $$\begin{array}{ll}
 f_i(\tau_i,u_i) := 1,
-&amp; C_i := \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid 0 \leq \tau_i \leq 1\}\cap
+& C_i := \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid 0 \leq \tau_i \leq 1\}\cap
 \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid 0 \leq u_i \leq 1\} \\
 g_i(\tau_i,u_i) :=
 \left\{
 \begin{array}{ll}
 (1+ \varepsilon)\tau_i
-&amp; (1+\varepsilon)\tau_i&lt;1 \\
+& (1+\varepsilon)\tau_i<1 \\
 0
-&amp; (1+\varepsilon)\tau_i\geq 1
+& (1+\varepsilon)\tau_i\geq 1
 \end{array}
-\right. &amp;
+\right. &
     D_i := \{(\tau_i,u_i)\in \mathbf{R}^{2} \mid \tau_i = 1\} \cup \{(\tau_i,u_i)\in \mathbf{R}^{2}\mid u_i = 1\}.
 \end{array}$$
    </p>
@@ -154,7 +154,7 @@ end
    <pre class="language-matlab">
 function inC  = C(tau, u) 
     % Flow set indicator function for firefly.
-    if ((tau &gt;= 0) &amp;&amp; (tau &lt;= 1)) &amp;&amp; ((u &gt;= 0) &amp;&amp; (u &lt;= 1))  % flow condition
+    if ((tau >= 0) && (tau <= 1)) && ((u >= 0) && (u <= 1))  % flow condition
         inC = 1;  % report flow
     else 
         inC = 0;  % do not report flow
@@ -176,9 +176,9 @@ end
    <pre class="language-matlab">
 function tauplus = g(tau, u, e)
     % Jump map for firefly.
-    if (1+e)*tau &lt; 1
+    if (1+e)*tau < 1
         tauplus = (1+e)*tau;
-    elseif (1+e)*tau &gt;= 1
+    elseif (1+e)*tau >= 1
         tauplus = 0;
     else
         tauplus = tau;   
@@ -200,7 +200,7 @@ end
    <pre class="language-matlab">
 function inD  = D(tau, u) 
     % Jump set indicator function for firefly.
-    if (u &gt;= 1) || (tau &gt;= 1) % jump condition
+    if (u >= 1) || (tau >= 1) % jump condition
         inD = 1;  % report jump
     else
         inD = 0;  % do not report jump

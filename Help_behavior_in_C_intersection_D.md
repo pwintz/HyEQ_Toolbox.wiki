@@ -104,11 +104,11 @@
    </p>
    <p>
     $$\begin{array}{ll}
-f(x) := x &amp; C:= [1, 3] \cup [5, 9] \\ \\
+f(x) := x & C:= [1, 3] \cup [5, 9] \\ \\
 g(x) := \left\{\begin{array}{ll}
-                      \mathrm{round}(x+1) &amp; \textrm{if } x \leq 6 \\
-                      0 &amp; \textrm{if } x = 7
-\end{array}\right. &amp; D:= \{0\}\cup [2, 6] \cup \{7\}.
+                      \mathrm{round}(x+1) & \textrm{if } x \leq 6 \\
+                      0 & \textrm{if } x = 7
+\end{array}\right. & D:= \{0\}\cup [2, 6] \cup \{7\}.
 \end{array}$$
    </p>
    <p>
@@ -120,10 +120,10 @@ g(x) := \left\{\begin{array}{ll}
    </p>
    <p>
     $$\begin{array}{cccccccccccc}
-C: &amp;   &amp; [ &amp;   &amp; ] &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] \\
-D: &amp; * &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] &amp; * &amp;   &amp; \\
+C: &   & [ &   & ] &   & [ &   &   &   & ] \\
+D: & * &   & [ &   &   &   & ] & * &   & \\
 \hline
-x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
+x: &     0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9
 \end{array}$$
    </p>
    <p>
@@ -211,10 +211,10 @@ x: &amp;     0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &
    </p>
    <p>
     $$\begin{array}{rccccccccccc}
-C \textrm{ (effective)}: &amp;   &amp; [ &amp; ) &amp;   &amp;   &amp;   &amp; ( &amp;\circ&amp;   &amp; ] \\
-D:                       &amp; * &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] &amp;  *  &amp;   &amp;   \\
+C \textrm{ (effective)}: &   & [ & ) &   &   &   & ( &\circ&   & ] \\
+D:                       & * &   & [ &   &   &   & ] &  *  &   &   \\
 \hline
-x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp;  7  &amp; 8 &amp; 9
+x:                       & 0 & 1 & 2 & 3 & 4 & 5 & 6 &  7  & 8 & 9
 \end{array}$$
    </p>
    <p>
@@ -264,10 +264,10 @@ x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6
    </p>
    <p>
     $$\begin{array}{rccccccccccc}
-C:                       &amp;   &amp; [ &amp;   &amp; ] &amp;   &amp; [ &amp;   &amp;   &amp;   &amp; ] \\
-D \textrm{ (effective)}: &amp; * &amp;   &amp;   &amp; ( &amp;   &amp; ) &amp;   &amp;   &amp;   &amp;   \\
+C:                       &   & [ &   & ] &   & [ &   &   &   & ] \\
+D \textrm{ (effective)}: & * &   &   & ( &   & ) &   &   &   &   \\
 \hline
-x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
+x:                       & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9
 \end{array}$$
    </p>
    <p>
@@ -323,9 +323,9 @@ x:                       &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6
    </p>
    <p>
     $$\begin{array}{cccccccccccc}
-C \cap D: &amp;   &amp;   &amp; [ &amp; ] &amp;   &amp; [ &amp; ] &amp; * &amp;   &amp; \\
+C \cap D: &   &   & [ & ] &   & [ & ] & * &   & \\
 \hline
-x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9
+x:        & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9
 \end{array}$$
    </p>
    <p>
@@ -403,8 +403,8 @@ x:        &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 
    <p>
     $$
 g(x) := \left\{\begin{array}{ll}
-                      x+1 &amp; \textrm{if } x \leq 6 \\
-                      0 &amp; \textrm{if } x = 7.
+                      x+1 & \textrm{if } x \leq 6 \\
+                      0 & \textrm{if } x = 7.
 \end{array}\right. $$
    </p>
    <p>

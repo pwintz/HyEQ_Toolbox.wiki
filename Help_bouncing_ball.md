@@ -122,17 +122,17 @@ f(x) := \left[\begin{array}{c}
       x_{2} \\
     -\gamma
  \end{array}\right],
-   &amp; C := \{ x \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \geq 0 \}
+   & C := \{ x \in \mathbf{R}^{2} \times \mathbf{R} \mid x_{1} \geq 0 \}
 \\ \\
 g(x) := \left[ \begin{array}{c}
              0 \\ -\lambda x_{2}
         \end{array}\right],
-   &amp; D := \{x \in \mathbf{R}^2 \times \mathbf{R} \mid x_1 \leq 0,\ x_2 \leq 0\}
+   & D := \{x \in \mathbf{R}^2 \times \mathbf{R} \mid x_1 \leq 0,\ x_2 \leq 0\}
 \end{array}$$
    </p>
    <p>
     where
-    $\gamma &gt; 0$
+    $\gamma > 0$
     is the acceleration due to gravity and
     $\lambda \in [0,1)$
     is the coefficient of restitution. For this example, we consider a ball bouncing on a floor at zero height.
@@ -161,7 +161,7 @@ g(x) := \left[ \begin{array}{c}
     <img src="images/bb_mask_dialog.png" style="width: 100%; max-width: 450px; object-fit: contain"/>
    </p>
    <p>
-    To "look inside" the block, click the arrow in the lower-left corner of the block or open the block's context menu and select Mask &gt; Look Under Mask. (To implement a hybrid system with external functions, you do not need to modify anything under the mask. All the necessary configuration is done in the mask dialog box.) The contents of the hybrid system block are shown here.
+    To "look inside" the block, click the arrow in the lower-left corner of the block or open the block's context menu and select Mask > Look Under Mask. (To implement a hybrid system with external functions, you do not need to modify anything under the mask. All the necessary configuration is done in the mask dialog box.) The contents of the hybrid system block are shown here.
    </p>
    <img alt="" hspace="5" src="Help_bouncing_ball_02.png" vspace="5"/>
    <p>
@@ -247,7 +247,7 @@ end
 function inside_C = C(x, ~) 
     % Flow set for Bouncing Ball.
     % Return 0 if outside of C, and 1 if inside C
-    if x(1) &gt;= 0 % Flow if height is nonnegative.
+    if x(1) >= 0 % Flow if height is nonnegative.
         inside_C = 1;
     else 
         inside_C = 0;
@@ -277,7 +277,7 @@ end
 function inside_D = D(x, ~) 
     % Jump set for Bouncing Ball.
     % Return 0 if outside of D, and 1 if inside D
-    if (x(1) &lt;= 0 &amp;&amp; x(2) &lt;= 0)
+    if (x(1) <= 0 && x(2) <= 0)
         inside_D = 1;
     else 
         inside_D = 0;
