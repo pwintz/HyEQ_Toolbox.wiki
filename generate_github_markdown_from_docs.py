@@ -6,6 +6,8 @@ import html
 import bs4
 import shutil
 
+from bs4 import Comment
+
 
 def main():
     shutil.copytree('../doc/html', '.', dirs_exist_ok=True)
@@ -64,6 +66,11 @@ def translate_matlab_html_to_github_wiki_markdown(base_filename):
                 is_equation = re.match(latex_equation_pattern, alt_text)
                 if is_equation:
                     img_tag.replace_with(alt_text)
+
+        # Delete all comments, in particular the MATLAB source code for the documentation that was included at the end
+        # of each HTML file (it was being displayed by GitHub).
+        for element in soup(text=lambda text: isinstance(text, Comment)):
+            element.extract()
 
     # Write the output file.
     with open(base_filename + '.md', 'w', encoding="utf-8") as outfile:
