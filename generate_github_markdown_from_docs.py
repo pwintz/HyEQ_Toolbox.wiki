@@ -21,7 +21,7 @@ def main():
 def translate_matlab_html_to_github_wiki_markdown(base_filename):
 
     with open(base_filename + '.html', 'r') as fp:
-        soup = bs4.BeautifulSoup(fp.read(), 'html.parser')
+        soup = bs4.BeautifulSoup(fp.read(), 'html.parser', preserve_whitespace_tags=["tt", "pre", "code"])
         # soup.encode("utf8")
 
         # Remove the header, which tries to change the style.
